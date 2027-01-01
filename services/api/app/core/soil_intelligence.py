@@ -1663,10 +1663,25 @@ def assess_crop_suitability(
     if layers:
         top = [lyr for lyr in layers if lyr["depth_top_cm"] < 30]
         if top:
-            w_sum = lambda key: (
-                sum(float(l[key]) * max(1, min(l["depth_bottom_cm"], 30) - l["depth_top_cm"]) for l in top if l.get(key) is not None),
-                sum(max(1, min(l["depth_bottom_cm"], 30) - l["depth_top_cm"]) for l in top if l.get(key) is not None),
-            )
+            def w_sum(key):
+                return (
+                    sum(
+                        float(layer[key]) * max(
+                            1,
+                            min(layer["depth_bottom_cm"], 30) - layer["depth_top_cm"],
+                        )
+                        for layer in top
+                        if layer.get(key) is not None
+                    ),
+                    sum(
+                        max(
+                            1,
+                            min(layer["depth_bottom_cm"], 30) - layer["depth_top_cm"],
+                        )
+                        for layer in top
+                        if layer.get(key) is not None
+                    ),
+                )
             num, den = w_sum("soc_g_kg")
             if den > 0:
                 topsoil_soc = num / den
@@ -2106,14 +2121,14 @@ def estimate_sequestration_potential(
     # Compute depth-matched 0–30 cm saturation stock from measured fine-mineral % (<20 µm)
     topsoil_layers = [lyr for lyr in (layers or []) if lyr["depth_top_cm"] < 30]
     bd_vals = [
-        (float(l["bd_kg_dm3"]), min(l["depth_bottom_cm"], 30) - l["depth_top_cm"])
-        for l in topsoil_layers
-        if l.get("bd_kg_dm3") is not None
+        (float(layer["bd_kg_dm3"]), min(layer["depth_bottom_cm"], 30) - layer["depth_top_cm"])
+        for layer in topsoil_layers
+        if layer.get("bd_kg_dm3") is not None
     ]
     cfvo_vals = [
-        (float(l["cfvo_pct"]), min(l["depth_bottom_cm"], 30) - l["depth_top_cm"])
-        for l in topsoil_layers
-        if l.get("cfvo_pct") is not None
+        (float(layer["cfvo_pct"]), min(layer["depth_bottom_cm"], 30) - layer["depth_top_cm"])
+        for layer in topsoil_layers
+        if layer.get("cfvo_pct") is not None
     ]
     if not bd_vals:
         return CarbonEstimate(

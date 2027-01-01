@@ -11,11 +11,9 @@ in-field weather station measurements.
 
 from __future__ import annotations
 
-import json
 import math
 import threading
 import time
-import urllib.request
 from datetime import date, timedelta
 from typing import Any
 

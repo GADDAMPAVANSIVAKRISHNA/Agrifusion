@@ -18,9 +18,8 @@ import json
 import math
 import sqlite3
 import threading
-import time
-from dataclasses import asdict, dataclass, field
-from datetime import date, datetime, timezone
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -28,7 +27,6 @@ from app.core.feature_allowlist import (
     LANDSAT_OPTICAL_PREDICTORS,
     LANDSAT_THERMAL_PREDICTORS,
     S1_PREDICTORS,
-    S2_PREDICTORS,
     TERRAIN_PREDICTORS,
     WEATHER_PREDICTORS,
     build_target_allowlist_spec,

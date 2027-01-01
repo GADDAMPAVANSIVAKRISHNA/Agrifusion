@@ -30,7 +30,6 @@ import structlog
 
 from app.core.sar_processing import (
     PROVIDER_PREPROCESSING_SPECS,
-    SAR_DISPLAY_CONFIG,
     compute_sar_features,
 )
 from app.tasks.pipeline import (

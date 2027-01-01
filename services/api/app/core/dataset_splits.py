@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import math
 import random
 from collections import defaultdict
@@ -33,17 +32,12 @@ def assign_spatial_blocks(
     """Assign whole metric blocks to train/validation/test with approximate record balance."""
     ratios = ratios or PRIMARY_SPLIT_RATIOS
     total = sum(block_counts.values())
-    targets = {name: total * ratio for name, ratio in ratios.items()}
     rng = random.Random(seed)
     block_ids = list(block_counts)
     rng.shuffle(block_ids)
     block_ids.sort(key=lambda block_id: (-block_counts[block_id], block_id))
 
     counts = {name: 0 for name in ratios}
-    state_counts = {
-        name: defaultdict(int)
-        for name in ratios
-    }
     assignment: dict[str, str] = {}
 
     for block_id in block_ids:

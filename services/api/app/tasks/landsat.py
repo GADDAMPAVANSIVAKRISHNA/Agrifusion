@@ -27,7 +27,6 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 import structlog
 
 from app.core.landsat_processing import (
-    LANDSAT_DISPLAY_CONFIG,
     LANDSAT_OPTICAL_RES_M,
     PROVIDER_LANDSAT_SPECS,
     compute_landsat_features,

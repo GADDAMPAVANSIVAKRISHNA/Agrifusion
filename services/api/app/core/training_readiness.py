@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
-from typing import Iterable
+from typing import TYPE_CHECKING, Iterable
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 
 REMOVED_STEP4_PREDICTORS = (
@@ -74,7 +75,6 @@ def preprocessing_smoke_test(train_table: "pd.DataFrame", predictor_columns: lis
     This helper deliberately does not create or fit a predictive estimator.  It validates
     the preprocessing interface and proves validation/test rows are not supplied.
     """
-    import numpy as np
     from sklearn.impute import SimpleImputer
     from sklearn.preprocessing import OneHotEncoder, RobustScaler, StandardScaler
 

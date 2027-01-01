@@ -21,7 +21,7 @@ from app.core.wosis_service import (
     get_wosis_summary_stats,
 )
 from app.middleware.auth import CurrentUser, OrgContext, get_current_user, get_org_context
-from app.models.tables import Field, WosisMlHorizon, WosisObservation, WosisProfile
+from app.models.tables import Field, WosisMlHorizon, WosisProfile
 from app.schemas.wosis import (
     WosisDatasetSummaryOut,
     WosisMlHorizonOut,
