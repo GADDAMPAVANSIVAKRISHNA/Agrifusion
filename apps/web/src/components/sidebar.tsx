@@ -22,6 +22,8 @@ import {
     Plus,
     Loader2,
     ScrollText,
+    BarChart3,
+    ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -51,7 +53,7 @@ import {
 } from "@/components/ui/tooltip";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { cn } from "@/lib/utils";
+import { cn, getModelPerformanceUrl } from "@/lib/utils";
 
 const NAV_ITEMS = [
     { href: "/dashboard" as const, labelKey: "dashboard" as const, icon: LayoutDashboard },
@@ -65,6 +67,10 @@ export function Sidebar() {
     const pathname = usePathname();
     const { currentOrg, orgs, switchOrg, user, refreshOrgs } = useOrg();
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [modelPerfUrl, setModelPerfUrl] = useState(() => getModelPerformanceUrl());
+    useEffect(() => {
+        setModelPerfUrl(getModelPerformanceUrl(window.location.hostname));
+    }, []);
     const [expanded, setExpanded] = useState(true);
     const [createDialogOpen, setCreateDialogOpen] = useState(false);
     const [newOrgName, setNewOrgName] = useState("");
@@ -143,6 +149,7 @@ export function Sidebar() {
                             switchOrg={switchOrg}
                             user={user}
                             openAlertCount={openAlertCount}
+                            modelPerfUrl={modelPerfUrl}
                             onNavigate={() => setMobileOpen(false)}
                             onCreateWorkspace={() => { setMobileOpen(false); setCreateDialogOpen(true); }}
                             tNav={tNav}
@@ -289,6 +296,41 @@ export function Sidebar() {
                                 </Tooltip>
                             );
                         })}
+                        {(() => {
+                            const perfBtn = (
+                                <Button
+                                    variant="ghost"
+                                    className={cn(
+                                        "gap-3 overflow-hidden relative h-auto",
+                                        expanded ? "w-full justify-start px-3 py-2" : "h-10 w-10 justify-center p-0",
+                                    )}
+                                    asChild
+                                >
+                                    <a
+                                        href={modelPerfUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <BarChart3 className="h-5 w-5 shrink-0" />
+                                        {expanded && (
+                                            <>
+                                                <span className="whitespace-nowrap flex-1">
+                                                    {tNav("modelPerformance")}
+                                                </span>
+                                                <ExternalLink className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                                            </>
+                                        )}
+                                    </a>
+                                </Button>
+                            );
+                            if (expanded) return perfBtn;
+                            return (
+                                <Tooltip>
+                                    <TooltipTrigger asChild>{perfBtn}</TooltipTrigger>
+                                    <TooltipContent side="right">{tNav("modelPerformance")}</TooltipContent>
+                                </Tooltip>
+                            );
+                        })()}
                     </nav>
 
                     {/* Bottom: User profile + collapse toggle */}
@@ -411,6 +453,7 @@ function MobileSidebar({
     switchOrg,
     user,
     openAlertCount,
+    modelPerfUrl,
     onNavigate,
     onCreateWorkspace,
     tNav,
@@ -423,6 +466,7 @@ function MobileSidebar({
     switchOrg: (id: string) => void;
     user: any;
     openAlertCount: number;
+    modelPerfUrl: string;
     onNavigate: () => void;
     onCreateWorkspace: () => void;
     tNav: (key: string) => string;
@@ -491,6 +535,22 @@ function MobileSidebar({
                         </Button>
                     );
                 })}
+                <Button
+                    variant="ghost"
+                    className="h-auto w-full justify-start gap-3 px-3 py-2"
+                    asChild
+                >
+                    <a
+                        href={modelPerfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={onNavigate}
+                    >
+                        <BarChart3 className="h-5 w-5" />
+                        <span className="flex-1">{tNav("modelPerformance")}</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
+                    </a>
+                </Button>
             </nav>
             <Separator />
             <div className="px-3 py-3">

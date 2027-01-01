@@ -31,6 +31,8 @@ class WeatherDailyOut(BaseModel):
     shortwave_radiation_sum: float | None = None
     wind_speed_10m_max: float | None = None
     cloud_cover_mean: int | None = None
+    relative_humidity_mean: float | None = None
+    source_dataset: str | None = None
     gdd_daily: float | None = None
     gdd_cumulative: float | None = None
     water_balance_30d_mm: float | None = None
@@ -69,6 +71,8 @@ class WeatherSummaryOut(BaseModel):
     heat_stress_days: int = 0
     avg_soil_moisture_top: float | None = None
     drought_index: float | None = None
+    drought_index_method: str = "moisture_balance_ratio_30d"
+    gdd_base_temp_c: float = 10.0
     data_source: str = "open-meteo"
     last_updated: datetime | None = None
 
@@ -97,3 +101,48 @@ class WeatherBackfillResponse(BaseModel):
     field_id: uuid.UUID
     status: str
     message: str
+
+
+# ── Multi-Window Historical Weather & Terrain ────────────────────────
+
+
+class WeatherWindowsResponse(BaseModel):
+    field_id: str
+    reference_date: date
+    source: str
+    source_type: str
+    spatial_resolution_km: float
+    regional_disclaimer: str
+    windows: dict[str, dict]
+    source_specs: dict[str, dict]
+
+
+class FieldTerrainOut(BaseModel):
+    field_id: str
+    dem_source: str
+    crs_epsg: int
+    resolution_m: float
+    local_context_km: float
+    elevation_m: float | None = None
+    elevation_median_m: float | None = None
+    elevation_min_m: float | None = None
+    elevation_max_m: float | None = None
+    elevation_stddev_m: float | None = None
+    relief_m: float | None = None
+    slope_deg: float | None = None
+    slope_pct: float | None = None
+    aspect_deg: float | None = None
+    northness: float | None = None
+    eastness: float | None = None
+    tri_m: float | None = None
+    tpi_150m: float | None = None
+    tpi_300m: float | None = None
+    profile_curvature: float | None = None
+    plan_curvature: float | None = None
+    mean_curvature: float | None = None
+    twi_mean: float | None = None
+    landform_class: str | None = None
+    drainage_proxy_label: str | None = None
+    warnings: list[str] = []
+    source_specs: dict[str, dict] = {}
+    computed_at: datetime | None = None

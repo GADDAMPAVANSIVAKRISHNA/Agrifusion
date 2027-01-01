@@ -1,0 +1,11 @@
+stage,remaining_rows,excluded_at_stage,unique_50km_blocks,unique_states,reason
+1_all_canonical_shc,5124657,0,1229,33,"Full deduplicated canonical SHC Parquet pool (5,181,660 raw - 57,003 exact clones)"
+2_unseen_50km_blocks_raw,81153,5043504,227,29,"Retain only rows outside all 1,156 training/validation/retrospective-test 50 km EPSG:7755 blocks"
+3_coord_valid_india_district_qc,80670,483,198,27,Exclude outside-India / coarse <=2dec / >250 km district-centroid outliers
+4_temporal_exact_day_cycle_ok,5635,75035,75,22,"Exclude missing/imprecise-date SHC cycles (2015-17, 2017-19, 2019-21)"
+5_both_targets_ph_oc_present,5626,9,73,21,"Require both valid ph_clean and oc_pct_clean targets (Step 8 preliminary count: 5,626 rows / 73 blocks)"
+6_exclude_conflicting_same_site_date,1881,3745,66,20,"Exclude same_site_date_conflicting_lab rows (Step 8 preliminary count: 1,881 rows / 66 blocks / 20 states)"
+7_exclude_cross_set_lab12_clones,1880,1,66,20,"Exclude cross-set identical 12-nutrient lab assay clone vs 10,000-row dataset"
+8_exclude_lt10km_and_era5_overlap,1718,162,59,20,Enforce pre-registered >= 10.0 km geodesic buffer + disjoint 0.1-deg ERA5-Land weather cell
+9_dedup_within_11m_loc_group,954,764,59,20,Retain 1 deterministic row per location_group_id (~11 m) matching 10k research protocol (eliminates 407-row Odisha cluster pseudoreplication)
+10_dedup_within_confirmatory_lab12_clones,948,6,59,20,"Collapse shifted-GPS identical (state, district, sample_date, 12-nutrient lab hash) portal copies to 1 representative"

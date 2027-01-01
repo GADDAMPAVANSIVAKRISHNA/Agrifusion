@@ -51,6 +51,9 @@ os.environ.setdefault("GDAL_HTTP_MERGE_CONSECUTIVE_RANGES", "YES")
 os.environ.setdefault("GDAL_HTTP_MULTIPLEX", "YES")
 os.environ.setdefault("VSI_CACHE", "TRUE")
 os.environ.setdefault("VSI_CACHE_SIZE", "5000000")
+os.environ.setdefault("GDAL_HTTP_MAX_RETRY", "3")
+os.environ.setdefault("GDAL_HTTP_RETRY_DELAY", "2")
+os.environ.setdefault("GDAL_HTTP_TIMEOUT", "60")
 
 RETRY_DELAYS = [60, 300, 900]  # Per PRD Section 7.4
 
@@ -145,25 +148,48 @@ def search_scenes(
         entry = weekly[week_str]
         item = entry["item"]
 
-        # Resolve band HREFs using the index's stac_asset_map
+        # Resolve band HREFs and radiometric scale/offset from STAC raster:bands
         band_hrefs: dict[str, str | None] = {}
+        band_meta: dict[str, dict[str, float | None]] = {}
         for band_key in index_def.bands:
             href = None
+            scale = 1.0
+            offset = 0.0
+            nodata = 0.0
             for asset_name in index_def.stac_asset_map.get(band_key, (band_key,)):
                 asset = item.assets.get(asset_name)
                 if asset:
                     href = asset.href
+                    rb = (asset.extra_fields or {}).get("raster:bands")
+                    if isinstance(rb, list) and rb and isinstance(rb[0], dict):
+                        scale = float(rb[0].get("scale", 1.0))
+                        offset = float(rb[0].get("offset", 0.0))
+                        if rb[0].get("nodata") is not None:
+                            nodata = float(rb[0]["nodata"])
                     break
             band_hrefs[band_key] = href
+            band_meta[band_key] = {"scale": scale, "offset": offset, "nodata": nodata}
+
+        scl_asset = item.assets.get("scl") or item.assets.get("SCL")
+        scl_href = scl_asset.href if scl_asset else None
 
         # Only include scene if all required bands resolved
         if all(band_hrefs.values()):
             scenes.append(
                 {
                     "id": item.id,
+                    "collection": item.collection_id or STAC_COLLECTION,
                     "date": entry["date"],
                     "cloud_cover": entry["cloud"],
+                    "boa_offset_applied": item.properties.get(
+                        "earthsearch:boa_offset_applied"
+                    ),
+                    "processing_baseline": item.properties.get(
+                        "s2:processing_baseline"
+                    ),
                     "band_hrefs": band_hrefs,
+                    "band_meta": band_meta,
+                    "scl_href": scl_href,
                 }
             )
         else:
@@ -181,26 +207,126 @@ def search_scenes(
 # ── Band reading ─────────────────────────────────────────────────────
 
 
+def resolve_band_scaling(
+    stac_scale: float,
+    stac_offset: float,
+    src_scales: tuple[float, ...] | None = None,
+    src_offsets: tuple[float, ...] | None = None,
+    boa_offset_applied: bool | None = None,
+    collection_id: str | None = None,
+    valid_dn: np.ndarray | None = None,
+) -> tuple[float, float]:
+    """Resolve authoritative Sentinel-2 L2A (scale, offset) without double-subtracting.
+
+    Rules:
+    1. If the GeoTIFF header itself specifies non-identity scaling (e.g. Copernicus C1
+       ``sentinel-2-c1-l2a`` with ``scales=(0.0001,), offsets=(-0.1,)``), trust the file header.
+    2. For Element84 ``sentinel-2-l2a`` (``sentinel-cogs``): when ``earthsearch:boa_offset_applied``
+       is ``True``, the +1000 PB 04.00+ offset was already removed in the COG pixels even though
+       STAC ``raster:bands`` reports ``offset: -0.1`` -> use ``offset = 0.0``.
+    3. Element84 Earth-Search issues #66/#71 document ``sentinel-2-l2a`` PB >= 05.xx items
+       with ``boa_offset_applied=False`` whose COGs still have the +1000 offset removed
+       (all dark visible pixels lie below 1000 DN). When GeoTIFF headers are identity ``(1, 0)``,
+       ``collection_id == "sentinel-2-l2a"``, ``stac_offset < 0``, and valid pixels exist below
+       the +1000 PB04+ pedestal (``min_valid_dn < 950``), treat the COG as already harmonized
+       (``offset = 0.0``); only keep ``stac_offset`` if all valid pixels are ``>= 950``.
+    """
+    if src_scales and src_offsets:
+        t_scale = float(src_scales[0])
+        t_offset = float(src_offsets[0])
+        if t_scale != 1.0 or t_offset != 0.0:
+            return t_scale, t_offset
+
+    eff_scale = float(stac_scale) if stac_scale != 1.0 else 0.0001
+    eff_offset = float(stac_offset)
+
+    if boa_offset_applied is True:
+        return eff_scale, 0.0
+
+    if eff_offset < 0.0 and collection_id == "sentinel-2-l2a":
+        if valid_dn is not None and valid_dn.size > 0 and float(np.nanmin(valid_dn)) < 950.0:
+            return eff_scale, 0.0
+
+    return eff_scale, eff_offset
+
+
 def read_band_windowed(
-    href: str, bounds: tuple, target_shape: tuple, target_transform
+    href: str,
+    bounds: tuple,
+    target_shape: tuple,
+    target_transform,
+    scale: float = 1.0,
+    offset: float = 0.0,
+    nodata: float | None = 0.0,
+    boa_offset_applied: bool | None = None,
+    collection_id: str | None = None,
 ) -> np.ndarray:
-    """Read a band from a remote COG, windowed to field extent."""
+    """Read a band from a remote COG, apply authoritative scale/offset, and reproject."""
     with rasterio.open(href) as src:
         src_bounds = transform_bounds("EPSG:4326", src.crs, *bounds)
         window = rasterio.windows.from_bounds(*src_bounds, transform=src.transform)
-        data = src.read(1, window=window, boundless=True, fill_value=0)
+        src_nodata = src.nodata if src.nodata is not None else nodata
+        fill_val = src_nodata if src_nodata is not None else 0
+        data = src.read(1, window=window, boundless=True, fill_value=fill_val).astype(
+            np.float32
+        )
 
-        dst = np.zeros(target_shape, dtype=np.float32)
+        if src_nodata is not None:
+            data = np.where(data == src_nodata, np.nan, data)
+
+        valid = np.isfinite(data)
+        eff_scale, eff_offset = resolve_band_scaling(
+            stac_scale=scale,
+            stac_offset=offset,
+            src_scales=src.scales,
+            src_offsets=src.offsets,
+            boa_offset_applied=boa_offset_applied,
+            collection_id=collection_id,
+            valid_dn=data[valid],
+        )
+
+        # Convert DN -> physical BOA surface reflectance before reprojection
+        data[valid] = np.clip(data[valid] * eff_scale + eff_offset, 0.0, 1.5)
+
+        dst = np.full(target_shape, np.nan, dtype=np.float32)
         reproject(
-            source=data.astype(np.float32),
+            source=data,
             destination=dst,
             src_transform=rasterio.windows.transform(window, src.transform),
             src_crs=src.crs,
             dst_transform=target_transform,
             dst_crs="EPSG:4326",
+            src_nodata=np.nan,
+            dst_nodata=np.nan,
             resampling=Resampling.bilinear,
         )
         return dst
+
+
+# Sentinel-2 L2A Scene Classification Layer classes to mask out:
+# 0=No Data, 1=Saturated/Defective, 3=Cloud Shadows, 8=Cloud Medium, 9=Cloud High, 10=Thin Cirrus
+_SCL_CLOUD_MASK_CLASSES = (0, 1, 3, 8, 9, 10)
+
+
+def read_scl_cloud_mask(
+    href: str, bounds: tuple, target_shape: tuple, target_transform
+) -> np.ndarray:
+    """Read Sentinel-2 SCL band and return a boolean mask where True = clear pixel."""
+    with rasterio.open(href) as src:
+        src_bounds = transform_bounds("EPSG:4326", src.crs, *bounds)
+        window = rasterio.windows.from_bounds(*src_bounds, transform=src.transform)
+        data = src.read(1, window=window, boundless=True, fill_value=0)
+        dst = np.zeros(target_shape, dtype=np.uint8)
+        reproject(
+            source=data,
+            destination=dst,
+            src_transform=rasterio.windows.transform(window, src.transform),
+            src_crs=src.crs,
+            dst_transform=target_transform,
+            dst_crs="EPSG:4326",
+            resampling=Resampling.nearest,
+        )
+        return ~np.isin(dst, _SCL_CLOUD_MASK_CLASSES)
 
 
 # ── COG writing ──────────────────────────────────────────────────────
@@ -478,11 +604,45 @@ def process_scene(
         "download_bands",
         {"scene": scene_idx + 1, "total_scenes": total_scenes, "scene_id": scene_id},
     )
+    band_meta = scene.get("band_meta") or {}
     bands: dict[str, np.ndarray] = {}
     for band_key, href in band_hrefs.items():
+        meta = band_meta.get(band_key, {})
         bands[band_key] = read_band_windowed(
-            href, bounds, target_shape, target_transform
+            href,
+            bounds,
+            target_shape,
+            target_transform,
+            scale=meta.get("scale", 1.0),
+            offset=meta.get("offset", 0.0),
+            nodata=meta.get("nodata", 0.0),
+            boa_offset_applied=scene.get("boa_offset_applied"),
+            collection_id=scene.get("collection"),
         )
+
+    clear_mask = field_mask
+    scl_href = scene.get("scl_href")
+    if scl_href:
+        try:
+            scl_clear = read_scl_cloud_mask(
+                scl_href, bounds, target_shape, target_transform
+            )
+            clear_mask = field_mask & scl_clear
+            field_px = int(np.count_nonzero(field_mask))
+            clear_px = int(np.count_nonzero(clear_mask))
+            if field_px > 0 and (clear_px / field_px) < 0.5:
+                logger.info(
+                    "scene_skipped_cloudy_field",
+                    scene_id=scene_id,
+                    index=index_key,
+                    date=str(scene_date),
+                    clear_pct=round(100.0 * clear_px / field_px, 1),
+                )
+                return None
+        except Exception as scl_err:
+            logger.warning(
+                "scl_mask_read_failed", scene_id=scene_id, error=str(scl_err)
+            )
     complete_step(session, job, "download_bands")
 
     # -- compute index --
@@ -490,8 +650,17 @@ def process_scene(
     kwargs = extra_params or {}
     index_data = index_def.formula(bands, **kwargs)
     index_data[~np.isfinite(index_data)] = np.nan
-    index_data[~field_mask] = np.nan
+    index_data[~clear_mask] = np.nan
     complete_step(session, job, compute_step)
+
+    if not np.any(np.isfinite(index_data)):
+        logger.info(
+            "scene_skipped_no_valid_pixels",
+            scene_id=scene_id,
+            index=index_key,
+            date=str(scene_date),
+        )
+        return None
 
     # -- write COG --
     update_job_progress(session, job, "write_cog")
@@ -531,9 +700,12 @@ def process_scene(
         },
         provenance_json={
             "scene_id": scene_id,
+            "collection": scene.get("collection"),
+            "processing_baseline": scene.get("processing_baseline"),
+            "boa_offset_applied": scene.get("boa_offset_applied"),
             "bands": band_hrefs,
             "processed_at": datetime.now(timezone.utc).isoformat(),
-            "pipeline_version": "2.0.0",
+            "pipeline_version": "2.1.0",
         },
     )
     stmt = (

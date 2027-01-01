@@ -1,0 +1,30 @@
+# Isolated non-production Option D worker configuration (Phase 8 Step 4)
+queue:
+  future_name: ai_soil_inference
+  backend: in_memory_local_test_queue
+  redis_adapter_enabled: false   # MUST stay false during Step 4
+  production_redis_connected: false
+
+execution:
+  mode: offline_experimental
+  concurrency: 1
+  default_batch_size: 64
+  max_request_bytes: 1048576
+  timeout_s_default: 30
+  lazy_model_loading: true
+  max_cached_torch_models: 1
+
+security:
+  run_as_uid: 10001
+  run_as_gid: 10001
+  read_only_root_filesystem: true
+  mount_artifacts_read_only: /models_ro
+  allow_arbitrary_model_paths: false
+  verify_sha256_before_load: true
+  mount_credentials: false
+  outbound_network_access: false
+
+resources_reference:
+  # Provisional engineering targets — verify enforcement inside real Linux container before deployment
+  memory_budget_check_see: AGRIFUSION_WORKER_RESOURCE_RECOMMENDATION.md
+  cpus_suggested: 1.0

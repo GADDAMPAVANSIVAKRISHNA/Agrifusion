@@ -1,0 +1,69 @@
+{
+  "config_name": "agrifusion_feature_engineering",
+  "version": "1.0.0",
+  "seed": 42,
+  "source_dataset": "services/api/data/features/stage_10000_v1.0.0/agrifusion_features_10000_v1.0.0.parquet",
+  "source_sequences": "services/api/data/features/stage_10000_v1.0.0/agrifusion_sequences_10000_v1.0.0.parquet",
+  "deterministic_engineering": {
+    "sentinel1": {
+      "calibration": "COPERNICUS/S1_GRD_FLOAT sigma0 linear power",
+      "db_conversion": "10 * log10(linear)",
+      "ratio_domain": "linear power",
+      "temporal_summaries": ["mean", "median", "min", "max", "population_std", "observation_count"],
+      "orbit_filter": "dominant orbit plus relative orbit preserved"
+    },
+    "sentinel2": {
+      "reflectance_scale": 0.0001,
+      "indices": ["NDVI", "EVI", "SAVI", "NDWI", "NDMI", "BSI", "NDRE1", "NDRE2", "CI_rededge"],
+      "temporal_summaries": ["mean", "median", "min", "max", "population_std", "observation_count"],
+      "missing_if_bands_missing": true
+    },
+    "landsat": {
+      "thermal_native_resolution_m": 100.0,
+      "lst_unit": "degrees Celsius",
+      "lst_quarantine": "lst_c_mean < 0 C AND abs(lst_c_mean - wx_30d_temp_mean_c) > 25 C",
+      "raw_value_preserved": true,
+      "temporal_summaries": ["mean", "median", "min", "max", "population_std", "observation_count"]
+    },
+    "weather": {
+      "source": "GEE ECMWF ERA5-Land daily aggregate",
+      "windows_days": [7, 14, 30, 60, 90],
+      "differences": [
+        "wx_temp_7d_minus_30d_c",
+        "wx_temp_30d_minus_90d_c",
+        "wx_precip_7d_minus_30d_mm",
+        "wx_precip_30d_minus_90d_mm",
+        "wx_et0_30d_minus_90d_mm",
+        "wx_water_balance_30d_minus_90d_mm"
+      ],
+      "future_observations": "excluded"
+    },
+    "terrain": {
+      "source": "Copernicus DEM GLO-30 plus MERIT Hydro",
+      "aspect_representation": ["ter_northness", "ter_eastness"],
+      "wetness_is_proxy": true
+    }
+  },
+  "fitted_only_after_splits": {
+    "global_scalers": false,
+    "imputers": false,
+    "pca": false,
+    "statistical_outlier_thresholds": false,
+    "feature_selection": false,
+    "fit_scope": "training partition only"
+  },
+  "missing_modality_policy": {
+    "null_fill": false,
+    "fabricated_values": false,
+    "complete_case": "supported",
+    "partial_modality": "preserved",
+    "direct_model_support": "documented per future model"
+  },
+  "leakage": {
+    "target_columns_removed": true,
+    "raw_coordinates_removed_from_predictors": true,
+    "identifiers_removed_from_predictors": true,
+    "future_observations_removed": true,
+    "allowlist_module": "services/api/app/core/feature_allowlist.py"
+  }
+}

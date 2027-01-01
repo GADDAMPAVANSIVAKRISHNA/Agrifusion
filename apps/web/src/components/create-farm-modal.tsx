@@ -99,7 +99,13 @@ export function CreateFarmModal({ children, onCreated }: CreateFarmModalProps) {
                                     id="farm-country"
                                     type="text"
                                     value={country}
-                                    onChange={(e) => setCountry(e.target.value)}
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        setCountry(val);
+                                        if (!timezone.trim() && val.trim().toLowerCase() === "india") {
+                                            setTimezone("Asia/Kolkata");
+                                        }
+                                    }}
                                     placeholder={t("placeholderCountry")}
                                 />
                             </div>

@@ -1,0 +1,333 @@
+{
+  "schema_version": "6.6.0",
+  "generated_at_utc": "2026-12-12T17:32:26.590484+00:00",
+  "audited_scope": "train (7,000) + validation (1,500) = 8,500 dev records; test (1,500) locked",
+  "spatial_image_patches_available": false,
+  "genuine_temporal_sequences": {
+    "s1": {
+      "display_name": "Sentinel-1 GRD IW SAR",
+      "channels": [
+        "vv_db",
+        "vh_db",
+        "rvi"
+      ],
+      "time_feature": "time_offset_days (days elapsed before sampling_date, integer >= 0)",
+      "lookback_days": 45,
+      "native_resolution": "10 m GRD IW (20 m point buffer, sigma0 linear power, single dominant orbit)",
+      "max_len_observed_dev": 5,
+      "median_len_dev": 4.0,
+      "available_pct_dev": 99.08,
+      "channel_units": {
+        "vv_db": "dB (sigma0)",
+        "vh_db": "dB (sigma0)",
+        "rvi": "dimensionless dual-pol 4*VH/(VV+VH)"
+      },
+      "padding_policy": "Right-pad ragged sequences to batch/max length with 0.0; padding_mask=1 for valid observation, 0 for pad; availability_mask=1 if count>=1 else 0; all-pad modalities short-circuited before softmax attention to avoid NaN",
+      "landsat_sequence_qa_policy": "All channel values clipped/masked strictly for non-finite values; fold-train median/z-score computed over padding_mask==1 valid items only."
+    },
+    "s2": {
+      "display_name": "Sentinel-2 L2A Optical (Harmonized)",
+      "channels": [
+        "ndvi",
+        "ndmi",
+        "bsi"
+      ],
+      "time_feature": "time_offset_days (days elapsed before sampling_date, integer >= 0)",
+      "lookback_days": 45,
+      "native_resolution": "10 m / 20 m optical (20 m point buffer, SCL cloud-masked)",
+      "max_len_observed_dev": 99,
+      "median_len_dev": 7.0,
+      "available_pct_dev": 98.86,
+      "channel_units": {
+        "ndvi": "dimensionless [-1, 1]",
+        "ndmi": "dimensionless [-1, 1]",
+        "bsi": "dimensionless [-1, 1]"
+      },
+      "padding_policy": "Right-pad ragged sequences to batch/max length with 0.0; padding_mask=1 for valid observation, 0 for pad; availability_mask=1 if count>=1 else 0; all-pad modalities short-circuited before softmax attention to avoid NaN",
+      "landsat_sequence_qa_policy": "All channel values clipped/masked strictly for non-finite values; fold-train median/z-score computed over padding_mask==1 valid items only."
+    },
+    "ls": {
+      "display_name": "Landsat 8/9 Collection 2 Level-2",
+      "channels": [
+        "lst_c",
+        "ndvi"
+      ],
+      "time_feature": "time_offset_days (days elapsed before sampling_date, integer >= 0)",
+      "lookback_days": 60,
+      "native_resolution": "30 m optical; ~100 m native TIRS thermal on 30 m grid (30 m point buffer)",
+      "max_len_observed_dev": 24,
+      "median_len_dev": 6.0,
+      "available_pct_dev": 98.98,
+      "channel_units": {
+        "lst_c": "degrees Celsius (ST_B10)",
+        "ndvi": "dimensionless [-1, 1]"
+      },
+      "padding_policy": "Right-pad ragged sequences to batch/max length with 0.0; padding_mask=1 for valid observation, 0 for pad; availability_mask=1 if count>=1 else 0; all-pad modalities short-circuited before softmax attention to avoid NaN",
+      "landsat_sequence_qa_policy": "Pure satellite-only experiments (D03, D04) do NOT invoke weather columns; negative unflagged lst_c (< 0 C) inside ls_temporal_seq_json are masked to channel-invalid (treated as missing LST channel while retaining valid optical NDVI at that step) using a self-contained physical floor (lst_c < -5.0 C or cold-outlier check without weather)."
+    }
+  },
+  "static_covariate_groups": {
+    "weather": [
+      "wx_14d_et0_sum_mm",
+      "wx_14d_precip_sum_mm",
+      "wx_14d_temp_mean_c",
+      "wx_30d_et0_sum_mm",
+      "wx_30d_gdd_sum_c_days",
+      "wx_30d_precip_sum_mm",
+      "wx_30d_rh_mean_pct",
+      "wx_30d_soil_moisture_0_7cm",
+      "wx_30d_soil_temp_0_7cm_c",
+      "wx_30d_solar_rad_mean_mj_m2",
+      "wx_30d_temp_mean_c",
+      "wx_30d_vpd_mean_kpa",
+      "wx_30d_water_balance_mm",
+      "wx_30d_wind_max_mean_kmh",
+      "wx_60d_et0_sum_mm",
+      "wx_60d_precip_sum_mm",
+      "wx_60d_temp_mean_c",
+      "wx_60d_water_balance_mm",
+      "wx_7d_precip_sum_mm",
+      "wx_7d_temp_mean_c",
+      "wx_90d_et0_sum_mm",
+      "wx_90d_gdd_sum_c_days",
+      "wx_90d_heat_days_gt35c",
+      "wx_90d_precip_sum_mm",
+      "wx_90d_soil_moisture_28_100cm",
+      "wx_90d_soil_moisture_7_28cm",
+      "wx_90d_temp_mean_c",
+      "wx_90d_water_balance_mm",
+      "wx_et0_30d_minus_90d_mm",
+      "wx_precip_30d_minus_90d_mm",
+      "wx_precip_7d_minus_30d_mm",
+      "wx_temp_30d_minus_90d_c",
+      "wx_temp_7d_minus_30d_c",
+      "wx_water_balance_30d_minus_90d_mm"
+    ],
+    "terrain": [
+      "ter_aspect_deg",
+      "ter_eastness",
+      "ter_elevation_m",
+      "ter_landform_class",
+      "ter_northness",
+      "ter_profile_curvature",
+      "ter_slope_deg",
+      "ter_tpi_150m",
+      "ter_tri_m",
+      "ter_twi_mean"
+    ],
+    "sentinel1": [
+      "s1_days_before_ref",
+      "s1_delta_vh_db",
+      "s1_delta_vv_db",
+      "s1_rvi_mean",
+      "s1_rvi_mean_45d",
+      "s1_rvi_temporal_mean",
+      "s1_rvi_temporal_std",
+      "s1_scene_count_45d",
+      "s1_vh_db_mean",
+      "s1_vh_db_std_45d",
+      "s1_vh_temporal_max_db",
+      "s1_vh_temporal_mean_db",
+      "s1_vh_temporal_median_db",
+      "s1_vh_temporal_min_db",
+      "s1_vh_temporal_std_db",
+      "s1_vh_vv_ratio_linear",
+      "s1_vv_db_mean",
+      "s1_vv_db_std_45d",
+      "s1_vv_temporal_max_db",
+      "s1_vv_temporal_mean_db",
+      "s1_vv_temporal_median_db",
+      "s1_vv_temporal_min_db",
+      "s1_vv_temporal_std_db",
+      "s1_vv_vh_ratio_linear"
+    ],
+    "sentinel2": [
+      "s2_b11_swir1",
+      "s2_b12_swir2",
+      "s2_b2_blue",
+      "s2_b3_green",
+      "s2_b4_red",
+      "s2_b5_re1",
+      "s2_b6_re2",
+      "s2_b7_re3",
+      "s2_b8_nir",
+      "s2_b8a_nir_narrow",
+      "s2_bsi",
+      "s2_bsi_mean_45d",
+      "s2_bsi_temporal_mean",
+      "s2_ci_rededge",
+      "s2_clear_scene_count_45d",
+      "s2_days_before_ref",
+      "s2_evi",
+      "s2_ndmi",
+      "s2_ndmi_mean_45d",
+      "s2_ndmi_temporal_mean",
+      "s2_ndre1",
+      "s2_ndre2",
+      "s2_ndvi",
+      "s2_ndvi_mean_45d",
+      "s2_ndvi_std_45d",
+      "s2_ndvi_temporal_max",
+      "s2_ndvi_temporal_mean",
+      "s2_ndvi_temporal_median",
+      "s2_ndvi_temporal_min",
+      "s2_ndvi_temporal_std",
+      "s2_ndwi",
+      "s2_savi",
+      "s2_valid_pixel_pct"
+    ],
+    "landsat_all": [
+      "ls_blue_mean",
+      "ls_bsi_mean",
+      "ls_clear_scene_count_60d",
+      "ls_days_before_ref",
+      "ls_evi_mean",
+      "ls_green_mean",
+      "ls_lst_c_usable",
+      "ls_lst_observation_count",
+      "ls_lst_temporal_max_c",
+      "ls_lst_temporal_mean_c",
+      "ls_lst_temporal_median_c",
+      "ls_lst_temporal_min_c",
+      "ls_lst_temporal_std_c",
+      "ls_ndmi_mean",
+      "ls_ndvi_mean",
+      "ls_ndvi_temporal_mean",
+      "ls_ndvi_temporal_std",
+      "ls_ndwi_mean",
+      "ls_nir_mean",
+      "ls_red_mean",
+      "ls_savi_mean",
+      "ls_st_qa_k_mean",
+      "ls_swir1_mean",
+      "ls_swir2_mean",
+      "ls_valid_pixel_pct"
+    ],
+    "landsat_pure_no_weather_qa": [
+      "ls_blue_mean",
+      "ls_bsi_mean",
+      "ls_clear_scene_count_60d",
+      "ls_days_before_ref",
+      "ls_evi_mean",
+      "ls_green_mean",
+      "ls_lst_observation_count",
+      "ls_lst_temporal_max_c",
+      "ls_lst_temporal_mean_c",
+      "ls_lst_temporal_median_c",
+      "ls_lst_temporal_min_c",
+      "ls_lst_temporal_std_c",
+      "ls_ndmi_mean",
+      "ls_ndvi_mean",
+      "ls_ndvi_temporal_mean",
+      "ls_ndvi_temporal_std",
+      "ls_ndwi_mean",
+      "ls_nir_mean",
+      "ls_red_mean",
+      "ls_savi_mean",
+      "ls_st_qa_k_mean",
+      "ls_swir1_mean",
+      "ls_swir2_mean",
+      "ls_valid_pixel_pct"
+    ]
+  },
+  "experiment_dependency_manifests": {
+    "D01": {
+      "sequences": [],
+      "static": [
+        "weather",
+        "terrain"
+      ],
+      "total_static_raw_cols": 44,
+      "uses_weather": true
+    },
+    "D02": {
+      "sequences": [],
+      "static": [
+        "sentinel1",
+        "sentinel2",
+        "landsat_all",
+        "weather",
+        "terrain"
+      ],
+      "total_static_raw_cols": 126,
+      "uses_weather": true
+    },
+    "D03": {
+      "sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "static": [],
+      "total_static_raw_cols": 0,
+      "uses_weather": false,
+      "uses_ls_lst_c_usable": false
+    },
+    "D04": {
+      "sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "static": [],
+      "total_static_raw_cols": 0,
+      "uses_weather": false,
+      "uses_ls_lst_c_usable": false
+    },
+    "D05": {
+      "sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "static": [
+        "weather",
+        "terrain"
+      ],
+      "total_static_raw_cols": 44,
+      "uses_weather": true
+    },
+    "D06": {
+      "sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "static": [
+        "weather",
+        "terrain"
+      ],
+      "total_static_raw_cols": 44,
+      "uses_weather": true
+    },
+    "D07": {
+      "sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "static": [
+        "weather",
+        "terrain"
+      ],
+      "total_static_raw_cols": 44,
+      "uses_weather": true
+    },
+    "D08": {
+      "sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "static": [
+        "sentinel1",
+        "sentinel2",
+        "landsat_all",
+        "weather",
+        "terrain"
+      ],
+      "total_static_raw_cols": 126,
+      "uses_weather": true
+    }
+  }
+}

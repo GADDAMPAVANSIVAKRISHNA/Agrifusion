@@ -1,0 +1,321 @@
+{
+  "manifest_version": "6.8.0",
+  "generated_at_utc": "2026-12-18T17:44:48.904293+00:00",
+  "total_selected_bundles": 8,
+  "artifacts": [
+    {
+      "model_id": "S4_opt_xgboost_ph_clean",
+      "role_key": "recommended_soil_ph_model",
+      "targets": [
+        "ph_clean"
+      ],
+      "runtime_env": "python311_tabular",
+      "files": [
+        {
+          "path": "services/api/model_development/phase6_step4_output/ph_clean_xgboost_optimized_model.json",
+          "sha256": "b301d0e6ce0978abea370a5ba845184e18d54f4924fb1402be4d40ee7caebc26",
+          "bytes": 8121554,
+          "category": "selected_model_recommended_soil_ph_model"
+        },
+        {
+          "path": "services/api/model_development/phase6_step4_output/ph_clean_xgboost_optimized_preprocessor.joblib",
+          "sha256": "4edab663f4db5ad123eebbd876c477cd42a29da4541ad061bfc7757c090d3582",
+          "bytes": 1842,
+          "category": "selected_preprocessor_recommended_soil_ph_model"
+        }
+      ],
+      "reload_verification": {
+        "target": "ph_clean",
+        "validation_rows_verified": 1500,
+        "raw_feature_count": 126,
+        "reload_max_abs_diff": 0.0,
+        "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+        "val0_reproduced_pred": 7.412333965301514,
+        "val0_measured_true": 6.9,
+        "passed": true
+      }
+    },
+    {
+      "model_id": "S6_D01_oc_pct_clean",
+      "role_key": "recommended_soil_oc_model",
+      "targets": [
+        "oc_pct_clean"
+      ],
+      "runtime_env": "python314_torch",
+      "files": [
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/model_state.pt",
+          "sha256": "c5127786e5064de96911c0236f26a36452fa3b602992c64d95ec5a4a79271b3f",
+          "bytes": 25989,
+          "category": "selected_model_recommended_soil_oc_model"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/preprocessor_meta.json",
+          "sha256": "d8c84c8dc7834ae3009d166f215f5f264c078eaf602b6233260e059d148f1da5",
+          "bytes": 3117,
+          "category": "selected_model_recommended_soil_oc_model"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/static_transformer.joblib",
+          "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+          "bytes": 7963,
+          "category": "selected_model_recommended_soil_oc_model"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/preprocessor_meta.json",
+          "sha256": "d8c84c8dc7834ae3009d166f215f5f264c078eaf602b6233260e059d148f1da5",
+          "bytes": 3117,
+          "category": "selected_preprocessor_recommended_soil_oc_model"
+        }
+      ],
+      "reload_verification": {
+        "target": "oc_pct_clean",
+        "validation_rows_verified": 1500,
+        "param_count": 5441,
+        "reload_max_abs_diff": 0.0,
+        "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+        "val0_reproduced_pred": 0.38368820272109955,
+        "val0_measured_true": 0.49,
+        "passed": true
+      }
+    },
+    {
+      "model_id": "S5_A10_random_forest_oc_pct_clean",
+      "role_key": "recommended_unbiased_oc_tree",
+      "targets": [
+        "oc_pct_clean"
+      ],
+      "runtime_env": "python311_tabular",
+      "files": [
+        {
+          "path": "services/api/model_development/phase6_step5_output/models/A10_oc_pct_clean_random_forest_model.joblib",
+          "sha256": "ad3931cfa93284aeee631f73b08cb38c7d34b2959693adc2d66d23c4ee9d38b4",
+          "bytes": 761057,
+          "category": "selected_model_recommended_unbiased_oc_tree"
+        },
+        {
+          "path": "services/api/model_development/phase6_step5_output/models/A10_oc_pct_clean_random_forest_preprocessor.joblib",
+          "sha256": "b1896c074023b62033c52a0a3dfad886d7f4518e20396d3e18c4f5448c675692",
+          "bytes": 2258,
+          "category": "selected_preprocessor_recommended_unbiased_oc_tree"
+        }
+      ],
+      "reload_verification": {
+        "target": "oc_pct_clean",
+        "validation_rows_verified": 1500,
+        "raw_feature_count": 44,
+        "reload_max_abs_diff": 4.440892098500626e-16,
+        "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+        "val0_reproduced_pred": 0.41634479821212705,
+        "val0_measured_true": 0.49,
+        "passed": true
+      }
+    },
+    {
+      "model_id": "S7_M03",
+      "role_key": "recommended_unified_multitask_model",
+      "targets": [
+        "ph_clean",
+        "oc_pct_clean"
+      ],
+      "runtime_env": "python314_torch",
+      "files": [
+        {
+          "path": "services/api/model_development/phase6_step7_output/models/M03_s42/model_state.pt",
+          "sha256": "7ed67b54386d5ffc8ab5b099ec399727c9b215b1b2c203c99c23bc9199899dc3",
+          "bytes": 256557,
+          "category": "selected_model_recommended_unified_multitask_model"
+        },
+        {
+          "path": "services/api/model_development/phase6_step7_output/models/M03_s42/preprocessor_meta.json",
+          "sha256": "469a8eaf7d6d61bf0cc2a13cd9eabcd48701c38824a6db4f406ce332f398d6c2",
+          "bytes": 4321,
+          "category": "selected_model_recommended_unified_multitask_model"
+        },
+        {
+          "path": "services/api/model_development/phase6_step7_output/models/M03_s42/static_transformer.joblib",
+          "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+          "bytes": 7963,
+          "category": "selected_model_recommended_unified_multitask_model"
+        },
+        {
+          "path": "services/api/model_development/phase6_step7_output/models/M03_s42/preprocessor_meta.json",
+          "sha256": "469a8eaf7d6d61bf0cc2a13cd9eabcd48701c38824a6db4f406ce332f398d6c2",
+          "bytes": 4321,
+          "category": "selected_preprocessor_recommended_unified_multitask_model"
+        }
+      ],
+      "reload_verification": {
+        "target": "ph_clean,oc_pct_clean",
+        "validation_rows_verified": 1500,
+        "param_count": 54405,
+        "reload_max_abs_diff_ph": 0.0,
+        "reload_max_abs_diff_oc": 0.0,
+        "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+        "val0_reproduced_ph": 7.053610939596945,
+        "val0_reproduced_oc": 0.4642046520374834,
+        "passed": true
+      }
+    },
+    {
+      "model_id": "S6_D01_ph_clean",
+      "role_key": "recommended_lightweight_baseline_ph",
+      "targets": [
+        "ph_clean"
+      ],
+      "runtime_env": "python314_torch",
+      "files": [
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/model_state.pt",
+          "sha256": "fc8da0776b5fa3920e0927e6593e91e232c767b9a9f9ea8d4062b9f19c6f6af3",
+          "bytes": 25989,
+          "category": "selected_model_recommended_lightweight_baseline_ph"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/preprocessor_meta.json",
+          "sha256": "9271cb0cc4f7adbce4a77f2f93ef0fe187c87e22db6635d06e51e4358a460604",
+          "bytes": 3112,
+          "category": "selected_model_recommended_lightweight_baseline_ph"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/static_transformer.joblib",
+          "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+          "bytes": 7963,
+          "category": "selected_model_recommended_lightweight_baseline_ph"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/preprocessor_meta.json",
+          "sha256": "9271cb0cc4f7adbce4a77f2f93ef0fe187c87e22db6635d06e51e4358a460604",
+          "bytes": 3112,
+          "category": "selected_preprocessor_recommended_lightweight_baseline_ph"
+        }
+      ],
+      "reload_verification": {
+        "target": "ph_clean",
+        "validation_rows_verified": 1500,
+        "param_count": 5441,
+        "reload_max_abs_diff": 0.0,
+        "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+        "val0_reproduced_pred": 7.400501190583266,
+        "val0_measured_true": 6.9,
+        "passed": true
+      }
+    },
+    {
+      "model_id": "S1_ridge_oc_pct_clean",
+      "role_key": "recommended_linear_interpretable_oc",
+      "targets": [
+        "oc_pct_clean"
+      ],
+      "runtime_env": "python311_tabular",
+      "files": [
+        {
+          "path": "services/api/model_development/phase6_step1_output/oc_pct_clean_ridge_model.joblib",
+          "sha256": "cbce4992d7879eb42d1824ae66ea68b1f3c324dcdfceb14918fc2d0d1ed85b38",
+          "bytes": 19960,
+          "category": "selected_model_recommended_linear_interpretable_oc"
+        }
+      ],
+      "reload_verification": {
+        "target": "oc_pct_clean",
+        "validation_rows_verified": 1500,
+        "raw_feature_count": 126,
+        "reload_max_abs_diff": 0.0,
+        "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+        "val0_reproduced_pred": 0.5825215072208464,
+        "val0_measured_true": 0.49,
+        "passed": true
+      }
+    },
+    {
+      "model_id": "S7_M05",
+      "role_key": "recommended_missing_modality_fallback_multitask",
+      "targets": [
+        "ph_clean",
+        "oc_pct_clean"
+      ],
+      "runtime_env": "python314_torch",
+      "files": [
+        {
+          "path": "services/api/model_development/phase6_step7_output/models/M05_s42/model_state.pt",
+          "sha256": "225404464d3116f1e4a8959dd401ee6c6fb4fc095b9bb536f75a9e5ed7601e7a",
+          "bytes": 402977,
+          "category": "selected_model_recommended_missing_modality_fallback_multitask"
+        },
+        {
+          "path": "services/api/model_development/phase6_step7_output/models/M05_s42/preprocessor_meta.json",
+          "sha256": "50af91c6423549565b45d3683ab73277e74f242155203e846fa1fd9189b384f7",
+          "bytes": 4321,
+          "category": "selected_model_recommended_missing_modality_fallback_multitask"
+        },
+        {
+          "path": "services/api/model_development/phase6_step7_output/models/M05_s42/static_transformer.joblib",
+          "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+          "bytes": 7963,
+          "category": "selected_model_recommended_missing_modality_fallback_multitask"
+        },
+        {
+          "path": "services/api/model_development/phase6_step7_output/models/M05_s42/preprocessor_meta.json",
+          "sha256": "50af91c6423549565b45d3683ab73277e74f242155203e846fa1fd9189b384f7",
+          "bytes": 4321,
+          "category": "selected_preprocessor_recommended_missing_modality_fallback_multitask"
+        }
+      ],
+      "reload_verification": {
+        "target": "ph_clean,oc_pct_clean",
+        "validation_rows_verified": 1500,
+        "param_count": 88709,
+        "reload_max_abs_diff_ph": 0.0,
+        "reload_max_abs_diff_oc": 0.0,
+        "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+        "val0_reproduced_ph": 7.123917403802488,
+        "val0_reproduced_oc": 0.45187638878168457,
+        "passed": true
+      }
+    },
+    {
+      "model_id": "S6_D05_moddrop15_ph_clean",
+      "role_key": "recommended_missing_modality_fallback_single",
+      "targets": [
+        "ph_clean"
+      ],
+      "runtime_env": "python314_torch",
+      "files": [
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/model_state.pt",
+          "sha256": "223e9514af4b22f9e4b89ad927809b3df2a967f087de31e0e174c4f865b71c8f",
+          "bytes": 234392,
+          "category": "selected_model_recommended_missing_modality_fallback_single"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/preprocessor_meta.json",
+          "sha256": "10b95891c1882935dd3cf324b64d1a94eab8ab0a994f6f89b32577910e588ea9",
+          "bytes": 3777,
+          "category": "selected_model_recommended_missing_modality_fallback_single"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/static_transformer.joblib",
+          "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+          "bytes": 7963,
+          "category": "selected_model_recommended_missing_modality_fallback_single"
+        },
+        {
+          "path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/preprocessor_meta.json",
+          "sha256": "10b95891c1882935dd3cf324b64d1a94eab8ab0a994f6f89b32577910e588ea9",
+          "bytes": 3777,
+          "category": "selected_preprocessor_recommended_missing_modality_fallback_single"
+        }
+      ],
+      "reload_verification": {
+        "target": "ph_clean",
+        "validation_rows_verified": 1500,
+        "param_count": 49988,
+        "reload_max_abs_diff": 0.0,
+        "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+        "val0_reproduced_pred": 7.060944757036098,
+        "val0_measured_true": 6.9,
+        "passed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "checksums": {
+    "AGRIFUSION_RANDOM_FOREST_ARTIFACT_MANIFEST.json": {
+      "bytes": 2615,
+      "sha256": "8e6caa345c8758ed052f02a17aa2f0d733f53246a11518f9511ee2aeee1280ee"
+    },
+    "AGRIFUSION_RANDOM_FOREST_CONFIG.json": {
+      "bytes": 889,
+      "sha256": "9def34f1b635357b4373f73306ccd8efd17208deba78e1b174b372075a55e5ec"
+    },
+    "AGRIFUSION_RANDOM_FOREST_CV_RESULTS.csv": {
+      "bytes": 2322,
+      "sha256": "35554797649d9017ac689a58789f0280ade1b5da41740a5274e70c929f240e8b"
+    },
+    "AGRIFUSION_RANDOM_FOREST_EXPERIMENT_MANIFEST.json": {
+      "bytes": 8297,
+      "sha256": "fe8920ec1da49fc06e93a8f1a3c4c7026140a1cdb8275edbce379835825ce688"
+    },
+    "AGRIFUSION_RANDOM_FOREST_FEATURE_IMPORTANCE.csv": {
+      "bytes": 32225,
+      "sha256": "c728ada87a6260ff72263db91cef9a86301f4d6ccb151f97e97bba95da4d2df9"
+    },
+    "AGRIFUSION_RANDOM_FOREST_INTERPRETABILITY_REPORT.md": {
+      "bytes": 1301,
+      "sha256": "27cd3d089a6a5970d0f9aceb96a0840356fec3f94daa12efd7fde909290f523b"
+    },
+    "AGRIFUSION_RANDOM_FOREST_METRICS.csv": {
+      "bytes": 484,
+      "sha256": "d7b0176ff6197e24b8b51a69d4fa59db73ab8f8906fcf19d33248a5cd2a56ee0"
+    },
+    "AGRIFUSION_RANDOM_FOREST_MODEL_COMPARISON.md": {
+      "bytes": 1802,
+      "sha256": "ff5829cf33ed68b243e752d67bfa650cc51a81746ddc7557fc65eca6623445d9"
+    },
+    "AGRIFUSION_RANDOM_FOREST_REPRODUCIBILITY_GUIDE.md": {
+      "bytes": 964,
+      "sha256": "b6e9f191805a51c18b74a0c995a2493f19c8bd01f644174c426b8f44a3f92e5b"
+    },
+    "AGRIFUSION_RANDOM_FOREST_RESIDUAL_ANALYSIS.md": {
+      "bytes": 1457,
+      "sha256": "d0599ed4c0c7d95cb3ece690a01d6d242ceae0e6b382e0fa546ef1fe62c734e4"
+    },
+    "AGRIFUSION_RANDOM_FOREST_RESIDUAL_SPATIAL_CORRELATION.csv": {
+      "bytes": 465,
+      "sha256": "1d71518f94057d469bae43c4501751d45c1acd902dbc22019a0229cebfbce248"
+    },
+    "PHASE_6_STEP_2_RANDOM_FOREST_DEVELOPMENT_REPORT.md": {
+      "bytes": 5039,
+      "sha256": "0c2a7414561363bd9897c5bb255956ec20f1066243d43060d084a7e99296e215"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_five_algorithm_comparison.png": {
+      "bytes": 60263,
+      "sha256": "5a599e9b62be1d003e7150ffb80ccfcf7ee202049b9f2f03f85dd7d2b3e422b2"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_five_algorithm_comparison.svg": {
+      "bytes": 51725,
+      "sha256": "0abcb14222baff8e9831e9e35b3ec9e55e58a26138cb38b3e627d3314e8109e1"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_actual_vs_predicted.png": {
+      "bytes": 105770,
+      "sha256": "fb58b0ec2f0339e8544a28541ea2ca3c9d8ba34a63a55d9437616e7b9f94f651"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_actual_vs_predicted.svg": {
+      "bytes": 258590,
+      "sha256": "0f7a5dee1f6794a40dfe0ea5099a10b271662f5f3da50bae8e7ed4a5e1c1e4eb"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_modality_importance.png": {
+      "bytes": 33282,
+      "sha256": "0d9e9929430520e54306d4ccffb3d235b2ba2e9a6de198508f2771013f5b9c7a"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_modality_importance.svg": {
+      "bytes": 28987,
+      "sha256": "2a30d1a0aae5d3c9e3c869abe67fa50389b874d5f83ce313a678316115069535"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_residual_histogram.png": {
+      "bytes": 34983,
+      "sha256": "da37bffa7a1738bb40d22fc8d7d28148d4dd5284c58d258380451cd6ddb03778"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_residual_histogram.svg": {
+      "bytes": 39018,
+      "sha256": "61a7b219cac89dbb461d22302fac8c135075a5942f3ef70d0e9775e273d7eea3"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_residual_vs_predicted.png": {
+      "bytes": 97677,
+      "sha256": "30a85c650c038f2f13af4c3687d539b698daba4b6ecdbe699333654ce6cc68b1"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_residual_vs_predicted.svg": {
+      "bytes": 258559,
+      "sha256": "7fcb7947a20adecb3172117e2e976c967cb53e18ad731e997db78e3414c0fad8"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_top20_impurity.png": {
+      "bytes": 109769,
+      "sha256": "62e5a3a502627730d39a79c99767cd82d0ccb8c35c255923b7c3fe55905af7b2"
+    },
+    "services/api/model_development/phase6_step2_output/charts/oc_pct_clean_random_forest_top20_impurity.svg": {
+      "bytes": 69412,
+      "sha256": "f738ee7a855cb2373ea51d70aa28ad27d6a42e3a9d50266ade1cb829adfecc39"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_five_algorithm_comparison.png": {
+      "bytes": 57621,
+      "sha256": "b67cae445a560e57c092acd0e665ed7ada0f214ff29e9ec145d6dbf919d6b8fb"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_five_algorithm_comparison.svg": {
+      "bytes": 50080,
+      "sha256": "b7442c8a8ac7a10aa7da0c4c625cf6f94fb18c0b6e8ee3302854162d23198382"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_actual_vs_predicted.png": {
+      "bytes": 184407,
+      "sha256": "7e8845be112ce828259362baca10e04ade7eabe853875be2daa046fa1c8642c5"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_actual_vs_predicted.svg": {
+      "bytes": 255621,
+      "sha256": "7c2328cb262d39a9a6fb7bb5c5de4c5f7f2e3da8b0d6149e966e512b4372cb7a"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_modality_importance.png": {
+      "bytes": 28276,
+      "sha256": "7f8839262178a2acdd3a1a99220b64d43a7bfef5eccd4be7160044e830d9fec1"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_modality_importance.svg": {
+      "bytes": 25511,
+      "sha256": "c2cabad61f26cd70942b053e97eed38770a2596b7c9478536bb347f13422cf07"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_residual_histogram.png": {
+      "bytes": 34507,
+      "sha256": "da4d59568d9405cc55cb8967bf12d5f5c640b89099631be1d3e5639170e54443"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_residual_histogram.svg": {
+      "bytes": 37005,
+      "sha256": "aaa0b0d75360423d9291877d1c0039c9bb0d1485d7454216820f54b936b64b1a"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_residual_vs_predicted.png": {
+      "bytes": 177611,
+      "sha256": "43fd85dcef8c32786a3d9752625a47398e339d3829f172b420e09e444c95a3e6"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_residual_vs_predicted.svg": {
+      "bytes": 258111,
+      "sha256": "4667e869304c922cdcc59182443d16a9881426e68c00d2daa630fa1cfadf550f"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_top20_impurity.png": {
+      "bytes": 121737,
+      "sha256": "7187151fa97cb8fd0f322c78273171258fc9f0b7e17314dbe49e07c61c133004"
+    },
+    "services/api/model_development/phase6_step2_output/charts/ph_clean_random_forest_top20_impurity.svg": {
+      "bytes": 73068,
+      "sha256": "f7e05adeae8b8790bafdfb9bc7d4a6900df6bde1de70b1653bc7705481e37e90"
+    },
+    "services/api/model_development/phase6_step2_output/oc_pct_clean_random_forest_model.joblib": {
+      "bytes": 37893139,
+      "sha256": "3e8e052199dd8ecd1e54b9a84614cc17307a1fbc31024ed6648f75d6942ee9db"
+    },
+    "services/api/model_development/phase6_step2_output/oc_pct_clean_random_forest_oof_predictions.parquet": {
+      "bytes": 188560,
+      "sha256": "ce4bfe98dbad96a0c86b468b4c990612fafcf8879c8b4e8495e34e1d9c77ef09"
+    },
+    "services/api/model_development/phase6_step2_output/oc_pct_clean_random_forest_validation_predictions.parquet": {
+      "bytes": 43939,
+      "sha256": "8762e9046d889376bbaebbfe01a93c4a40ad66ba8b229e31d6531ff3c2271487"
+    },
+    "services/api/model_development/phase6_step2_output/ph_clean_random_forest_model.joblib": {
+      "bytes": 51255187,
+      "sha256": "a08a1a1acc229c4ed5291b3308823d1ef21b62ce81b40af4c5837e9dbaea22ae"
+    },
+    "services/api/model_development/phase6_step2_output/ph_clean_random_forest_oof_predictions.parquet": {
+      "bytes": 186186,
+      "sha256": "d423b019b9a0358c61623a38d7d79105844c0d7ed50fcdcb13a4256b404be15f"
+    },
+    "services/api/model_development/phase6_step2_output/ph_clean_random_forest_validation_predictions.parquet": {
+      "bytes": 43389,
+      "sha256": "2c815ef6d4513fedb92770170ebe1d3806a314557652d8bfba9bcd35b0d306e5"
+    }
+  },
+  "generated_at_utc": "2026-12-11T05:08:07.085083+00:00",
+  "independent_test_metrics_generated": false,
+  "independent_test_predictions_generated": false,
+  "manifest_version": "1.0.0",
+  "models": 2,
+  "oof_prediction_files": 2,
+  "phase": "Phase 6 Step 2",
+  "test_records_locked": 1500,
+  "validation_prediction_files": 2
+}

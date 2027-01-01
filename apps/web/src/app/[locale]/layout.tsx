@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 import { Providers } from "@/components/providers";
 import { ToastProvider } from "@/components/toast-provider";
@@ -12,15 +12,52 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import NextTopLoader from "nextjs-toploader";
 
-const sans = IBM_Plex_Sans({
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
+const sans = localFont({
+    src: [
+        {
+            path: "../../fonts/ibm-plex-sans/IBMPlexSans-Regular.woff2",
+            weight: "400",
+            style: "normal",
+        },
+        {
+            path: "../../fonts/ibm-plex-sans/IBMPlexSans-Medium.woff2",
+            weight: "500",
+            style: "normal",
+        },
+        {
+            path: "../../fonts/ibm-plex-sans/IBMPlexSans-SemiBold.woff2",
+            weight: "600",
+            style: "normal",
+        },
+        {
+            path: "../../fonts/ibm-plex-sans/IBMPlexSans-Bold.woff2",
+            weight: "700",
+            style: "normal",
+        },
+    ],
     variable: "--font-sans",
+    display: "swap",
 });
-const mono = IBM_Plex_Mono({
-    subsets: ["latin"],
-    weight: ["400", "500", "600"],
+const mono = localFont({
+    src: [
+        {
+            path: "../../fonts/ibm-plex-mono/IBMPlexMono-Regular.woff2",
+            weight: "400",
+            style: "normal",
+        },
+        {
+            path: "../../fonts/ibm-plex-mono/IBMPlexMono-Medium.woff2",
+            weight: "500",
+            style: "normal",
+        },
+        {
+            path: "../../fonts/ibm-plex-mono/IBMPlexMono-SemiBold.woff2",
+            weight: "600",
+            style: "normal",
+        },
+    ],
     variable: "--font-mono",
+    display: "swap",
 });
 
 export async function generateMetadata({

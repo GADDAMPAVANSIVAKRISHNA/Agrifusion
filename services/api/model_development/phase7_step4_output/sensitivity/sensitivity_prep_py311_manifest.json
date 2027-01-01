@@ -1,0 +1,54 @@
+{
+  "strict_shifted90_wx_pre_day0_sat": {
+    "S4_opt_xgboost_ph_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S4_opt_xgboost_ph_clean.npz",
+      "sha256": "20c483f4f8b2814b68013f8a494de0561255cec6599d02bceebb0cc3009cbfa9",
+      "shape": [
+        948,
+        130
+      ]
+    },
+    "S5_A10_random_forest_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S5_A10_random_forest_oc_pct_clean.npz",
+      "sha256": "8d425297109c219e5cea6865dbb16253a43af19ab39b7845990b4259f30827b9",
+      "shape": [
+        948,
+        48
+      ]
+    },
+    "S1_ridge_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S1_ridge_oc_pct_clean.npz",
+      "sha256": "208246abcb807762e4093dc1bb124866e1a21944a5f6ad6b2f3874a901934701",
+      "shape": [
+        948,
+        208
+      ]
+    }
+  },
+  "strict_truncated89_wx_pre_day0_sat": {
+    "S4_opt_xgboost_ph_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S4_opt_xgboost_ph_clean.npz",
+      "sha256": "12d7e2ed4ad769a564eda4e20fb2030f0db81e32cb7bbae907b4149ba0ed4874",
+      "shape": [
+        948,
+        130
+      ]
+    },
+    "S5_A10_random_forest_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S5_A10_random_forest_oc_pct_clean.npz",
+      "sha256": "826ea5984e8418dc0a62d4a074dc5edb0c7839a91760a36f71eb69bcce490d7a",
+      "shape": [
+        948,
+        48
+      ]
+    },
+    "S1_ridge_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S1_ridge_oc_pct_clean.npz",
+      "sha256": "0233882e66345dbdfd3690726c5d20d3812b8419972fab2de34115a791ee3aec",
+      "shape": [
+        948,
+        208
+      ]
+    }
+  }
+}

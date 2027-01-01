@@ -1,0 +1,76 @@
+{
+  "policy_version": "8.5.0-v1",
+  "threshold_status": "provisional_dev_derived_not_calibrated_confidence",
+  "univariate_z_threshold": 5.0,
+  "mahalanobis_flag_percentile": 99.0,
+  "pca_recon_flag_percentile": 99.0,
+  "excessive_missing_pct": 50.0,
+  "caution_missing_pct": 20.0,
+  "min_seq_obs_caution": {
+    "s1": 2,
+    "s2": 2,
+    "ls": 2
+  },
+  "max_days_before_ref_caution": {
+    "s1": 30.0,
+    "s2": 30.0,
+    "ls": 45.0
+  },
+  "psi_thresholds": {
+    "minor_shift": 0.1,
+    "major_shift": 0.25
+  },
+  "ks_thresholds": {
+    "minor_shift": 0.1,
+    "major_shift": 0.2
+  },
+  "smd_thresholds": {
+    "minor_shift": 0.1,
+    "major_shift": 0.25
+  },
+  "disagreement_caution": {
+    "ph_clean": 0.35,
+    "oc_pct_clean": 0.15
+  },
+  "disagreement_low_rel": {
+    "ph_clean": 0.65,
+    "oc_pct_clean": 0.3
+  },
+  "stability_delta_caution": {
+    "ph_clean": 0.1,
+    "oc_pct_clean": 0.05
+  },
+  "stability_delta_low_rel": {
+    "ph_clean": 0.25,
+    "oc_pct_clean": 0.12
+  },
+  "min_spatial_clearance_m": 10.0,
+  "min_native_tirs_pixels_acceptable": 1.5,
+  "hard_withhold_triggers": [
+    "MODEL_ARTIFACT_INVALID",
+    "INCOMPATIBLE_RUNTIME",
+    "INVALID_FEATURE_SCHEMA",
+    "MISSING_REQUIRED_MODALITY",
+    "NUMERICALLY_INVALID_OUTPUT",
+    "PHYSICALLY_IMPLAUSIBLE_OUTPUT",
+    "EXCESSIVE_MISSINGNESS",
+    "PHYSICAL_RANGE_VIOLATION"
+  ],
+  "caution_triggers": [
+    "OUT_OF_DISTRIBUTION_UNIVARIATE",
+    "OUT_OF_DISTRIBUTION_MULTIVARIATE",
+    "OUT_OF_DISTRIBUTION_PCA_RECON",
+    "OUTSIDE_TRAIN_ENVELOPE",
+    "UNSEEN_CATEGORY",
+    "GEOGRAPHIC_EXTRAPOLATION",
+    "PARTIAL_MISSING_SATELLITE_MODALITY",
+    "SPARSE_TEMPORAL_SEQUENCE",
+    "STALE_SATELLITE_OBSERVATION",
+    "OPERATIONAL_DATE_UNVERIFIED",
+    "PARTIAL_NATIVE_PIXEL_SUPPORT",
+    "UNSUITABLE_SPATIAL_SUPPORT",
+    "HIGH_CROSS_MODEL_DISAGREEMENT",
+    "ELEVATED_PERTURBATION_SENSITIVITY",
+    "OC_VARIANCE_COMPRESSION_CAVEAT"
+  ]
+}

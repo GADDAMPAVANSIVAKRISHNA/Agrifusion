@@ -1,0 +1,233 @@
+{
+  "version": "1.0.0",
+  "generated_at_utc": "2026-12-10T14:00:06.775297+00:00",
+  "source_manifest": "services/api/data/soil_cleaned/v1.0.0/dataset_provenance_manifest.json",
+  "distinction_notice": "Soil-label cleaning eligibility counts are NOT equivalent to completed multimodal training readiness or baseline model approval.",
+  "shc_spatial_totals": {
+    "original_stored_rows": 5181660,
+    "confirmed_exact_clones_dropped": 57003,
+    "canonical_rows_retained": 5124657,
+    "unique_location_groups_all": 2761109,
+    "unique_location_groups_timedep": 2071450,
+    "unique_50km_metric_blocks_timedep": 1231
+  },
+  "shc_targets": {
+    "shc_ph": {
+      "original_rows": 5181660,
+      "valid_measurement": 5160419,
+      "valid_coord": 5157169,
+      "valid_coord_and_date": 4464556,
+      "exact_clone_dropped": 51282,
+      "dedup_timedep_candidate": 4413274,
+      "strict_non_conflicting": 2303241,
+      "unusual_tail_preserved": 6608,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Conditionally suitable",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "Dimensionless pH scale; assumes 0-15 cm depth; STL reagent/dilution ratio missing per row."
+    },
+    "shc_oc_pct": {
+      "original_rows": 5181660,
+      "valid_measurement": 5156937,
+      "valid_coord": 5154184,
+      "valid_coord_and_date": 4459706,
+      "exact_clone_dropped": 51219,
+      "dedup_timedep_candidate": 4408487,
+      "strict_non_conflicting": 2301562,
+      "unusual_tail_preserved": 13255,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Conditionally suitable",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "Preserved as % OC and standardized to g/kg (* 10); assumes 0-15 cm depth; not equated to SOM."
+    },
+    "shc_avail_n_kg_ha": {
+      "original_rows": 5181660,
+      "valid_measurement": 4301363,
+      "valid_coord": 4298315,
+      "valid_coord_and_date": 3796302,
+      "exact_clone_dropped": 49534,
+      "dedup_timedep_candidate": 3746768,
+      "strict_non_conflicting": 1962414,
+      "unusual_tail_preserved": 16941,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Conditionally suitable (SHC Avail-N only)",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "Available N in kg/ha; NEVER merged with WoSIS Total N (g/kg); 736,746 raw 0/outlier cells masked."
+    },
+    "shc_avail_p_kg_ha": {
+      "original_rows": 5181660,
+      "valid_measurement": 5147729,
+      "valid_coord": 5144454,
+      "valid_coord_and_date": 4450097,
+      "exact_clone_dropped": 50829,
+      "dedup_timedep_candidate": 4399268,
+      "strict_non_conflicting": 2297420,
+      "unusual_tail_preserved": 35922,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Requires additional data",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "Olsen/Bray method missing; high within-village CV (0.542 in AP); fertilizer management dominates."
+    },
+    "shc_avail_k_kg_ha": {
+      "original_rows": 5181660,
+      "valid_measurement": 5157125,
+      "valid_coord": 5153852,
+      "valid_coord_and_date": 4456799,
+      "exact_clone_dropped": 50852,
+      "dedup_timedep_candidate": 4405947,
+      "strict_non_conflicting": 2300461,
+      "unusual_tail_preserved": 30341,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Requires additional data",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "High within-village CV (0.384 in AP); zero WoSIS exchangeable-K cross-check."
+    },
+    "shc_ec_ds_m": {
+      "original_rows": 5181660,
+      "valid_measurement": 5159186,
+      "valid_coord": 5155909,
+      "valid_coord_and_date": 4476942,
+      "exact_clone_dropped": 51634,
+      "dedup_timedep_candidate": 4425308,
+      "strict_non_conflicting": 2309296,
+      "unusual_tail_preserved": 5238,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Conditionally suitable",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "EC in dS/m; dilution ratio (1:2 vs 1:2.5 vs paste) missing per row."
+    },
+    "shc_s_ppm": {
+      "original_rows": 5181660,
+      "valid_measurement": 4867088,
+      "valid_coord": 4864477,
+      "valid_coord_and_date": 4298511,
+      "exact_clone_dropped": 50169,
+      "dedup_timedep_candidate": 4248342,
+      "strict_non_conflicting": 2225197,
+      "unusual_tail_preserved": 63901,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Requires additional data",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "1 ppm = 1 mg/kg; lacks independent reference validation & extractant provenance."
+    },
+    "shc_zn_ppm": {
+      "original_rows": 5181660,
+      "valid_measurement": 5021921,
+      "valid_coord": 5018647,
+      "valid_coord_and_date": 4423913,
+      "exact_clone_dropped": 50610,
+      "dedup_timedep_candidate": 4373303,
+      "strict_non_conflicting": 2283272,
+      "unusual_tail_preserved": 27798,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Requires additional data",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "1 ppm = 1 mg/kg; DTPA method assumption without lab cross-validation."
+    },
+    "shc_fe_ppm": {
+      "original_rows": 5181660,
+      "valid_measurement": 5000827,
+      "valid_coord": 4997583,
+      "valid_coord_and_date": 4427924,
+      "exact_clone_dropped": 50492,
+      "dedup_timedep_candidate": 4377432,
+      "strict_non_conflicting": 2283646,
+      "unusual_tail_preserved": 51518,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Requires additional data",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "1 ppm = 1 mg/kg; spectral color is not plant-available Fe validation."
+    },
+    "shc_cu_ppm": {
+      "original_rows": 5181660,
+      "valid_measurement": 4959535,
+      "valid_coord": 4956272,
+      "valid_coord_and_date": 4382055,
+      "exact_clone_dropped": 50296,
+      "dedup_timedep_candidate": 4331759,
+      "strict_non_conflicting": 2259535,
+      "unusual_tail_preserved": 30302,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Requires additional data",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "1 ppm = 1 mg/kg; trace nutrient sensitivity unvalidated."
+    },
+    "shc_mn_ppm": {
+      "original_rows": 5181660,
+      "valid_measurement": 4997662,
+      "valid_coord": 4994390,
+      "valid_coord_and_date": 4426868,
+      "exact_clone_dropped": 50412,
+      "dedup_timedep_candidate": 4376456,
+      "strict_non_conflicting": 2283089,
+      "unusual_tail_preserved": 114753,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Requires additional data",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "1 ppm = 1 mg/kg; indirect environmental correlation only."
+    },
+    "shc_b_ppm": {
+      "original_rows": 5181660,
+      "valid_measurement": 4292940,
+      "valid_coord": 4290502,
+      "valid_coord_and_date": 3788465,
+      "exact_clone_dropped": 48420,
+      "dedup_timedep_candidate": 3740045,
+      "strict_non_conflicting": 1955162,
+      "unusual_tail_preserved": 290097,
+      "depth_note": "0-15 cm assumed surface depth (not measured per point row)",
+      "soil_label_readiness": "Requires additional data",
+      "multimodal_training_readiness": "Not yet ready (requires Phase 5 Step 3 metric spatial-block & temporal split + feature extraction/baseline validation)",
+      "limitations": "1 ppm = 1 mg/kg; high portal zero-placeholder rate (737,664 raw anomalies)."
+    }
+  },
+  "wosis_targets": {
+    "total_horizons": 1192,
+    "unique_profiles": 221,
+    "topsoil_horizons_lt30cm": 538,
+    "spatial_100m_horizons": 216,
+    "modern_satellite_eligible": 0,
+    "per_target": {
+      "wosis_ph_h2o": {
+        "total_present": 896,
+        "spatial_100m": 9
+      },
+      "wosis_ph_cacl2": {
+        "total_present": 278,
+        "spatial_100m": 9
+      },
+      "wosis_ph_kcl": {
+        "total_present": 262,
+        "spatial_100m": 9
+      },
+      "wosis_soc_g_kg": {
+        "total_present": 1102,
+        "spatial_100m": 173
+      },
+      "wosis_total_n_g_kg": {
+        "total_present": 231,
+        "spatial_100m": 96
+      },
+      "wosis_ec_sat_ds_m": {
+        "total_present": 296,
+        "spatial_100m": 0
+      },
+      "wosis_ec_1_2_5_ds_m": {
+        "total_present": 311,
+        "spatial_100m": 0
+      },
+      "wosis_clay_pct": {
+        "total_present": 894,
+        "spatial_100m": 9
+      },
+      "wosis_cec_cmol_kg": {
+        "total_present": 969,
+        "spatial_100m": 45
+      }
+    }
+  },
+  "crop_disease_risk": {
+    "verified_georeferenced_field_labels": 0,
+    "readiness": "Currently unsuitable (blocked)"
+  }
+}

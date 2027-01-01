@@ -1,0 +1,21 @@
+{
+  "contract_version": "8.4.0-v1",
+  "future_queue_name": "ai_soil_inference",
+  "production_redis_connected": false,
+  "redis_adapter_enabled_default": false,
+  "max_request_bytes": 1048576,
+  "allowed_execution_modes": [
+    "offline_experimental"
+  ],
+  "required_fields": [
+    "request_id",
+    "contract_version",
+    "model_id",
+    "fixture_ref",
+    "feature_schema_version",
+    "request_timestamp_utc",
+    "execution_mode",
+    "timeout_s",
+    "experimental_authorized"
+  ]
+}

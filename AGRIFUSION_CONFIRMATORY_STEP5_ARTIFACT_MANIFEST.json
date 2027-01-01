@@ -1,0 +1,360 @@
+{
+  "schema_version": "7.5.0",
+  "generated_at_utc": "2026-12-19T06:02:11.076864+00:00",
+  "no_new_inference_or_training": true,
+  "confirmatory_dataset_status": "EVALUATED_ONCE_STEP4_DO_NOT_DESCRIBE_AS_UNTOUCHED",
+  "artifact_count": 70,
+  "charts_count": 40,
+  "artifacts": [
+    {
+      "path": "PHASE_7_STEP_5_STATISTICAL_ANALYSIS_REPORT.md",
+      "sha256": "5b0c45e6a93059734842b6b928a02884faa4cdae9205162aa6ba1595e83ac958",
+      "bytes": 10372
+    },
+    {
+      "path": "PHASE_7_STEP_5_PROGRESS_HANDOVER.md",
+      "sha256": "6548e86cd2f9b830a0bcf35f8de387b6b8776edd05c4a6deead71792b4e2890f",
+      "bytes": 1502
+    },
+    {
+      "path": "AGRIFUSION_HISTORICAL_METRIC_CORRECTION_AUDIT.md",
+      "sha256": "473dc6e4091cf3c890030ddf497e81c37c6b2724ce88346f62583465bfe8c73f",
+      "bytes": 4330
+    },
+    {
+      "path": "AGRIFUSION_CORRECTED_HISTORICAL_COMPARISON.csv",
+      "sha256": "4c1700da7ca5a737978cecee7fb01d7f7a160bb2830e70b143439f1d398fe55c",
+      "bytes": 4071
+    },
+    {
+      "path": "AGRIFUSION_STATISTICAL_EXECUTION_MANIFEST.json",
+      "sha256": "58c4570a356b2286dd398f48ecd12c20d62c0a516b35adef4033dc440c2e8dd8",
+      "bytes": 6698
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_BOOTSTRAP_CONFIDENCE_INTERVALS.csv",
+      "sha256": "42539bb09e3c2f820a53d7d6ee7616d23d25d5f803839bbb12088968d2049d0a",
+      "bytes": 70335
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_PAIRED_COMPARISONS.csv",
+      "sha256": "c89e2ee12a78f7c54bbf2ce8ca68606c7f889bc7861b18dc038050a9ae29bdfd",
+      "bytes": 44638
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_HOLM_ADJUSTED_RESULTS.csv",
+      "sha256": "bc4dd63d3bce02a38907e4f4083f4ba024803763b8f998c5e1bfc50aefe7ee2b",
+      "bytes": 27946
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_STATISTICAL_SIGNIFICANCE_REPORT.md",
+      "sha256": "23e3f088f26e1e1fbbacae466f23b2ae010d08f8854b6430a0effb3e84a11096",
+      "bytes": 13519
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_MORANS_I_RESULTS.csv",
+      "sha256": "30eea781cc43818a73ee7aa167889e26ed2b13389787d8062b39123cc2a38071",
+      "bytes": 17561
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_SPATIAL_AUTOCORRELATION_REPORT.md",
+      "sha256": "182f2e3e74e6313d814975b324495b564fd13469e5ec39f6db36e73466cfeb5d",
+      "bytes": 17672
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_BLOCK_INFLUENCE.csv",
+      "sha256": "0fb3f9a31cfa7a1f3f1b83e6a385e343d3a66b9e1a3038de15d3bc5f62e292fa",
+      "bytes": 290950
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_GEOGRAPHIC_ROBUSTNESS_REPORT.md",
+      "sha256": "dc486acad944cfc4047f5a40b10aea6d1835fa2c5e7aa1d830d4876805332939",
+      "bytes": 17024
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_HIGH_OC_STATISTICAL_REPORT.md",
+      "sha256": "64725fe3bdf83e8f48fbd8254ae45401e9a205106d613b2500546491cffc428f",
+      "bytes": 17262
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_TEMPORAL_STATISTICAL_REPORT.md",
+      "sha256": "cac33bdab84dabac0f7223570a8c7f96154a10ff8e1aa9c7831590f5c6f77c5b",
+      "bytes": 11957
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_DISTRIBUTION_SHIFT_STATISTICS.md",
+      "sha256": "88df4dec95150428ca73cbefd7b2d515de51cd4875eb94c8623e7267f2dc32fb",
+      "bytes": 23732
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_MULTITASK_STATISTICAL_REPORT.md",
+      "sha256": "396535e978df276e7c491bc269da3239671280f8a7187790d9ce0207d60e96b8",
+      "bytes": 7149
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_UNCERTAINTY_LIMITATIONS.md",
+      "sha256": "96c9f51aec5f5f3cd5b75619624bfa612849e5f2766f620a17e4b4d5a32ce11b",
+      "bytes": 3602
+    },
+    {
+      "path": "AGRIFUSION_CONFIRMATORY_RESEARCH_CONCLUSIONS.md",
+      "sha256": "1bb8f726f31e365bc44818fe927bf3a1e8aa27fb83a4c20895675d3728e13f50",
+      "bytes": 3231
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/tables/step4_metric_reproduction_check.json",
+      "sha256": "523873c881dff27f71cb1e8ce08d1008495d68c5288da2f8de5211964e239838",
+      "bytes": 96
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/tables/step5_statistics_summary.json",
+      "sha256": "ad375c5cf54e9abd902a31af06d2176f71c3695c2db971d169bf945119dfec8f",
+      "bytes": 19142
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/tables/ridge_negative_predictions_audit.json",
+      "sha256": "5fb309253f13af675092133d5419a2b85ea2a9b5d1b3a5bf7f69d08228778100",
+      "bytes": 241
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/tables/soil_category_bootstrap_subgroups.csv",
+      "sha256": "6fa64866e326bead192435294c71b8eebafc655a93d97eab0b4dec6e76632164",
+      "bytes": 19075
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/tables/high_oc_context_stratification.csv",
+      "sha256": "42d66ce8e2d496e35bd7064aa89e77273ca1aded4ebc05dd90eec2eda169fdf6",
+      "bytes": 24656
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/tables/distribution_shift_and_environment_strata.csv",
+      "sha256": "ae838e54ac828f6f8e4fb6f7c35406c7c21904a3d9272375a301cbf0472ecf8c",
+      "bytes": 67141
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/tables/temporal_paired_sensitivity_stats.csv",
+      "sha256": "e8c97f8e848ccbff8a31e4b14203c168e8474b3b29a3f7ca97fb52275a2daee8",
+      "bytes": 16208
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/sensitivity/bootstrap_5000_sensitivity.csv",
+      "sha256": "cd320bdf26d908580bc165e7856029f5c730c6b35dd9f51b40031aa5888a4dd4",
+      "bytes": 37678
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/private/bootstrap_replicates_Cohort_A.parquet",
+      "sha256": "94ff4bd7c37684103b00b995ca97550bec1fc9ce201280d3654019654e25e022",
+      "bytes": 880730
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/private/bootstrap_replicates_Cohort_C.parquet",
+      "sha256": "46124bd210fbfc26612c6a738ea93a93fe5c00647b1b314099167ce813f112d8",
+      "bytes": 881575
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/private/paired_bootstrap_draws_private.parquet",
+      "sha256": "d048636ec8f75d1216d883d6f55d148778e4f6efbdafad25a38700de40f41684",
+      "bytes": 786695
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig01_ph_mae_with_ci95.png",
+      "sha256": "aebff4b1b5b342a4d06b6a34b4428072b3e10abd7e82173fa3e3d98087a65f2a",
+      "bytes": 102001
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig01_ph_mae_with_ci95.svg",
+      "sha256": "96913a7d997df1a306426af55ed59324319a8647adfd8d679a32467375c55074",
+      "bytes": 48054
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig02_oc_mae_with_ci95.png",
+      "sha256": "9458623fe82e2a309d8159577c92fc7c566ff5344dea25fb03805ed2dfaddbbb",
+      "bytes": 103909
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig02_oc_mae_with_ci95.svg",
+      "sha256": "8c35124b16f5f2ea548b024ed91e6f6391a9b431b0a756071c4bd3bb0403c8c4",
+      "bytes": 49267
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig03_ph_rmse_with_ci95.png",
+      "sha256": "1ca2b11766e49cc3bdc5c6b528726294b01e4201b75d6b696a66f1573b8b2392",
+      "bytes": 97017
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig03_ph_rmse_with_ci95.svg",
+      "sha256": "7f082bef52dac7f4dbd6abe8522b25d15aa50b4a558ac1522f9951d10e54ccd5",
+      "bytes": 46435
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig04_oc_rmse_with_ci95.png",
+      "sha256": "009b4889da0f793b4b045ed44adcda3f0773cd7f528e4fd807776cce5b265034",
+      "bytes": 100971
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig04_oc_rmse_with_ci95.svg",
+      "sha256": "88712072242a82e87489a854d34df5ce68018a14a4254a40a454543517d212f2",
+      "bytes": 47863
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig05_r2_uncertainty_comparison.png",
+      "sha256": "287564acecf9e74b68e9a051f371170ab7bc6ba202a902e1f9ff58bb6f1ed75f",
+      "bytes": 173987
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig05_r2_uncertainty_comparison.svg",
+      "sha256": "666b6939122908a3a7889d1d894baf363715379eeaa432e73095adc0cc9cc04e",
+      "bytes": 67812
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig06_paired_model_difference_forest.png",
+      "sha256": "9129a565287c83aa041456d9ef4d24085c791e826905a30a8eabcf0a6134c3c8",
+      "bytes": 274468
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig06_paired_model_difference_forest.svg",
+      "sha256": "a33cde9d4f6077cc913d34399e443a62d85168951ff6d8362554dbf4978abc26",
+      "bytes": 113067
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig07_holm_adjusted_significance.png",
+      "sha256": "2287d4c75050891723f3acd95104193b22489f5e90077c24b18d60cd54d0315f",
+      "bytes": 133702
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig07_holm_adjusted_significance.svg",
+      "sha256": "679cf8de40bfd718b78761dfa059c2d85f29e0a38090cc5201444b5d4397d891",
+      "bytes": 63114
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig08_spatial_bootstrap_distributions.png",
+      "sha256": "94c6aaac541c31b8339ad5935deec9010cf501e737e334f29822f22a31d6dc50",
+      "bytes": 182493
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig08_spatial_bootstrap_distributions.svg",
+      "sha256": "76d042eaee88ee2ace1e194741288f0a94576c9bcde4d8f808196df903dfca1d",
+      "bytes": 91516
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig09_sample_vs_block_weighted_ci.png",
+      "sha256": "76ea08f9c8a847dbdd75ee0ab95e91a2025c59c068c99323663b9cd2b2250edd",
+      "bytes": 185137
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig09_sample_vs_block_weighted_ci.svg",
+      "sha256": "670b073d9e4292d7de1a050c16764d69058b69a3d6781218f589e87f3d8b04bf",
+      "bytes": 83075
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig10_dominant_block_influence.png",
+      "sha256": "310fd90dc9fd64e832377eea17aaec089036a7f8ba00f23934f672ce227af1c2",
+      "bytes": 476523
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig10_dominant_block_influence.svg",
+      "sha256": "5908f011f9c4a9cca899c2e60bbb37ee7335fbea8ada7c0798a9db01062d7e0e",
+      "bytes": 93201
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig11_lobo_performance_stability.png",
+      "sha256": "38c3715198ec96bbb4eb9883731ca0782f75e412d90e0adf75125ef4e176518b",
+      "bytes": 237044
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig11_lobo_performance_stability.svg",
+      "sha256": "c2502007b61c19531096ed4cf269d4156bc633c0955d934c61fb7cbcb48138c5",
+      "bytes": 85106
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig12_residual_spatial_autocorrelation_morans_i.png",
+      "sha256": "c7e25340699c7d46e155b1613a117ae904a8e9782a1e86fcb01db72957ad6780",
+      "bytes": 168562
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig12_residual_spatial_autocorrelation_morans_i.svg",
+      "sha256": "e24c33d7bc113471ee5df10b2f5ae05f6d181ef15b9ecbc3beac5662dfe943ec",
+      "bytes": 74938
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig13_ph_residual_distribution.png",
+      "sha256": "635028b064074ed0c0260f1004b08ca9caf0c0447a000c1ec63cbade5a338e48",
+      "bytes": 120567
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig13_ph_residual_distribution.svg",
+      "sha256": "2bbb05b2b0f2edffbabb0434aebadc971a20e37da9ce0565917e8a597a7f9c1b",
+      "bytes": 62753
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig14_oc_residual_distribution.png",
+      "sha256": "6fddb6971e864fa0442792fa3e6a441ae0113d33b4d6511af729c8a248eb29b9",
+      "bytes": 114437
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig14_oc_residual_distribution.svg",
+      "sha256": "f19b10c7c8bbe92f6fc460f5ce6ff601e86c7d2af65ed87486360789c7484b4d",
+      "bytes": 64429
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig15_oc_variance_compression.png",
+      "sha256": "86e4a59873e85dbc65e1b8503f8fcad3387a3238df15d22e926468058f147498",
+      "bytes": 112959
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig15_oc_variance_compression.svg",
+      "sha256": "343a23378c85c5f3b47724f6ce3ef5db187ac2e6342908c4154ac0d176362372",
+      "bytes": 50332
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig16_high_carbon_underprediction.png",
+      "sha256": "d6b0da6429102db52ea3280be9ea657b69e1a077ec920366b98e76e1e6c0e67d",
+      "bytes": 127493
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig16_high_carbon_underprediction.svg",
+      "sha256": "66403e99563bc37e8eb67da4e1572ca91885e8c6fb853a883ff8d55d9cfc262c",
+      "bytes": 68418
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig17_ood_performance_comparison.png",
+      "sha256": "cfc3d55faff70e7c85cdca1a50a92c29f5929ae11497ba6a1c7b9c0c3e24a1ae",
+      "bytes": 188056
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig17_ood_performance_comparison.svg",
+      "sha256": "8f71795465482b004d8c2fb541510168fb685ac9acc8f851f22362d9028a573f",
+      "bytes": 75119
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig18_missing_modality_robustness.png",
+      "sha256": "6f498f17097e27092030d28abeb7c05f409741a76230231727107d843d53c40d",
+      "bytes": 177768
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig18_missing_modality_robustness.svg",
+      "sha256": "25306db16282be3c625d957043863291141475923b5c14f75dd4145eea38179a",
+      "bytes": 76664
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig19_temporal_sensitivity_paired_ci.png",
+      "sha256": "4dd6f6500b26ec337b8bb69976034f027db8c67bd9e667bd5b994e28972d2fb3",
+      "bytes": 205902
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig19_temporal_sensitivity_paired_ci.svg",
+      "sha256": "53eeb5ff328821496d39aaa54842e909e0faa81430240f748d7b658ed7fdce13",
+      "bytes": 88278
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig20_multitask_architecture_comparison.png",
+      "sha256": "68fbad6f013b63f154dafcd089d268f138d32a1031ea797f1c9a5f04ec843b96",
+      "bytes": 202364
+    },
+    {
+      "path": "services/api/model_development/phase7_step5_output/charts/fig20_multitask_architecture_comparison.svg",
+      "sha256": "1a12a01457a8b5fc90db19fb2a9525f198df43435627c5b9aa2cda87f8866ce9",
+      "bytes": 77049
+    }
+  ]
+}

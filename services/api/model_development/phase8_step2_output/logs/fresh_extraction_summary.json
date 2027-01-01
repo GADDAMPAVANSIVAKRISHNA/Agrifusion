@@ -1,0 +1,115 @@
+{
+  "generated_at_utc": "2026-12-19T08:13:26.419500+00:00",
+  "gee_project": "agrifusion-513805",
+  "max_authorized_locations": 20,
+  "cumulative_locations_verified": 20,
+  "distinct_states_covered": 18,
+  "states_covered": [
+    "Andaman And Nicobar Islands",
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chhattisgarh",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu And Kashmir",
+    "Jharkhand",
+    "Karnataka",
+    "Ladakh",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Meghalaya",
+    "Nagaland"
+  ],
+  "opaque_request_ids": [
+    "fresh_dev_00",
+    "fresh_dev_01",
+    "fresh_dev_02",
+    "fresh_dev_03",
+    "fresh_dev_04",
+    "fresh_dev_05",
+    "fresh_dev_06",
+    "fresh_dev_07",
+    "fresh_dev_08",
+    "fresh_dev_09",
+    "fresh_dev_10",
+    "fresh_dev_11",
+    "fresh_dev_12",
+    "fresh_dev_13",
+    "fresh_dev_14",
+    "fresh_dev_15",
+    "fresh_dev_16",
+    "fresh_dev_17",
+    "fresh_dev_18",
+    "fresh_dev_19"
+  ],
+  "cumulative_rpcs": {
+    "sat_dem": 2,
+    "era5": 2,
+    "total": 4
+  },
+  "stage_runs": [
+    {
+      "stage": "pilot",
+      "timestamp_utc": "2026-12-19T08:11:53.798142+00:00",
+      "batch_size": 5,
+      "cache_hits": 0,
+      "newly_fetched": 5,
+      "rpcs": {
+        "sat_dem": 1,
+        "era5": 1,
+        "total": 2
+      },
+      "latency_s": {
+        "sat_dem_rpc_s": 11.425,
+        "era5_rpc_s": 3.692,
+        "total_s": 24.475
+      },
+      "rss_start_mb": 91.95,
+      "rss_end_mb": 137.39,
+      "rss_delta_mb": 45.44
+    },
+    {
+      "stage": "expand",
+      "timestamp_utc": "2026-12-19T08:13:26.419431+00:00",
+      "batch_size": 15,
+      "cache_hits": 0,
+      "newly_fetched": 15,
+      "rpcs": {
+        "sat_dem": 1,
+        "era5": 1,
+        "total": 2
+      },
+      "latency_s": {
+        "sat_dem_rpc_s": 17.897,
+        "era5_rpc_s": 5.813,
+        "total_s": 34.127
+      },
+      "rss_start_mb": 91.69,
+      "rss_end_mb": 140.63,
+      "rss_delta_mb": 48.94
+    }
+  ],
+  "fresh_status_counts_126": {
+    "FRESH_EXTRACTION_PARITY": 126
+  },
+  "by_modality_pass": {
+    "sentinel1": 24,
+    "sentinel2": 33,
+    "landsat": 25,
+    "weather": 34,
+    "terrain": 10
+  },
+  "sequence_exact_match": {
+    "s1": "20/20",
+    "s2": "20/20",
+    "ls": "20/20"
+  },
+  "max_abs_diff_non_cat": 1e-06,
+  "cache_db_mb": 0.961,
+  "contains_raw_gps": false,
+  "contains_sample_uid": false
+}

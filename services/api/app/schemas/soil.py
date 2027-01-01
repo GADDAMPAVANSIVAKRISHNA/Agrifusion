@@ -108,9 +108,10 @@ class SamplingZonesResponse(BaseModel):
 class CropSuitabilityItem(BaseModel):
     crop: str
     name: str  # human-readable display name
-    score: float  # 0-100
+    score: float  # 0-100 preliminary screening score
     rating: str  # excellent / good / moderate / poor
     limiting_factors: list[str] = []
+    recommended_season: str = "annual"
 
 
 class CropSuitabilityResponse(BaseModel):
@@ -118,17 +119,27 @@ class CropSuitabilityResponse(BaseModel):
     field_crop_type: str | None = None
     field_crop_suitability: CropSuitabilityItem | None = None
     weather_available: bool = True
+    is_preliminary: bool = True
+    season: str = "all"
+    irrigated: bool = True
     message: str | None = None
+    disclaimer: str = (
+        "Preliminary rule-based screening using SoilGrids 250 m and Open-Meteo ERA5; "
+        "not field-calibrated. Verify with local agronomic recommendations and soil tests."
+    )
 
 
 class NutrientContextResponse(BaseModel):
     zone_class: str
     confidence: float
+    rule_score: float = 0.0
+    input_data_quality: float | None = None
+    classification_basis: str = "rule_based_heuristic"
     factors: list[str] = []
     interpretation: str
     disclaimer: str = (
-        "This is soil context for planning purposes, not a fertilizer recommendation. "
-        "Consult a local agronomist for specific nutrient management advice."
+        "Heuristic planning context from 250 m modeled SoilGrids (lacks P/K/EC). "
+        "Not a laboratory fertility recommendation or scientific prediction probability."
     )
 
 
@@ -140,6 +151,8 @@ class CarbonEstimateResponse(BaseModel):
     sequestration_potential_low_t_ha: float | None = None
     sequestration_potential_high_t_ha: float | None = None
     climate_zone: str | None = None
+    status: str = "unavailable"
+    unavailable_reason: str | None = None
     disclaimer: str = ""
 
 

@@ -126,6 +126,8 @@ export default function NdviTab({ fieldId, onShowLayer, onActiveIndexChange, act
     const [jobIndices, setJobIndices] = useState<IndexType[]>([]);
     const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const loadGenRef = useRef(0); // prevents stale fetch results
+    const onDataLoadedRef = useRef(onDataLoaded);
+    onDataLoadedRef.current = onDataLoaded;
 
     // ── Load layers + stats for active index ─────────
     const loadData = useCallback(async () => {
@@ -139,10 +141,10 @@ export default function NdviTab({ fieldId, onShowLayer, onActiveIndexChange, act
             if (gen !== loadGenRef.current) return; // stale - discard
             setLayers(layersRes.items);
             setStats(statsRes.items);
-            onDataLoaded?.();
-            // Auto-select latest date
+            onDataLoadedRef.current?.();
+            // Auto-select latest date (API orders layers by date DESC)
             if (layersRes.items.length > 0) {
-                setSelectedDate(layersRes.items[layersRes.items.length - 1].date);
+                setSelectedDate(layersRes.items[0].date);
             } else {
                 setSelectedDate(null);
             }

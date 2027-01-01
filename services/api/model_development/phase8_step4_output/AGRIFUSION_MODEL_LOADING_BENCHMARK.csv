@@ -1,0 +1,9 @@
+model_id,runtime_id,tier,load_ms,prep_ms,cold_single_ms,engine_total_ms,weights_only_load,deserialization_kind
+S4_opt_xgboost_ph_clean,python311_tabular,tier_1_primary,823.482,194.985,3.63,9246.715,False,xgboost_native_json
+S6_D01_oc_pct_clean,python314_torch,tier_1_primary,42.124,40.803,1.001,85.716,True,pytorch_state_dict_weights_only
+S5_A10_random_forest_oc_pct_clean,python311_tabular,tier_3_research_comparison_only,514.33,195.749,23.985,8262.877,False,sklearn_joblib_trusted_local
+S7_M03,python314_torch,tier_2_advanced_multimodal,82.002,79.585,7.569,205.983,True,pytorch_state_dict_weights_only
+S6_D01_ph_clean,python314_torch,tier_1_primary,39.087,44.686,0.796,86.076,True,pytorch_state_dict_weights_only
+S1_ridge_oc_pct_clean,python311_tabular,tier_3_research_comparison_only,317.262,213.644,0.417,7866.803,False,sklearn_joblib_trusted_local
+S7_M05,python314_torch,tier_2_advanced_multimodal,103.029,80.938,8.29,234.928,True,pytorch_state_dict_weights_only
+S6_D05_moddrop15_ph_clean,python314_torch,tier_2_advanced_multimodal,75.821,77.812,6.804,192.878,True,pytorch_state_dict_weights_only

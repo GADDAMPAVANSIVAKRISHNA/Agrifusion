@@ -1,0 +1,1205 @@
+{
+  "schema_version": "7.3.0",
+  "generated_at_utc": "2026-12-19T04:48:39.164455+00:00",
+  "integrity": {
+    "manifests_verified": {
+      "AGRIFUSION_CONFIRMATORY_CHECKSUMS.json": {
+        "files_verified": 26,
+        "mismatches": 0
+      },
+      "AGRIFUSION_CONFIRMATORY_EXTRACTION_CHECKSUMS.json": {
+        "files_verified": 44,
+        "mismatches": 0
+      },
+      "AGRIFUSION_FINAL_MODEL_CHECKSUMS.json": {
+        "files_verified": 37,
+        "mismatches": 0
+      }
+    },
+    "selected_bundle_files_verified": 25,
+    "shapes": {
+      "tabular_126": [
+        948,
+        151
+      ],
+      "static_44": [
+        948,
+        69
+      ],
+      "temporal_sequences": [
+        948,
+        22
+      ],
+      "eligibility_manifest": [
+        948,
+        47
+      ]
+    },
+    "row_alignment": {
+      "uid_set_identical": true,
+      "duplicate_uids": 0,
+      "tab_stat_seq_exact_order_match": true,
+      "tab_vs_elig_order_match": false,
+      "canonical_sort_note": "tabular_126/static_44/sequences are lexicographically sorted by sample_uid; eligibility_manifest is ordered numerically by slusi_id -> ALL Step 3 joins & canonical matrices explicitly enforce lexicographic sample_uid order."
+    },
+    "protected_targets_accessed": false,
+    "target_or_lab_hash_columns_present": 0
+  },
+  "schema_audit": {
+    "modality_counts_126": {
+      "landsat": 25,
+      "sentinel1": 24,
+      "sentinel2": 33,
+      "terrain": 10,
+      "weather": 34
+    },
+    "static_44_exact_match_with_tabular_126": true,
+    "static_44_max_abs_diff": 0.0,
+    "metadata_cols_excluded_25": [
+      "sample_uid",
+      "slusi_id",
+      "location_group_id",
+      "spatial_block_25km_id",
+      "spatial_block_50km_id",
+      "spatial_block_100km_id",
+      "state_code",
+      "state_name",
+      "district_code",
+      "district_name",
+      "agroclimatic_region",
+      "sample_date",
+      "sampling_date_precision",
+      "source_dataset",
+      "source_cycle",
+      "latitude",
+      "longitude",
+      "sampling_season",
+      "completeness_tier",
+      "ls_lst_c_quality_flag",
+      "mod_sentinel1_sar",
+      "mod_sentinel2_optical",
+      "mod_landsat_c2_l2",
+      "mod_weather_windows",
+      "mod_terrain_dem"
+    ],
+    "landform_categories_conf": [
+      "flat_plain_or_low_relief",
+      "gentle_undulation",
+      "moderate_to_steep_slope",
+      "ridge_or_upland_crest",
+      "valley_or_concavity"
+    ],
+    "landform_categories_unseen": [],
+    "predictors_with_any_dev_range_exceedance": 62,
+    "predictors_with_physical_out_of_bounds": 1,
+    "physical_out_details": [
+      {
+        "column_name": "ls_st_qa_k_mean",
+        "expected_min": 0.0,
+        "expected_max": 30.0,
+        "conf_min": 1.43,
+        "conf_max": 31.553,
+        "outside_physical_bounds_count": 1
+      }
+    ],
+    "top_10_abs_smd": [
+      {
+        "column_name": "ter_slope_deg",
+        "modality": "terrain",
+        "dev_mean": 3.310558,
+        "dev_std": 5.324457,
+        "conf_mean": 6.972068,
+        "conf_std": 7.841185,
+        "smd_conf_vs_dev": 0.5463,
+        "ks_stat": 0.2841,
+        "outside_dev_range_count": 0
+      },
+      {
+        "column_name": "ter_tri_m",
+        "modality": "terrain",
+        "dev_mean": 4.245365,
+        "dev_std": 6.751793,
+        "conf_mean": 8.922605,
+        "conf_std": 10.056619,
+        "smd_conf_vs_dev": 0.5461,
+        "ks_stat": 0.2987,
+        "outside_dev_range_count": 1
+      },
+      {
+        "column_name": "ter_twi_mean",
+        "modality": "terrain",
+        "dev_mean": 9.181932,
+        "dev_std": 1.792569,
+        "conf_mean": 8.305812,
+        "conf_std": 1.883085,
+        "smd_conf_vs_dev": -0.4766,
+        "ks_stat": 0.2535,
+        "outside_dev_range_count": 0
+      },
+      {
+        "column_name": "ls_blue_mean",
+        "modality": "landsat",
+        "dev_mean": 0.058169,
+        "dev_std": 0.042682,
+        "conf_mean": 0.099273,
+        "conf_std": 0.180833,
+        "smd_conf_vs_dev": 0.3129,
+        "ks_stat": 0.122,
+        "outside_dev_range_count": 0
+      },
+      {
+        "column_name": "ls_clear_scene_count_60d",
+        "modality": "landsat",
+        "dev_mean": 7.020588,
+        "dev_std": 4.183482,
+        "conf_mean": 8.397679,
+        "conf_std": 4.646884,
+        "smd_conf_vs_dev": 0.3115,
+        "ks_stat": 0.1937,
+        "outside_dev_range_count": 0
+      },
+      {
+        "column_name": "ls_lst_temporal_min_c",
+        "modality": "landsat",
+        "dev_mean": 29.02154,
+        "dev_std": 10.198781,
+        "conf_mean": 25.686315,
+        "conf_std": 11.3177,
+        "smd_conf_vs_dev": -0.3096,
+        "ks_stat": 0.2596,
+        "outside_dev_range_count": 0
+      },
+      {
+        "column_name": "ls_nir_mean",
+        "modality": "landsat",
+        "dev_mean": 0.264785,
+        "dev_std": 0.067458,
+        "conf_mean": 0.300062,
+        "conf_std": 0.146663,
+        "smd_conf_vs_dev": 0.309,
+        "ks_stat": 0.0876,
+        "outside_dev_range_count": 10
+      },
+      {
+        "column_name": "ls_green_mean",
+        "modality": "landsat",
+        "dev_mean": 0.097812,
+        "dev_std": 0.04468,
+        "conf_mean": 0.135453,
+        "conf_std": 0.171506,
+        "smd_conf_vs_dev": 0.3004,
+        "ks_stat": 0.1401,
+        "outside_dev_range_count": 3
+      },
+      {
+        "column_name": "wx_90d_heat_days_gt35c",
+        "modality": "weather",
+        "dev_mean": 21.563059,
+        "dev_std": 27.714841,
+        "conf_mean": 13.906118,
+        "conf_std": 24.061709,
+        "smd_conf_vs_dev": -0.295,
+        "ks_stat": 0.1981,
+        "outside_dev_range_count": 0
+      },
+      {
+        "column_name": "s1_vh_temporal_min_db",
+        "modality": "sentinel1",
+        "dev_mean": -18.963738,
+        "dev_std": 3.430855,
+        "conf_mean": -17.92129,
+        "conf_std": 3.864721,
+        "smd_conf_vs_dev": 0.2853,
+        "ks_stat": 0.1826,
+        "outside_dev_range_count": 0
+      }
+    ]
+  },
+  "pytorch_audit": {
+    "torch_version": "2.15.0+cpu",
+    "sklearn_version_py314": "1.9.0",
+    "sensor_caps": {
+      "s1": 5,
+      "s2": 32,
+      "ls": 24
+    },
+    "ls_lst_physical_min_c": -5.0,
+    "dev_parity_n": 24,
+    "models": {
+      "S6_D01_oc_pct_clean": {
+        "param_count": 5441,
+        "seq_sensors": [],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ]
+        },
+        "target_scaling": {
+          "oc_pct_clean": {
+            "mean": 0.6345575714285715,
+            "std": 0.5526772540278968
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {},
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {},
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D01_oc_pct_clean_inputs.npz",
+        "prepared_sha256": "1fa268258303da742b2ef51cc6e2deb2429d35f5fa4b045e01f1851106a68b11"
+      },
+      "S7_M03": {
+        "param_count": 54405,
+        "seq_sensors": [
+          "s1",
+          "s2",
+          "ls"
+        ],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ],
+          "s1_x": [
+            948,
+            5,
+            7
+          ],
+          "s1_pad_mask": [
+            948,
+            5
+          ],
+          "s1_time_rel": [
+            948,
+            5
+          ],
+          "s1_avail": [
+            948
+          ],
+          "s2_x": [
+            948,
+            32,
+            7
+          ],
+          "s2_pad_mask": [
+            948,
+            32
+          ],
+          "s2_time_rel": [
+            948,
+            32
+          ],
+          "s2_avail": [
+            948
+          ],
+          "ls_x": [
+            948,
+            24,
+            5
+          ],
+          "ls_pad_mask": [
+            948,
+            24
+          ],
+          "ls_time_rel": [
+            948,
+            24
+          ],
+          "ls_avail": [
+            948
+          ]
+        },
+        "target_scaling": {
+          "target_mean": {
+            "ph_clean": 6.920995828571428,
+            "oc_pct_clean": 0.6345575714285715
+          },
+          "target_std": {
+            "ph_clean": 1.0872339172872332,
+            "oc_pct_clean": 0.5526772540278968
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {
+          "s1": {
+            "raw_total_items": 3302,
+            "raw_max_len": 4,
+            "cap": 5,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "s2": {
+            "raw_total_items": 8736,
+            "raw_max_len": 63,
+            "cap": 32,
+            "trimmed_sequences": 6,
+            "trimmed_pct_all_948": 0.63,
+            "trimmed_items_dropped": 49,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "ls": {
+            "raw_total_items": 7961,
+            "raw_max_len": 21,
+            "cap": 24,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 2,
+            "avail_sequences": 947
+          }
+        },
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {
+          "s1": 0.0,
+          "s2": 0.0,
+          "ls": 0.0
+        },
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S7_M03_inputs.npz",
+        "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b"
+      },
+      "S6_D01_ph_clean": {
+        "param_count": 5441,
+        "seq_sensors": [],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ]
+        },
+        "target_scaling": {
+          "ph_clean": {
+            "mean": 6.920995828571428,
+            "std": 1.0872339172872332
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {},
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {},
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D01_ph_clean_inputs.npz",
+        "prepared_sha256": "1fa268258303da742b2ef51cc6e2deb2429d35f5fa4b045e01f1851106a68b11"
+      },
+      "S7_M05": {
+        "param_count": 88709,
+        "seq_sensors": [
+          "s1",
+          "s2",
+          "ls"
+        ],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ],
+          "s1_x": [
+            948,
+            5,
+            7
+          ],
+          "s1_pad_mask": [
+            948,
+            5
+          ],
+          "s1_time_rel": [
+            948,
+            5
+          ],
+          "s1_avail": [
+            948
+          ],
+          "s2_x": [
+            948,
+            32,
+            7
+          ],
+          "s2_pad_mask": [
+            948,
+            32
+          ],
+          "s2_time_rel": [
+            948,
+            32
+          ],
+          "s2_avail": [
+            948
+          ],
+          "ls_x": [
+            948,
+            24,
+            5
+          ],
+          "ls_pad_mask": [
+            948,
+            24
+          ],
+          "ls_time_rel": [
+            948,
+            24
+          ],
+          "ls_avail": [
+            948
+          ]
+        },
+        "target_scaling": {
+          "target_mean": {
+            "ph_clean": 6.920995828571428,
+            "oc_pct_clean": 0.6345575714285715
+          },
+          "target_std": {
+            "ph_clean": 1.0872339172872332,
+            "oc_pct_clean": 0.5526772540278968
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {
+          "s1": {
+            "raw_total_items": 3302,
+            "raw_max_len": 4,
+            "cap": 5,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "s2": {
+            "raw_total_items": 8736,
+            "raw_max_len": 63,
+            "cap": 32,
+            "trimmed_sequences": 6,
+            "trimmed_pct_all_948": 0.63,
+            "trimmed_items_dropped": 49,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "ls": {
+            "raw_total_items": 7961,
+            "raw_max_len": 21,
+            "cap": 24,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 2,
+            "avail_sequences": 947
+          }
+        },
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {
+          "s1": 0.0,
+          "s2": 0.0,
+          "ls": 0.0
+        },
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S7_M05_inputs.npz",
+        "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b"
+      },
+      "S6_D05_moddrop15_ph_clean": {
+        "param_count": 49988,
+        "seq_sensors": [
+          "s1",
+          "s2",
+          "ls"
+        ],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ],
+          "s1_x": [
+            948,
+            5,
+            7
+          ],
+          "s1_pad_mask": [
+            948,
+            5
+          ],
+          "s1_time_rel": [
+            948,
+            5
+          ],
+          "s1_avail": [
+            948
+          ],
+          "s2_x": [
+            948,
+            32,
+            7
+          ],
+          "s2_pad_mask": [
+            948,
+            32
+          ],
+          "s2_time_rel": [
+            948,
+            32
+          ],
+          "s2_avail": [
+            948
+          ],
+          "ls_x": [
+            948,
+            24,
+            5
+          ],
+          "ls_pad_mask": [
+            948,
+            24
+          ],
+          "ls_time_rel": [
+            948,
+            24
+          ],
+          "ls_avail": [
+            948
+          ]
+        },
+        "target_scaling": {
+          "ph_clean": {
+            "mean": 6.920995828571428,
+            "std": 1.0872339172872332
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {
+          "s1": {
+            "raw_total_items": 3302,
+            "raw_max_len": 4,
+            "cap": 5,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "s2": {
+            "raw_total_items": 8736,
+            "raw_max_len": 63,
+            "cap": 32,
+            "trimmed_sequences": 6,
+            "trimmed_pct_all_948": 0.63,
+            "trimmed_items_dropped": 49,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "ls": {
+            "raw_total_items": 7961,
+            "raw_max_len": 21,
+            "cap": 24,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 2,
+            "avail_sequences": 947
+          }
+        },
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {
+          "s1": 0.0,
+          "s2": 0.0,
+          "ls": 0.0
+        },
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D05_moddrop15_ph_clean_inputs.npz",
+        "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b"
+      }
+    },
+    "dev_parity": {
+      "S6_D01_oc_pct_clean": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      },
+      "S7_M03": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      },
+      "S6_D01_ph_clean": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      },
+      "S7_M05": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      },
+      "S6_D05_moddrop15_ph_clean": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      }
+    }
+  },
+  "tabular_audit": {
+    "schema_version": "7.3.0",
+    "generated_at_utc": "2026-12-19T04:48:34.541467+00:00",
+    "python_version": "3.11.9",
+    "sklearn_version": "1.9.1",
+    "xgboost_version": "3.2.0",
+    "sample_count": 948,
+    "confirmatory_no_fit_no_predict_guard_active": true,
+    "models": {
+      "S4_opt_xgboost_ph_clean": {
+        "raw_input_cols": 126,
+        "transformed_shape": [
+          948,
+          130
+        ],
+        "dtype": "float32",
+        "nan_cells_preserved": 976,
+        "rows_with_any_nan": 75,
+        "rows_complete_zero_nan": 873,
+        "infinite_count": 0,
+        "independent_reimpl_max_abs_diff": 0.0,
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S4_opt_xgboost_ph_130.npz",
+        "prepared_sha256": "818546936fe86715a925afea13c07915d7fec9c9f0d6d7acb399fd0db3bfb695"
+      },
+      "S5_A10_random_forest_oc_pct_clean": {
+        "raw_input_cols": 44,
+        "transformed_shape": [
+          948,
+          48
+        ],
+        "dtype": "float32",
+        "post_transform_nan_count": 0,
+        "infinite_count": 0,
+        "training_median_imputed_cells": 66,
+        "rows_with_imputed_inputs": 2,
+        "rows_complete_unimputed": 946,
+        "missing_indicators_active_in_fit": 0,
+        "standalone_vs_pipeline_max_abs_diff": 0.0,
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S5_A10_rf_oc_48.npz",
+        "prepared_sha256": "9ce684ddc408d2b42f0ceefa28c1adf15b8ca82bf0999365a357ae5fe7ac6af4"
+      },
+      "S1_ridge_oc_pct_clean": {
+        "raw_input_cols": 126,
+        "transformed_shape": [
+          948,
+          208
+        ],
+        "dtype": "float32",
+        "post_transform_nan_count": 0,
+        "infinite_count": 0,
+        "training_median_imputed_cells": 976,
+        "rows_with_imputed_inputs": 75,
+        "rows_complete_unimputed": 873,
+        "active_missing_indicator_cols": 78,
+        "embedded_vs_stepwise_max_abs_diff": 0.0,
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S1_ridge_oc_208.npz",
+        "prepared_sha256": "0dbf5d4c8c45c483fa8df26fc1c4462a017fa8c5a41d4d289307cef470aa30bf"
+      }
+    },
+    "dev_parity": {
+      "S4_opt_xgboost_ph_clean": {
+        "n_dev_samples": 24,
+        "shape": [
+          24,
+          130
+        ],
+        "max_abs_diff": 0.0,
+        "nan_mask_exact_match": true,
+        "shared_helper_disclosed": "transform_with_xgb_preprocessor shared + independent column_stack cross-checked",
+        "passed": true
+      },
+      "S5_A10_random_forest_oc_pct_clean": {
+        "n_dev_samples": 24,
+        "shape": [
+          24,
+          48
+        ],
+        "max_abs_diff": 0.0,
+        "shared_helper_disclosed": "Isolated ColumnTransformer (standalone vs pipeline.named_steps['preprocessor'])",
+        "passed": true
+      },
+      "S1_ridge_oc_pct_clean": {
+        "n_dev_samples": 24,
+        "shape": [
+          24,
+          208
+        ],
+        "max_abs_diff": 0.0,
+        "shared_helper_disclosed": "Isolated pipeline.named_steps['preprocessor'] vs independent stepwise imputer/scaler/OHE",
+        "passed": true
+      }
+    }
+  },
+  "landsat_audit": {
+    "landsat_reflectance_available_sites": 946,
+    "landsat_reflectance_missing_sites": 2,
+    "landsat_reflectance_missing_uids": [
+      "shc_slusi_gps:23_422_shc_2023-24.4272",
+      "shc_slusi_gps:28_750_shc_2023-24.2798"
+    ],
+    "landsat_sequence_available_sites": 947,
+    "landsat_sequence_only_diff_uids": [
+      "shc_slusi_gps:28_750_shc_2023-24.2798"
+    ],
+    "landsat_sequence_only_explanation": "shc_slusi_gps:28_750_shc_2023-24.2798 sits 57.871 km offshore in Bay of Bengal; latest optical SR bands masked/null (ls_ndvi_mean=NaN -> mod_landsat_c2_l2=False), while 4 scenes retained valid thermal ST_B10 brightness (~31.7 C sea surface temperature) so sequence length=4 with ndvi:null.",
+    "ls_lst_c_usable_available_sites": 932,
+    "ls_lst_c_usable_missing_sites": 16,
+    "mutually_exclusive_partition_948": {
+      "both_sr_and_usable_lst": 931,
+      "sr_only_missing_st_b10_nicobars": 15,
+      "st_only_offshore_28_750": 1,
+      "cloudy_missing_both_sr_and_st": 1
+    },
+    "terrestrial_valid_ls_lst_c_usable_sites": 930,
+    "ls_lst_c_usable_missing_breakdown": {
+      "preserved": 932,
+      "missing": 16
+    },
+    "ls_lst_c_usable_missing_details": [
+      {
+        "sample_uid": "shc_slusi_gps:23_422_shc_2023-24.4272",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": false,
+        "wx_30d_temp_mean_c": 26.136,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": NaN,
+        "ls_clear_scene_count_60d": 0
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.119",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8528,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.12",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.7869,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.120",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8379,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.182",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8164,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.183",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8461,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.184",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8166,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.185",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8566,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.22",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8125,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.26",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8382,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.37",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8054,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.42",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.116,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.717,
+        "ls_clear_scene_count_60d": 2
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.50",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.838,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.70",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.815,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8486,
+        "ls_clear_scene_count_60d": 8
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.82",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 29.136,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.6753,
+        "ls_clear_scene_count_60d": 4
+      },
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.98",
+        "ls_lst_c_quality_flag": "missing",
+        "mod_landsat_c2_l2": true,
+        "wx_30d_temp_mean_c": 28.841,
+        "ls_lst_c_mean": NaN,
+        "ls_ndvi_mean": 0.8159,
+        "ls_clear_scene_count_60d": 5
+      }
+    ],
+    "partial_channel_steps_lst_only": 9,
+    "partial_channel_steps_ndvi_only": 107,
+    "sequence_steps_lst_lt_neg5c_masked": 2,
+    "sequence_steps_lst_lt_neg5c_details": [
+      {
+        "sample_uid": "shc_slusi_gps:2_21_shc_2023-24.89",
+        "date": "2024-01-28",
+        "lst_c": -5.618,
+        "ndvi": 0.0786
+      },
+      {
+        "sample_uid": "shc_slusi_gps:2_21_shc_2023-24.91",
+        "date": "2024-01-28",
+        "lst_c": -5.658,
+        "ndvi": 0.0767
+      }
+    ],
+    "st_qa_gt_30k_outliers": [
+      {
+        "sample_uid": "shc_slusi_gps:35_603_shc_2023-24.174",
+        "state_name": "Andaman And Nicobar Islands",
+        "district_name": "Nicobars",
+        "ls_st_qa_k_mean": 31.553,
+        "ls_lst_c_usable": 35.127
+      }
+    ],
+    "ocean_thermal_observation_uids": [
+      "shc_slusi_gps:28_750_shc_2023-24.2798",
+      "shc_slusi_gps:33_730_shc_2023-24.438"
+    ],
+    "ocean_thermal_warning": "Both offshore points produce sea-surface thermal brightness (31.733 C and 30.479 C), NOT agricultural soil/canopy LST."
+  },
+  "offshore_audit": {
+    "shc_slusi_gps:28_750_shc_2023-24.2798": {
+      "slusi_id": "28_750_shc_2023-24.2798",
+      "reported_state": "Andhra Pradesh",
+      "reported_district": "Bapatla",
+      "latitude": 15.186752,
+      "longitude": 80.734992,
+      "dist_to_india_mainland_km": 57.871,
+      "dist_to_district_centroid_km": 90.59,
+      "copernicus_dem_m": 0.0,
+      "copernicus_wbm_code": 1,
+      "copernicus_wbm_meaning": "ocean_water_body",
+      "modis_mod44w_water_mask": 1,
+      "merit_hydro_raw": {
+        "elv": null,
+        "upa": null,
+        "wat": null
+      },
+      "ter_twi_fallback_formula": "ln((0.0081*1e6/90)/0.005) = ln(18000) = 9.798 -> 9.80",
+      "gaul2_at_point": [],
+      "era5_status": "era5_land_ocean_masked_gt25km_offshore",
+      "hyp_1deg_west_lat_lon": [
+        15.186752,
+        79.734992
+      ],
+      "hyp_1deg_west_dem_m": 51.56,
+      "hyp_1deg_west_wbm": 0,
+      "hyp_1deg_west_gaul2": [
+        "Prakasam (parent of Bapatla)"
+      ],
+      "nearest_onshore_confirmatory_km": 235.73,
+      "nearest_same_district_confirmatory_km": null,
+      "s2_ndvi": -0.1448,
+      "s2_ndwi": 0.2607,
+      "s1_vv_db_mean": -15.7823,
+      "ls_lst_c_mean_raw": 31.733,
+      "ter_twi_mean": 9.8
+    },
+    "shc_slusi_gps:33_730_shc_2023-24.438": {
+      "slusi_id": "33_730_shc_2023-24.438",
+      "reported_state": "Tamil Nadu",
+      "reported_district": "Chengalpattu",
+      "latitude": 12.806442,
+      "longitude": 80.662722,
+      "dist_to_india_mainland_km": 44.203,
+      "dist_to_district_centroid_km": 80.07,
+      "copernicus_dem_m": 0.0,
+      "copernicus_wbm_code": 1,
+      "copernicus_wbm_meaning": "ocean_water_body",
+      "modis_mod44w_water_mask": 1,
+      "merit_hydro_raw": {
+        "elv": null,
+        "upa": null,
+        "wat": null
+      },
+      "ter_twi_fallback_formula": "ln((0.0081*1e6/90)/0.005) = ln(18000) = 9.798 -> 9.80",
+      "gaul2_at_point": [],
+      "era5_status": "era5_land_ocean_masked_gt25km_offshore",
+      "hyp_1deg_west_lat_lon": [
+        12.806442,
+        79.662722
+      ],
+      "hyp_1deg_west_dem_m": 88.01,
+      "hyp_1deg_west_wbm": 0,
+      "hyp_1deg_west_gaul2": [
+        "Kancheepuram (parent of Chengalpattu)"
+      ],
+      "nearest_onshore_confirmatory_km": 427.432,
+      "nearest_same_district_confirmatory_km": null,
+      "s2_ndvi": 0.0181,
+      "s2_ndwi": -0.0038,
+      "s1_vv_db_mean": -13.7645,
+      "ls_lst_c_mean_raw": 30.479,
+      "ter_twi_mean": 9.8
+    }
+  },
+  "day0_sensitivity": {
+    "total_day0_satellite_items": 419,
+    "sentinel1": {
+      "rows_with_day0": 151,
+      "day0_items_removed": 151,
+      "orig_items": 3302,
+      "post_day0_items": 3151,
+      "sites_losing_entire_s1_modality": 0,
+      "sites_losing_delta_2nd_scene": 3
+    },
+    "sentinel2": {
+      "rows_with_day0": 111,
+      "day0_items_removed": 161,
+      "orig_items": 8736,
+      "post_day0_items": 8575,
+      "sites_losing_entire_s2_modality": 0,
+      "trimmed_gt32_after_day0_removal": 3
+    },
+    "landsat": {
+      "rows_with_day0": 85,
+      "day0_items_removed": 107,
+      "orig_items": 7961,
+      "post_day0_items": 7854,
+      "sites_losing_entire_ls_modality": 0
+    },
+    "era5_weather": {
+      "mode1_fixed_truncated_89d_cached_avail": 946,
+      "mode1_extra_gee_rpcs_required": 0,
+      "mode1_30d_temp_max_abs_shift_c": 0.38,
+      "mode1_30d_temp_mean_abs_shift_c": 0.1114,
+      "mode1_89d_vs_90d_precip_max_abs_diff_mm": 75.49,
+      "mode2_full_90d_pre_day_cached_avail": 543,
+      "mode2_sites_missing_d_minus_90": 403,
+      "mode2_unique_0p1deg_cells_missing_d_minus_90": 122,
+      "mode2_estimated_gee_rpcs_if_topped_up": 13
+    },
+    "sens_seq_parquet": "services/api/model_development/phase7_step3_output/sensitivity/AGRIFUSION_CONFIRMATORY_TEMPORAL_SEQUENCES_DAY0_EXCLUDED.parquet",
+    "tabular_day0_limitation": "S2/LS latest-scene spectral bands (s2_b2..b12, ls_blue..swir2) cannot be rebuilt locally without cloud RPCs where the sole latest scene fell on Day-0; however, Day-0-removed temporal sequences cleanly cover all sequence models (S7_M03, S7_M05, S6_D05_moddrop15) and exact 89d/cached-90d weather covers D01 & A10."
+  },
+  "cohort_F_paired_comparisons": [
+    {
+      "tier": "primary",
+      "model_a": "S4_opt_xgboost_ph_clean",
+      "model_b": "S7_M03__ph_clean",
+      "cohort_A_technical_common_n": 948,
+      "cohort_C_geovalid_common_n": 946,
+      "cohort_B_complete5_common_n": 919,
+      "cohort_D_seq_pre_day0_common_n": 919,
+      "scientific_zero_imputation_common_n": 873
+    },
+    {
+      "tier": "primary",
+      "model_a": "S4_opt_xgboost_ph_clean",
+      "model_b": "S6_D01_ph_clean",
+      "cohort_A_technical_common_n": 948,
+      "cohort_C_geovalid_common_n": 946,
+      "cohort_B_complete5_common_n": 919,
+      "cohort_D_seq_pre_day0_common_n": 919,
+      "scientific_zero_imputation_common_n": 873
+    },
+    {
+      "tier": "primary",
+      "model_a": "S6_D01_oc_pct_clean",
+      "model_b": "S7_M03__oc_pct_clean",
+      "cohort_A_technical_common_n": 948,
+      "cohort_C_geovalid_common_n": 946,
+      "cohort_B_complete5_common_n": 919,
+      "cohort_D_seq_pre_day0_common_n": 919,
+      "scientific_zero_imputation_common_n": 919
+    },
+    {
+      "tier": "primary",
+      "model_a": "S6_D01_oc_pct_clean",
+      "model_b": "S5_A10_random_forest_oc_pct_clean",
+      "cohort_A_technical_common_n": 948,
+      "cohort_C_geovalid_common_n": 946,
+      "cohort_B_complete5_common_n": 919,
+      "cohort_D_seq_pre_day0_common_n": 919,
+      "scientific_zero_imputation_common_n": 946
+    },
+    {
+      "tier": "secondary",
+      "model_a": "S1_ridge_oc_pct_clean",
+      "model_b": "S6_D01_oc_pct_clean",
+      "cohort_A_technical_common_n": 948,
+      "cohort_C_geovalid_common_n": 946,
+      "cohort_B_complete5_common_n": 919,
+      "cohort_D_seq_pre_day0_common_n": 919,
+      "scientific_zero_imputation_common_n": 873
+    },
+    {
+      "tier": "secondary",
+      "model_a": "S7_M05",
+      "model_b": "S7_M03",
+      "cohort_A_technical_common_n": 948,
+      "cohort_C_geovalid_common_n": 946,
+      "cohort_B_complete5_common_n": 919,
+      "cohort_D_seq_pre_day0_common_n": 919,
+      "scientific_zero_imputation_common_n": 919
+    },
+    {
+      "tier": "secondary",
+      "model_a": "S6_D05_moddrop15_ph_clean",
+      "model_b": "S4_opt_xgboost_ph_clean",
+      "cohort_A_technical_common_n": 948,
+      "cohort_C_geovalid_common_n": 946,
+      "cohort_B_complete5_common_n": 919,
+      "cohort_D_seq_pre_day0_common_n": 919,
+      "scientific_zero_imputation_common_n": 873
+    }
+  ],
+  "missingness_and_cohorts": {
+    "cohort_A_all_eligible": 948,
+    "cohort_B_complete_5mod": 919,
+    "cohort_C_geovalid_land": 946,
+    "cohort_D_seq_pre_day0_all5_avail": 919,
+    "cohort_D_wx89_avail": 946,
+    "cohort_D_wx90_cached_avail": 543,
+    "complete_126_raw_predictors": 873,
+    "complete_44_raw_predictors": 946,
+    "modality_combinations": {
+      "Complete_All_5": 919,
+      "No-S1": 13,
+      "No-S2": 13,
+      "No-LS": 1,
+      "No-LS+No-Wx": 1,
+      "No-Wx": 1
+    },
+    "top3_blocks": {
+      "ind7755_50km_74_80": 189,
+      "ind7755_50km_101_83": 168,
+      "ind7755_50km_97_87": 114,
+      "ind7755_50km_71_97": 55,
+      "ind7755_50km_59_80": 37
+    },
+    "top3_block_share_pct": 49.68,
+    "ood_any_exceedance_rows": 86,
+    "ood_wx_ter_exceedance_rows": 67,
+    "ood_max_abs_z_gt5_rows": 182,
+    "ood_max_abs_z_43_gt5_rows": 116
+  }
+}

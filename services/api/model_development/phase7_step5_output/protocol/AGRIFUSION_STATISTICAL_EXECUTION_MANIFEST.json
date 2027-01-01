@@ -1,0 +1,197 @@
+{
+  "schema_version": "7.5.0",
+  "frozen_at_utc": "2026-12-19T05:46:23.906429+00:00",
+  "confirmatory_dataset_status": "EVALUATED_ONCE_STEP4_DO_NOT_DESCRIBE_AS_UNTOUCHED",
+  "no_new_inference_or_training": true,
+  "random_seed": 42,
+  "bootstrap_specification": {
+    "method": "paired_50km_block_cluster_bootstrap",
+    "block_column": "spatial_block_50km_id",
+    "crs": "EPSG:7755",
+    "replicates_registered": 1000,
+    "replicates_sensitivity_only": 5000,
+    "confidence_level": 0.95,
+    "ci_method": "empirical_percentile_2.5_97.5",
+    "identical_block_draws_across_models": true,
+    "block_multiplicity_preserved": true
+  },
+  "null_testing_specification": {
+    "registered_metric": "mae",
+    "registered_effect_direction": "model_a (challenger) minus model_b (reference); negative delta_mae favors model_a",
+    "alpha": 0.05,
+    "uncentered_bootstrap_issue": "Phase 6 empirical p-value used uncentered bootstrap distribution centered at Delta_hat rather than H0: Delta = 0; Step 5 uses valid zero-null paired block sign-flip permutation (10,000 reps) plus centered studentized cluster bootstrap and paired block Wilcoxon signed-rank test, while retaining legacy uncentered tail ONLY for audit transparency.",
+    "primary_null_test": "paired_block_sign_flip_permutation_10000_seed42",
+    "supplementary_null_tests": [
+      "centered_studentized_cluster_bootstrap_1000",
+      "paired_block_mean_wilcoxon"
+    ],
+    "holm_method": "holm_bonferroni_stepdown_dual_verified"
+  },
+  "pre_registered_comparisons": {
+    "primary_family": [
+      {
+        "comp_id": "P1",
+        "target": "ph_clean",
+        "model_a": "S4_opt_xgboost_ph_clean",
+        "model_b": "S7_M03",
+        "label": "S4 Opt XGB vs S7 M03 (pH)"
+      },
+      {
+        "comp_id": "P2",
+        "target": "ph_clean",
+        "model_a": "S4_opt_xgboost_ph_clean",
+        "model_b": "S6_D01_ph_clean",
+        "label": "S4 Opt XGB vs S6 D01 MLP (pH)"
+      },
+      {
+        "comp_id": "P3",
+        "target": "oc_pct_clean",
+        "model_a": "S6_D01_oc_pct_clean",
+        "model_b": "S7_M03",
+        "label": "S6 D01 MLP vs S7 M03 (OC)"
+      },
+      {
+        "comp_id": "P4",
+        "target": "oc_pct_clean",
+        "model_a": "S6_D01_oc_pct_clean",
+        "model_b": "S5_A10_random_forest_oc_pct_clean",
+        "label": "S6 D01 MLP vs S5 A10 RF (OC)"
+      }
+    ],
+    "secondary_family": [
+      {
+        "comp_id": "S1",
+        "target": "oc_pct_clean",
+        "model_a": "S1_ridge_oc_pct_clean",
+        "model_b": "S6_D01_oc_pct_clean",
+        "label": "S1 Ridge vs S6 D01 MLP (OC)"
+      },
+      {
+        "comp_id": "S2a",
+        "target": "ph_clean",
+        "model_a": "S7_M05",
+        "model_b": "S7_M03",
+        "label": "S7 M05 vs S7 M03 (pH head)"
+      },
+      {
+        "comp_id": "S2b",
+        "target": "oc_pct_clean",
+        "model_a": "S7_M05",
+        "model_b": "S7_M03",
+        "label": "S7 M05 vs S7 M03 (OC head)"
+      },
+      {
+        "comp_id": "S3",
+        "target": "ph_clean",
+        "model_a": "S6_D05_moddrop15_ph_clean",
+        "model_b": "S4_opt_xgboost_ph_clean",
+        "label": "S6 D05 ModDrop15 vs S4 Opt XGB (pH)"
+      }
+    ],
+    "exploratory_family_strictly_separate": [
+      {
+        "comp_id": "E1",
+        "target": "oc_pct_clean",
+        "model_a": "S7_M05",
+        "model_b": "S6_D01_oc_pct_clean",
+        "label": "Exploratory: S7 M05 vs S6 D01 (OC)"
+      },
+      {
+        "comp_id": "E2",
+        "target": "ph_clean",
+        "model_a": "S7_M05",
+        "model_b": "S4_opt_xgboost_ph_clean",
+        "label": "Exploratory: S7 M05 vs S4 Opt XGB (pH)"
+      },
+      {
+        "comp_id": "E3",
+        "target": "oc_pct_clean",
+        "model_a": "S7_M03",
+        "model_b": "S5_A10_random_forest_oc_pct_clean",
+        "label": "Exploratory: S7 M03 vs S5 A10 RF (OC)"
+      },
+      {
+        "comp_id": "E4",
+        "target": "oc_pct_clean",
+        "model_a": "S7_M05",
+        "model_b": "S5_A10_random_forest_oc_pct_clean",
+        "label": "Exploratory: S7 M05 vs S5 A10 RF (OC)"
+      },
+      {
+        "comp_id": "E5",
+        "target": "ph_clean",
+        "model_a": "S6_D05_moddrop15_ph_clean",
+        "model_b": "S7_M03",
+        "label": "Exploratory: S6 D05 ModDrop15 vs S7 M03 (pH)"
+      }
+    ]
+  },
+  "moran_i_specification": {
+    "projected_crs": "EPSG:7755",
+    "primary_sample_weights": "symmetrized_knn_6_row_standardized_epsg7755_no_self",
+    "primary_block_weights": "block_centroid_symmetrized_knn_6_row_standardized_epsg7755_no_self",
+    "supplementary_weights": [
+      "block_centroid_knn_8_inv_dist_km",
+      "sample_50km_band_inv_dist_rowstd"
+    ],
+    "permutations": 999,
+    "seed": 42,
+    "cohorts": [
+      "Cohort_A_948",
+      "Cohort_C_946_Land"
+    ]
+  },
+  "canonical_uid_order_sha256": "a072d0a29f4375b5d12d2df5a3c0985d60b0a80526d2285ccea256335cd10441",
+  "prior_checksum_gates": {
+    "AGRIFUSION_CONFIRMATORY_CHECKSUMS.json": {
+      "expected": 26,
+      "verified": 26,
+      "sha256": "a7e7f57905666a1c9a3f0a1080b3da3f2608232bc8c1f1c6cfbb7d0d30d6a360"
+    },
+    "AGRIFUSION_CONFIRMATORY_EXTRACTION_CHECKSUMS.json": {
+      "expected": 44,
+      "verified": 44,
+      "sha256": "8ccccab8c0de33d462cd07323a9a838664adbea3b4c5ef65f7821710de68a239"
+    },
+    "AGRIFUSION_CONFIRMATORY_STEP3_CHECKSUMS.json": {
+      "expected": 56,
+      "verified": 56,
+      "sha256": "a7287d82e77ff5525c8ef9e102d23d28698bc70fe31297b0a87f373bd7c72d05"
+    },
+    "AGRIFUSION_CONFIRMATORY_STEP4_CHECKSUMS.json": {
+      "expected": 66,
+      "verified": 66,
+      "sha256": "9c633e9c3e3fcb8a63e52573e5b609d7ee1c92fb6ce5849e5615b579e8215c89"
+    },
+    "AGRIFUSION_FINAL_MODEL_CHECKSUMS.json": {
+      "expected": 37,
+      "verified": 37,
+      "sha256": "69182dc53b0871e5472380f870fce402996a90322d56f052b23b8c73e2cf18b8"
+    },
+    "AGRIFUSION_CONFIRMATORY_PREDICTION_CHECKSUMS.json": {
+      "expected": 28,
+      "verified": 28,
+      "sha256": "44daff16fea18b11978f0532c6735e7ac4d8095158d32209437fee694d6186fd"
+    },
+    "selected_model_and_preprocessor_artifacts": {
+      "expected": 25,
+      "verified": 25
+    }
+  },
+  "runtime_environments": {
+    "python314_main": {
+      "python": "3.14.5",
+      "numpy": "2.5.1",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "pyproj": "3.8.0"
+    },
+    "python311_check": {
+      "python": "3.11.9",
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "scipy": "1.17.1"
+    },
+    "os": "Windows-11-10.0.26300-SP0"
+  }
+}

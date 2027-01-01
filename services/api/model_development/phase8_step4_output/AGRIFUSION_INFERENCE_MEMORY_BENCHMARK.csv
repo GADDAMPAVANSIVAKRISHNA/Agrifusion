@@ -1,0 +1,10 @@
+model_id,runtime_id,isolation_mode,rss_start_mb,rss_after_load_mb,rss_end_mb,peak_rss_mb,rss_delta_load_mb
+S4_opt_xgboost_ph_clean,python311_tabular,fresh_py311_subprocess,152.34,181.22,181.78,269.63,28.88
+S6_D01_oc_pct_clean,python314_torch,py314_in_process_lru1,410.38,411.69,411.69,420.43,1.32
+S5_A10_random_forest_oc_pct_clean,python311_tabular,fresh_py311_subprocess,152.03,181.45,181.52,181.52,29.42
+S7_M03,python314_torch,py314_in_process_lru1,421.71,426.6,426.6,430.31,4.89
+S6_D01_ph_clean,python314_torch,py314_in_process_lru1,424.55,424.43,424.43,430.31,-0.12
+S1_ridge_oc_pct_clean,python311_tabular,fresh_py311_subprocess,152.41,175.94,175.98,175.98,23.53
+S7_M05,python314_torch,py314_in_process_lru1,428.91,428.73,428.73,431.27,-0.18
+S6_D05_moddrop15_ph_clean,python314_torch,py314_in_process_lru1,428.84,425.42,425.42,431.27,-3.42
+COLOAD_D01_pH_plus_D01_OC,python314_torch,py314_coload_lru2,426.19,426.19,426.19,431.27,0.0

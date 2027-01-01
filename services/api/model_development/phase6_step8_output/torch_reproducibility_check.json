@@ -1,0 +1,128 @@
+{
+  "S6_D01_ph_clean": {
+    "target": "ph_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 5441,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 7.400501190583266,
+    "val0_measured_true": 6.9,
+    "passed": true
+  },
+  "S6_D01_oc_pct_clean": {
+    "target": "oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 5441,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 0.38368820272109955,
+    "val0_measured_true": 0.49,
+    "passed": true
+  },
+  "S6_D05_ph_clean": {
+    "target": "ph_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 49988,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 7.05271368506401,
+    "val0_measured_true": 6.9,
+    "passed": true
+  },
+  "S6_D05_oc_pct_clean": {
+    "target": "oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 49988,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 0.42671367347896727,
+    "val0_measured_true": 0.49,
+    "passed": true
+  },
+  "S6_D05_moddrop15_ph_clean": {
+    "target": "ph_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 49988,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 7.060944757036098,
+    "val0_measured_true": 6.9,
+    "passed": true
+  },
+  "S6_D05_moddrop15_oc_pct_clean": {
+    "target": "oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 49988,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 0.4912360426860975,
+    "val0_measured_true": 0.49,
+    "passed": true
+  },
+  "S7_M01": {
+    "target": "ph_clean,oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 14242,
+    "reload_max_abs_diff_ph": 0.0,
+    "reload_max_abs_diff_oc": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_ph": 7.37716160461754,
+    "val0_reproduced_oc": 0.42814085837981763,
+    "passed": true
+  },
+  "S7_M02": {
+    "target": "ph_clean,oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 48546,
+    "reload_max_abs_diff_ph": 0.0,
+    "reload_max_abs_diff_oc": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_ph": 7.538718259434127,
+    "val0_reproduced_oc": 0.42477382665817687,
+    "passed": true
+  },
+  "S7_M03": {
+    "target": "ph_clean,oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 54405,
+    "reload_max_abs_diff_ph": 0.0,
+    "reload_max_abs_diff_oc": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_ph": 7.053610939596945,
+    "val0_reproduced_oc": 0.4642046520374834,
+    "passed": true
+  },
+  "S7_M03_cap": {
+    "target": "ph_clean,oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 88857,
+    "reload_max_abs_diff_ph": 0.0,
+    "reload_max_abs_diff_oc": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_ph": 6.851707721731551,
+    "val0_reproduced_oc": 0.4462022219451894,
+    "passed": true
+  },
+  "S7_M04": {
+    "target": "ph_clean,oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 88709,
+    "reload_max_abs_diff_ph": 0.0,
+    "reload_max_abs_diff_oc": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_ph": 6.656248786571679,
+    "val0_reproduced_oc": 0.5152496376191268,
+    "passed": true
+  },
+  "S7_M05": {
+    "target": "ph_clean,oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "param_count": 88709,
+    "reload_max_abs_diff_ph": 0.0,
+    "reload_max_abs_diff_oc": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_ph": 7.123917403802488,
+    "val0_reproduced_oc": 0.45187638878168457,
+    "passed": true
+  }
+}

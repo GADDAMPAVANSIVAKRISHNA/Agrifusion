@@ -1,0 +1,634 @@
+{
+  "schema_version": "7.4.0",
+  "frozen_at_utc": "2026-12-19T05:15:12.736609+00:00",
+  "protected_targets_accessed": true,
+  "stage_a_prediction_complete": true,
+  "stage_b_evaluation_complete": false,
+  "random_seed": 42,
+  "os_platform": "Windows-11-10.0.26300-SP0",
+  "runtime_environments": {
+    "python311_tabular": {
+      "python": "3.11.9",
+      "sklearn": "1.9.1",
+      "xgboost": "3.2.0",
+      "joblib": "1.6.0",
+      "numpy": "2.4.6"
+    },
+    "python314_torch": {
+      "python": "3.14.5",
+      "torch": "2.15.0+cpu",
+      "sklearn": "1.9.0",
+      "numpy": "2.5.1"
+    }
+  },
+  "frozen_model_and_preprocessor_hashes": {
+    "S4_opt_xgboost_ph_clean": [
+      {
+        "path": "services/api/model_development/phase6_step4_output/ph_clean_xgboost_optimized_model.json",
+        "sha256": "b301d0e6ce0978abea370a5ba845184e18d54f4924fb1402be4d40ee7caebc26",
+        "bytes": 8121554,
+        "category": "selected_model_recommended_soil_ph_model"
+      },
+      {
+        "path": "services/api/model_development/phase6_step4_output/ph_clean_xgboost_optimized_preprocessor.joblib",
+        "sha256": "4edab663f4db5ad123eebbd876c477cd42a29da4541ad061bfc7757c090d3582",
+        "bytes": 1842,
+        "category": "selected_preprocessor_recommended_soil_ph_model"
+      }
+    ],
+    "S6_D01_oc_pct_clean": [
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/model_state.pt",
+        "sha256": "c5127786e5064de96911c0236f26a36452fa3b602992c64d95ec5a4a79271b3f",
+        "bytes": 25989,
+        "category": "selected_model_recommended_soil_oc_model"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/preprocessor_meta.json",
+        "sha256": "d8c84c8dc7834ae3009d166f215f5f264c078eaf602b6233260e059d148f1da5",
+        "bytes": 3117,
+        "category": "selected_model_recommended_soil_oc_model"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/static_transformer.joblib",
+        "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+        "bytes": 7963,
+        "category": "selected_model_recommended_soil_oc_model"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/preprocessor_meta.json",
+        "sha256": "d8c84c8dc7834ae3009d166f215f5f264c078eaf602b6233260e059d148f1da5",
+        "bytes": 3117,
+        "category": "selected_preprocessor_recommended_soil_oc_model"
+      }
+    ],
+    "S5_A10_random_forest_oc_pct_clean": [
+      {
+        "path": "services/api/model_development/phase6_step5_output/models/A10_oc_pct_clean_random_forest_model.joblib",
+        "sha256": "ad3931cfa93284aeee631f73b08cb38c7d34b2959693adc2d66d23c4ee9d38b4",
+        "bytes": 761057,
+        "category": "selected_model_recommended_unbiased_oc_tree"
+      },
+      {
+        "path": "services/api/model_development/phase6_step5_output/models/A10_oc_pct_clean_random_forest_preprocessor.joblib",
+        "sha256": "b1896c074023b62033c52a0a3dfad886d7f4518e20396d3e18c4f5448c675692",
+        "bytes": 2258,
+        "category": "selected_preprocessor_recommended_unbiased_oc_tree"
+      }
+    ],
+    "S7_M03": [
+      {
+        "path": "services/api/model_development/phase6_step7_output/models/M03_s42/model_state.pt",
+        "sha256": "7ed67b54386d5ffc8ab5b099ec399727c9b215b1b2c203c99c23bc9199899dc3",
+        "bytes": 256557,
+        "category": "selected_model_recommended_unified_multitask_model"
+      },
+      {
+        "path": "services/api/model_development/phase6_step7_output/models/M03_s42/preprocessor_meta.json",
+        "sha256": "469a8eaf7d6d61bf0cc2a13cd9eabcd48701c38824a6db4f406ce332f398d6c2",
+        "bytes": 4321,
+        "category": "selected_model_recommended_unified_multitask_model"
+      },
+      {
+        "path": "services/api/model_development/phase6_step7_output/models/M03_s42/static_transformer.joblib",
+        "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+        "bytes": 7963,
+        "category": "selected_model_recommended_unified_multitask_model"
+      },
+      {
+        "path": "services/api/model_development/phase6_step7_output/models/M03_s42/preprocessor_meta.json",
+        "sha256": "469a8eaf7d6d61bf0cc2a13cd9eabcd48701c38824a6db4f406ce332f398d6c2",
+        "bytes": 4321,
+        "category": "selected_preprocessor_recommended_unified_multitask_model"
+      }
+    ],
+    "S6_D01_ph_clean": [
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/model_state.pt",
+        "sha256": "fc8da0776b5fa3920e0927e6593e91e232c767b9a9f9ea8d4062b9f19c6f6af3",
+        "bytes": 25989,
+        "category": "selected_model_recommended_lightweight_baseline_ph"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/preprocessor_meta.json",
+        "sha256": "9271cb0cc4f7adbce4a77f2f93ef0fe187c87e22db6635d06e51e4358a460604",
+        "bytes": 3112,
+        "category": "selected_model_recommended_lightweight_baseline_ph"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/static_transformer.joblib",
+        "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+        "bytes": 7963,
+        "category": "selected_model_recommended_lightweight_baseline_ph"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/preprocessor_meta.json",
+        "sha256": "9271cb0cc4f7adbce4a77f2f93ef0fe187c87e22db6635d06e51e4358a460604",
+        "bytes": 3112,
+        "category": "selected_preprocessor_recommended_lightweight_baseline_ph"
+      }
+    ],
+    "S1_ridge_oc_pct_clean": [
+      {
+        "path": "services/api/model_development/phase6_step1_output/oc_pct_clean_ridge_model.joblib",
+        "sha256": "cbce4992d7879eb42d1824ae66ea68b1f3c324dcdfceb14918fc2d0d1ed85b38",
+        "bytes": 19960,
+        "category": "selected_model_recommended_linear_interpretable_oc"
+      }
+    ],
+    "S7_M05": [
+      {
+        "path": "services/api/model_development/phase6_step7_output/models/M05_s42/model_state.pt",
+        "sha256": "225404464d3116f1e4a8959dd401ee6c6fb4fc095b9bb536f75a9e5ed7601e7a",
+        "bytes": 402977,
+        "category": "selected_model_recommended_missing_modality_fallback_multitask"
+      },
+      {
+        "path": "services/api/model_development/phase6_step7_output/models/M05_s42/preprocessor_meta.json",
+        "sha256": "50af91c6423549565b45d3683ab73277e74f242155203e846fa1fd9189b384f7",
+        "bytes": 4321,
+        "category": "selected_model_recommended_missing_modality_fallback_multitask"
+      },
+      {
+        "path": "services/api/model_development/phase6_step7_output/models/M05_s42/static_transformer.joblib",
+        "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+        "bytes": 7963,
+        "category": "selected_model_recommended_missing_modality_fallback_multitask"
+      },
+      {
+        "path": "services/api/model_development/phase6_step7_output/models/M05_s42/preprocessor_meta.json",
+        "sha256": "50af91c6423549565b45d3683ab73277e74f242155203e846fa1fd9189b384f7",
+        "bytes": 4321,
+        "category": "selected_preprocessor_recommended_missing_modality_fallback_multitask"
+      }
+    ],
+    "S6_D05_moddrop15_ph_clean": [
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/model_state.pt",
+        "sha256": "223e9514af4b22f9e4b89ad927809b3df2a967f087de31e0e174c4f865b71c8f",
+        "bytes": 234392,
+        "category": "selected_model_recommended_missing_modality_fallback_single"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/preprocessor_meta.json",
+        "sha256": "10b95891c1882935dd3cf324b64d1a94eab8ab0a994f6f89b32577910e588ea9",
+        "bytes": 3777,
+        "category": "selected_model_recommended_missing_modality_fallback_single"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/static_transformer.joblib",
+        "sha256": "97c66a201d24c7e41a98f7a0054b0146a206542817b07e95d947e43300d6bded",
+        "bytes": 7963,
+        "category": "selected_model_recommended_missing_modality_fallback_single"
+      },
+      {
+        "path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/preprocessor_meta.json",
+        "sha256": "10b95891c1882935dd3cf324b64d1a94eab8ab0a994f6f89b32577910e588ea9",
+        "bytes": 3777,
+        "category": "selected_preprocessor_recommended_missing_modality_fallback_single"
+      }
+    ]
+  },
+  "primary_prepared_input_hashes": {
+    "S4_opt_xgboost_ph_clean": {
+      "path": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S4_opt_xgboost_ph_130.npz",
+      "sha256": "818546936fe86715a925afea13c07915d7fec9c9f0d6d7acb399fd0db3bfb695",
+      "transformed_shape": [
+        948,
+        130
+      ]
+    },
+    "S6_D01_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D01_oc_pct_clean_inputs.npz",
+      "sha256": "1fa268258303da742b2ef51cc6e2deb2429d35f5fa4b045e01f1851106a68b11",
+      "transformed_shape": {
+        "static": [
+          948,
+          48
+        ]
+      }
+    },
+    "S5_A10_random_forest_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S5_A10_rf_oc_48.npz",
+      "sha256": "9ce684ddc408d2b42f0ceefa28c1adf15b8ca82bf0999365a357ae5fe7ac6af4",
+      "transformed_shape": [
+        948,
+        48
+      ]
+    },
+    "S7_M03": {
+      "path": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S7_M03_inputs.npz",
+      "sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b",
+      "transformed_shape": {
+        "static": [
+          948,
+          48
+        ],
+        "s1_x": [
+          948,
+          5,
+          7
+        ],
+        "s1_pad_mask": [
+          948,
+          5
+        ],
+        "s1_time_rel": [
+          948,
+          5
+        ],
+        "s1_avail": [
+          948
+        ],
+        "s2_x": [
+          948,
+          32,
+          7
+        ],
+        "s2_pad_mask": [
+          948,
+          32
+        ],
+        "s2_time_rel": [
+          948,
+          32
+        ],
+        "s2_avail": [
+          948
+        ],
+        "ls_x": [
+          948,
+          24,
+          5
+        ],
+        "ls_pad_mask": [
+          948,
+          24
+        ],
+        "ls_time_rel": [
+          948,
+          24
+        ],
+        "ls_avail": [
+          948
+        ]
+      }
+    },
+    "S6_D01_ph_clean": {
+      "path": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D01_ph_clean_inputs.npz",
+      "sha256": "1fa268258303da742b2ef51cc6e2deb2429d35f5fa4b045e01f1851106a68b11",
+      "transformed_shape": {
+        "static": [
+          948,
+          48
+        ]
+      }
+    },
+    "S1_ridge_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S1_ridge_oc_208.npz",
+      "sha256": "0dbf5d4c8c45c483fa8df26fc1c4462a017fa8c5a41d4d289307cef470aa30bf",
+      "transformed_shape": [
+        948,
+        208
+      ]
+    },
+    "S7_M05": {
+      "path": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S7_M05_inputs.npz",
+      "sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b",
+      "transformed_shape": {
+        "static": [
+          948,
+          48
+        ],
+        "s1_x": [
+          948,
+          5,
+          7
+        ],
+        "s1_pad_mask": [
+          948,
+          5
+        ],
+        "s1_time_rel": [
+          948,
+          5
+        ],
+        "s1_avail": [
+          948
+        ],
+        "s2_x": [
+          948,
+          32,
+          7
+        ],
+        "s2_pad_mask": [
+          948,
+          32
+        ],
+        "s2_time_rel": [
+          948,
+          32
+        ],
+        "s2_avail": [
+          948
+        ],
+        "ls_x": [
+          948,
+          24,
+          5
+        ],
+        "ls_pad_mask": [
+          948,
+          24
+        ],
+        "ls_time_rel": [
+          948,
+          24
+        ],
+        "ls_avail": [
+          948
+        ]
+      }
+    },
+    "S6_D05_moddrop15_ph_clean": {
+      "path": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D05_moddrop15_ph_clean_inputs.npz",
+      "sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b",
+      "transformed_shape": {
+        "static": [
+          948,
+          48
+        ],
+        "s1_x": [
+          948,
+          5,
+          7
+        ],
+        "s1_pad_mask": [
+          948,
+          5
+        ],
+        "s1_time_rel": [
+          948,
+          5
+        ],
+        "s1_avail": [
+          948
+        ],
+        "s2_x": [
+          948,
+          32,
+          7
+        ],
+        "s2_pad_mask": [
+          948,
+          32
+        ],
+        "s2_time_rel": [
+          948,
+          32
+        ],
+        "s2_avail": [
+          948
+        ],
+        "ls_x": [
+          948,
+          24,
+          5
+        ],
+        "ls_pad_mask": [
+          948,
+          24
+        ],
+        "ls_time_rel": [
+          948,
+          24
+        ],
+        "ls_avail": [
+          948
+        ]
+      }
+    }
+  },
+  "sensitivity_scenarios": {
+    "strict_shifted90_wx_pre_day0_sat": {
+      "description": "Full shifted 90-day ERA5-Land weather window [sample_date - 90, sample_date - 1] (90/90 days for all 946 terrestrial sites; all 60d/30d/14d/7d sub-windows also shifted -1 day) + Day-0-excluded fixed-window satellite sequences (44-day realized S1/S2, 59-day realized LS). For 126-predictor models (S4 XGBoost, S1 Ridge), 34 weather columns are shifted [d-90, d-1] and 636/948 (634 terrestrial) sites with has_any_day0_sat == False are strictly pre-Day-0 across all 126 predictors; 312 sites retain Day-0 single-scene spectral columns.",
+      "inputs": {
+        "S4_opt_xgboost_ph_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S4_opt_xgboost_ph_clean.npz",
+          "sha256": "20c483f4f8b2814b68013f8a494de0561255cec6599d02bceebb0cc3009cbfa9",
+          "shape": [
+            948,
+            130
+          ]
+        },
+        "S5_A10_random_forest_oc_pct_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S5_A10_random_forest_oc_pct_clean.npz",
+          "sha256": "8d425297109c219e5cea6865dbb16253a43af19ab39b7845990b4259f30827b9",
+          "shape": [
+            948,
+            48
+          ]
+        },
+        "S1_ridge_oc_pct_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S1_ridge_oc_pct_clean.npz",
+          "sha256": "208246abcb807762e4093dc1bb124866e1a21944a5f6ad6b2f3874a901934701",
+          "shape": [
+            948,
+            208
+          ]
+        },
+        "S6_D01_oc_pct_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S6_D01_oc_pct_clean.npz",
+          "sha256": "69fae0cf70ef2a3f6db665b941d842a4d3db9aabac2b9cac6a511e674a47b405",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": []
+        },
+        "S7_M03": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S7_M03.npz",
+          "sha256": "0fc7a61d58e5571dc069bd71de43dd7a1b549c49ebbb43880082dacc3d50df08",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        },
+        "S6_D01_ph_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S6_D01_ph_clean.npz",
+          "sha256": "69fae0cf70ef2a3f6db665b941d842a4d3db9aabac2b9cac6a511e674a47b405",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": []
+        },
+        "S7_M05": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S7_M05.npz",
+          "sha256": "0fc7a61d58e5571dc069bd71de43dd7a1b549c49ebbb43880082dacc3d50df08",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        },
+        "S6_D05_moddrop15_ph_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S6_D05_moddrop15_ph_clean.npz",
+          "sha256": "0fc7a61d58e5571dc069bd71de43dd7a1b549c49ebbb43880082dacc3d50df08",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        }
+      }
+    },
+    "strict_truncated89_wx_pre_day0_sat": {
+      "description": "Fixed original window with Day-0 removed: ERA5-Land weather [sample_date - 89, sample_date - 1] (shortened 89d/59d/29d/13d/6d sub-windows) + Day-0-excluded fixed-window satellite sequences (44d S1/S2, 59d LS).",
+      "inputs": {
+        "S4_opt_xgboost_ph_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S4_opt_xgboost_ph_clean.npz",
+          "sha256": "12d7e2ed4ad769a564eda4e20fb2030f0db81e32cb7bbae907b4149ba0ed4874",
+          "shape": [
+            948,
+            130
+          ]
+        },
+        "S5_A10_random_forest_oc_pct_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S5_A10_random_forest_oc_pct_clean.npz",
+          "sha256": "826ea5984e8418dc0a62d4a074dc5edb0c7839a91760a36f71eb69bcce490d7a",
+          "shape": [
+            948,
+            48
+          ]
+        },
+        "S1_ridge_oc_pct_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S1_ridge_oc_pct_clean.npz",
+          "sha256": "0233882e66345dbdfd3690726c5d20d3812b8419972fab2de34115a791ee3aec",
+          "shape": [
+            948,
+            208
+          ]
+        },
+        "S6_D01_oc_pct_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S6_D01_oc_pct_clean.npz",
+          "sha256": "0b700962381d3bc852a0e49bb453c0945859e46d18fcaeea222df50d5a866158",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": []
+        },
+        "S7_M03": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S7_M03.npz",
+          "sha256": "194b9e2daeccfca367f58eb9f39d82ca2c1e091cd7094c971c92854f59b862d5",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        },
+        "S6_D01_ph_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S6_D01_ph_clean.npz",
+          "sha256": "0b700962381d3bc852a0e49bb453c0945859e46d18fcaeea222df50d5a866158",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": []
+        },
+        "S7_M05": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S7_M05.npz",
+          "sha256": "194b9e2daeccfca367f58eb9f39d82ca2c1e091cd7094c971c92854f59b862d5",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        },
+        "S6_D05_moddrop15_ph_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S6_D05_moddrop15_ph_clean.npz",
+          "sha256": "194b9e2daeccfca367f58eb9f39d82ca2c1e091cd7094c971c92854f59b862d5",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        }
+      }
+    },
+    "sat_only_day0_excluded_inclusive_wx": {
+      "description": "Isolates Day-0 removal in temporal satellite sequences ONLY (S7_M03, S7_M05, S6_D05_moddrop15_ph_clean) while keeping primary inclusive [d-89, d] ERA5-Land weather static features unchanged.",
+      "inputs": {
+        "S7_M03": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/sat_only_day0_excluded_inclusive_wx__S7_M03.npz",
+          "sha256": "deb224c40eec8a800d9e671d2f6dc983c37096d19bb7f97b001992bc3129e857",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        },
+        "S7_M05": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/sat_only_day0_excluded_inclusive_wx__S7_M05.npz",
+          "sha256": "deb224c40eec8a800d9e671d2f6dc983c37096d19bb7f97b001992bc3129e857",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        },
+        "S6_D05_moddrop15_ph_clean": {
+          "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/sat_only_day0_excluded_inclusive_wx__S6_D05_moddrop15_ph_clean.npz",
+          "sha256": "deb224c40eec8a800d9e671d2f6dc983c37096d19bb7f97b001992bc3129e857",
+          "static_shape": [
+            948,
+            48
+          ],
+          "seq_sensors": [
+            "s1",
+            "s2",
+            "ls"
+          ]
+        }
+      }
+    }
+  },
+  "stage_a_prediction_frozen_at_utc": "2026-12-19T05:19:51.771955+00:00",
+  "first_protected_label_access_utc": "2026-12-19T05:20:18.857102+00:00",
+  "last_stage_b_run_utc": "2026-12-19T05:20:18.857102+00:00",
+  "confirmatory_dataset_status": "EVALUATED_ONCE_FROZEN_MODELS"
+}

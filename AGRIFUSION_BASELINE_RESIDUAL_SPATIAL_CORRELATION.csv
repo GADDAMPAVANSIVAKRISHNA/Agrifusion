@@ -1,0 +1,9 @@
+target,algorithm,validation_records,k_nearest_residual_mean_correlation,method,interpretation
+ph_clean,mean,1500,0.7776371465411981,Pearson correlation of point residual with mean of up to 10 nearest validation residuals,Descriptive spatial residual dependence; not a Moran-I estimate
+ph_clean,median,1500,0.7776371465411982,Pearson correlation of point residual with mean of up to 10 nearest validation residuals,Descriptive spatial residual dependence; not a Moran-I estimate
+ph_clean,linear,1500,0.4601205658630741,Pearson correlation of point residual with mean of up to 10 nearest validation residuals,Descriptive spatial residual dependence; not a Moran-I estimate
+ph_clean,ridge,1500,0.46214689454489194,Pearson correlation of point residual with mean of up to 10 nearest validation residuals,Descriptive spatial residual dependence; not a Moran-I estimate
+oc_pct_clean,mean,1500,0.6406063108272861,Pearson correlation of point residual with mean of up to 10 nearest validation residuals,Descriptive spatial residual dependence; not a Moran-I estimate
+oc_pct_clean,median,1500,0.6406063108272861,Pearson correlation of point residual with mean of up to 10 nearest validation residuals,Descriptive spatial residual dependence; not a Moran-I estimate
+oc_pct_clean,linear,1500,0.49632446717149453,Pearson correlation of point residual with mean of up to 10 nearest validation residuals,Descriptive spatial residual dependence; not a Moran-I estimate
+oc_pct_clean,ridge,1500,0.4974242084954669,Pearson correlation of point residual with mean of up to 10 nearest validation residuals,Descriptive spatial residual dependence; not a Moran-I estimate

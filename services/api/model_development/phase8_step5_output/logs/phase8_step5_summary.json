@@ -1,0 +1,53 @@
+{
+  "generated_at_utc": "2026-12-19T17:46:10.970391+00:00",
+  "reliability_version": "1.0.0",
+  "reliability_contract_version": "8.5.0-v1",
+  "calibration_framework_version": "1.0.0-synthetic-verified-only",
+  "runtime_seconds": 123.4,
+  "train_ref_rows": 7000,
+  "validation_screened_rows": 1500,
+  "dev_fixtures_assessed": 128,
+  "total_head_decisions": 1280,
+  "parity_vs_step4_max_abs_diff": 0.0,
+  "covariate_shift_feature_counts": {
+    "STABLE": 60,
+    "MINOR": 54,
+    "MAJOR": 12
+  },
+  "ood_126_any_multimethod": 152,
+  "ood_126_legacy_union": 151,
+  "ood_44_any_multimethod": 40,
+  "ood_44_mahal_gt_p99": 7,
+  "ood_126_mahal_gt_p99": 11,
+  "tier_totals": {
+    "WITHHELD_UNRELIABLE": 4,
+    "RESEARCH_ONLY_SUPPRESSED": 254,
+    "EXPERIMENTAL_LOW_RELIABILITY": 7,
+    "EXPERIMENTAL_CAUTION": 287,
+    "EXPERIMENTAL_ELIGIBLE": 728
+  },
+  "top_10_flags": {
+    "OC_VARIANCE_COMPRESSION_CAVEAT": 640,
+    "RESEARCH_ONLY_MODEL": 256,
+    "SPARSE_TEMPORAL_SEQUENCE": 135,
+    "PARTIAL_MISSING_SATELLITE_MODALITY": 125,
+    "STALE_SATELLITE_OBSERVATION": 115,
+    "OUT_OF_DISTRIBUTION_UNIVARIATE": 48,
+    "OUT_OF_DISTRIBUTION_MULTIVARIATE": 26,
+    "MODERATE_MISSINGNESS": 18,
+    "OUTSIDE_TRAIN_ENVELOPE": 10,
+    "EXCESSIVE_MISSINGNESS": 4
+  },
+  "ph_disagreement_range_median": 0.423519,
+  "ph_disagreement_range_p95": 1.015624,
+  "oc_disagreement_range_median": 0.063931,
+  "oc_disagreement_range_p95": 0.241066,
+  "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED",
+  "synthetic_conformal_split_coverage": 0.9,
+  "synthetic_conformal_block_coverage": 0.9325,
+  "post_run_model_hashes_unchanged": true,
+  "targets_accessed": false,
+  "test_or_confirmatory_accessed": false,
+  "external_rpcs_performed": 0,
+  "contains_raw_gps": false
+}

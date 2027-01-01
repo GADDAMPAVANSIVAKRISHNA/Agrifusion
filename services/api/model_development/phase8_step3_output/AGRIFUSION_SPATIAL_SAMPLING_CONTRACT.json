@@ -1,0 +1,36 @@
+{
+  "contract_version": "8.3.0-v1",
+  "scope": "isolated_spatial_sampling_contract_no_inference",
+  "research_buffers_m": {
+    "sentinel1": 20.0,
+    "sentinel2": 20.0,
+    "landsat": 30.0,
+    "terrain": 45.0
+  },
+  "sample_budgets_evaluated": [
+    1,
+    3,
+    5,
+    9,
+    16,
+    25
+  ],
+  "default_min_spacing_m": 20.0,
+  "methods": {
+    "A": "Geometric centroid (rejected if outside polygon or inside interior hole)",
+    "B": "Representative interior point + maximum-interior-distance (polylabel)",
+    "C": "Deterministic farthest-point interior sampling with min spacing",
+    "D": "Whole-field polygon aggregation (nonlinear formula order warning)",
+    "E": "Hybrid adaptive rule-based (geometry/footprint only; NO predictions)"
+  },
+  "method_d_jensen_demo": {
+    "note": "synthetic_mathematical_illustration_only_not_satellite_data",
+    "mean_of_pixel_ndvi_agg_after": 0.446078,
+    "ndvi_of_mean_bands_agg_before": 0.553191,
+    "abs_difference": 0.107113,
+    "interchangeable": false
+  },
+  "field_fresh_extraction_status": "WAITING_FOR_AUTHORIZATION_FIELD_11_AND_43",
+  "external_rpcs_performed_in_step3": 0,
+  "contains_raw_gps": false
+}

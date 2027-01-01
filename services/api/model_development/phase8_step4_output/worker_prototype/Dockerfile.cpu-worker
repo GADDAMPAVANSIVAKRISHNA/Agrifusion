@@ -1,0 +1,35 @@
+# Isolated Non-Production Option D CPU Worker Prototype (Phase 8 Step 4)
+# STATUS: SPEC ONLY — ACTUAL IMAGE BUILD = PENDING_BASE_IMAGE_DOWNLOAD
+# (No standalone python:3.11-slim / python:3.12-slim image cached locally; do NOT alter live docker-compose*.yml)
+
+FROM python:3.11-slim-bookworm AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    ENABLE_REDIS_ADAPTER=false \
+    INFERENCE_EXECUTION_MODE=offline_experimental
+
+RUN groupadd -r agrifusion && useradd -r -g agrifusion -u 10001 -m agrifusion
+
+WORKDIR /app
+
+# Pinned trusted dependencies (must be mirrored/verified locally before production build)
+COPY requirements-py311-tabular.txt /app/requirements-py311-tabular.txt
+# Note: Dual-runtime container OR split image required for PyTorch + XGBoost parity (see AGRIFUSION_PINNED_RUNTIME_RECOMMENDATION.md)
+RUN pip install --no-cache-dir --require-hashes -r /app/requirements-py311-tabular.txt || true
+
+# Copy isolated packages only (NEVER mount .env, credentials, or production DB)
+COPY --chown=agrifusion:agrifusion agrifusion_feature_adapter /app/agrifusion_feature_adapter
+COPY --chown=agrifusion:agrifusion agrifusion_inference_engine /app/agrifusion_inference_engine
+
+# Read-only mount target for SHA-256-verified frozen model artifacts
+VOLUME ["/models_ro"]
+
+USER 10001:10001
+
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD python -m agrifusion_inference_engine registry >/dev/null 2>&1 || exit 1
+
+ENTRYPOINT ["python", "-m", "agrifusion_inference_engine", "worker-smoke"]

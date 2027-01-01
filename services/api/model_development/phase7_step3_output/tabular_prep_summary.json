@@ -1,0 +1,93 @@
+{
+  "schema_version": "7.3.0",
+  "generated_at_utc": "2026-12-19T04:48:34.541467+00:00",
+  "python_version": "3.11.9",
+  "sklearn_version": "1.9.1",
+  "xgboost_version": "3.2.0",
+  "sample_count": 948,
+  "confirmatory_no_fit_no_predict_guard_active": true,
+  "models": {
+    "S4_opt_xgboost_ph_clean": {
+      "raw_input_cols": 126,
+      "transformed_shape": [
+        948,
+        130
+      ],
+      "dtype": "float32",
+      "nan_cells_preserved": 976,
+      "rows_with_any_nan": 75,
+      "rows_complete_zero_nan": 873,
+      "infinite_count": 0,
+      "independent_reimpl_max_abs_diff": 0.0,
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S4_opt_xgboost_ph_130.npz",
+      "prepared_sha256": "818546936fe86715a925afea13c07915d7fec9c9f0d6d7acb399fd0db3bfb695"
+    },
+    "S5_A10_random_forest_oc_pct_clean": {
+      "raw_input_cols": 44,
+      "transformed_shape": [
+        948,
+        48
+      ],
+      "dtype": "float32",
+      "post_transform_nan_count": 0,
+      "infinite_count": 0,
+      "training_median_imputed_cells": 66,
+      "rows_with_imputed_inputs": 2,
+      "rows_complete_unimputed": 946,
+      "missing_indicators_active_in_fit": 0,
+      "standalone_vs_pipeline_max_abs_diff": 0.0,
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S5_A10_rf_oc_48.npz",
+      "prepared_sha256": "9ce684ddc408d2b42f0ceefa28c1adf15b8ca82bf0999365a357ae5fe7ac6af4"
+    },
+    "S1_ridge_oc_pct_clean": {
+      "raw_input_cols": 126,
+      "transformed_shape": [
+        948,
+        208
+      ],
+      "dtype": "float32",
+      "post_transform_nan_count": 0,
+      "infinite_count": 0,
+      "training_median_imputed_cells": 976,
+      "rows_with_imputed_inputs": 75,
+      "rows_complete_unimputed": 873,
+      "active_missing_indicator_cols": 78,
+      "embedded_vs_stepwise_max_abs_diff": 0.0,
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S1_ridge_oc_208.npz",
+      "prepared_sha256": "0dbf5d4c8c45c483fa8df26fc1c4462a017fa8c5a41d4d289307cef470aa30bf"
+    }
+  },
+  "dev_parity": {
+    "S4_opt_xgboost_ph_clean": {
+      "n_dev_samples": 24,
+      "shape": [
+        24,
+        130
+      ],
+      "max_abs_diff": 0.0,
+      "nan_mask_exact_match": true,
+      "shared_helper_disclosed": "transform_with_xgb_preprocessor shared + independent column_stack cross-checked",
+      "passed": true
+    },
+    "S5_A10_random_forest_oc_pct_clean": {
+      "n_dev_samples": 24,
+      "shape": [
+        24,
+        48
+      ],
+      "max_abs_diff": 0.0,
+      "shared_helper_disclosed": "Isolated ColumnTransformer (standalone vs pipeline.named_steps['preprocessor'])",
+      "passed": true
+    },
+    "S1_ridge_oc_pct_clean": {
+      "n_dev_samples": 24,
+      "shape": [
+        24,
+        208
+      ],
+      "max_abs_diff": 0.0,
+      "shared_helper_disclosed": "Isolated pipeline.named_steps['preprocessor'] vs independent stepwise imputer/scaler/OHE",
+      "passed": true
+    }
+  }
+}

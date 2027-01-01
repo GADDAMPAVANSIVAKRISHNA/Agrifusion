@@ -37,22 +37,36 @@ def _layer_to_out(layer: RasterLayer) -> RasterLayerOut:
 
     encoded_url = quote(s3_path, safe="")
 
-    # Look up index-specific colormap/rescale from registry
+    # Look up index-specific colormap/rescale from optical, SAR, or Landsat registry
     index_key = (layer.layer_type or "NDVI").lower()
     idx = INDEX_REGISTRY.get(index_key)
+    colormap: str | None
+    rescale: str | None
     if idx:
         colormap = idx.colormap
         rescale = f"{idx.rescale[0]},{idx.rescale[1]}"
     else:
-        # Fallback to NDVI defaults
-        colormap = "rdylgn"
-        rescale = "-0.2,0.9"
+        from app.core.sar_processing import SAR_DISPLAY_CONFIG
+        from app.core.landsat_processing import LANDSAT_DISPLAY_CONFIG
+
+        sar_cfg = SAR_DISPLAY_CONFIG.get(index_key)
+        ls_cfg = LANDSAT_DISPLAY_CONFIG.get(index_key)
+        if sar_cfg:
+            colormap = sar_cfg[0]
+            rescale = f"{sar_cfg[1][0]},{sar_cfg[1][1]}"
+        elif ls_cfg:
+            colormap = ls_cfg[0]
+            rescale = f"{ls_cfg[1][0]},{ls_cfg[1][1]}" if ls_cfg[1] else None
+        else:
+            colormap = "rdylgn"
+            rescale = "-0.2,0.9"
 
     tile_url = (
         f"{settings.titiler_public_url}/cog/tiles/WebMercatorQuad/{{z}}/{{x}}/{{y}}.png"
         f"?url={encoded_url}"
-        f"&colormap_name={colormap}&rescale={rescale}"
     )
+    if colormap and rescale:
+        tile_url += f"&colormap_name={colormap}&rescale={rescale}"
     return RasterLayerOut(
         id=layer.id,
         field_id=layer.field_id,

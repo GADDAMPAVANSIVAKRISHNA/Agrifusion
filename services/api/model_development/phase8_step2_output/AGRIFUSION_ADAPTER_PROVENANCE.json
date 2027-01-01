@@ -1,0 +1,43 @@
+{
+  "adapter_package": "agrifusion_feature_adapter",
+  "adapter_version": "1.0.0",
+  "feature_contract_version": "8.2.0-v1",
+  "generated_at_utc": "2026-12-19T08:14:20.011322+00:00",
+  "authorized_data_scope": "development_only_train_7000_validation_1500_target_free",
+  "excluded_datasets": [
+    "agrifusion_test_10000_v1.0.0.parquet (n=1,500 exposed retrospective)",
+    "AGRIFUSION_CONFIRMATORY_* (n=948 permanently evaluated)",
+    "All 13 laboratory target columns and lab_vec_12_hash",
+    "Field 11 and Field 43"
+  ],
+  "external_extraction_ledger": {
+    "gee_project": "agrifusion-513805",
+    "authorized_max_locations": 20,
+    "locations_fetched": 20,
+    "distinct_states_covered": 18,
+    "cumulative_rpcs": {
+      "sat_dem": 2,
+      "era5": 2,
+      "total": 4
+    }
+  },
+  "source_assets": {
+    "sentinel1": "COPERNICUS/S1_GRD_FLOAT",
+    "sentinel2": "COPERNICUS/S2_SR_HARMONIZED",
+    "landsat": "LANDSAT/LC08/C02/T1_L2 + LANDSAT/LC09/C02/T1_L2",
+    "weather": "ECMWF/ERA5_LAND/DAILY_AGGR",
+    "terrain": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1"
+  },
+  "log_checksums_sha256": {
+    "parity_summary.json": "b26a50144d091b6a4e37ca6ea60360b127e0a59ee3b9f0aee3c4ea6b3387cc17",
+    "fresh_extraction_summary.json": "05e51fc179f662c99640a63b7c6aa550f737e8c0fbf71d8da5fb6ff7740f20e2",
+    "et0_full_cache_audit.json": "aad1cbc8886a04f8e2ed07b029c87ccab3beb5e81c3a7e6b4f1abd6d24324976",
+    "preprocessing_parity_py311.json": "2809f78b57d957ea0fb6ee0c23e46052ea8d9be006ee9741ff1758ab30fb8780",
+    "ood_train_envelope_v1.json": "6dd911e00a6e17a9e090f24553af65d847149a0ec5441e9dd56954b9b5b6feec"
+  },
+  "privacy_redacted": true,
+  "contains_raw_gps": false,
+  "contains_sample_uid": false,
+  "contains_predictions": false,
+  "model_weights_loaded": false
+}

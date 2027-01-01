@@ -1,0 +1,825 @@
+{
+  "schema_version": "7.3.0",
+  "generated_at_utc": "2026-12-19T04:48:39.155347+00:00",
+  "models": {
+    "S4_opt_xgboost_ph_clean": {
+      "role_key": "recommended_soil_ph_model",
+      "role_label": "Recommended Soil pH Model",
+      "model_id": "S4_opt_xgboost_ph_clean",
+      "targets": "ph_clean",
+      "phase_step": "Step 4 (Optimized)",
+      "model_family": "xgboost",
+      "runtime_env": "python311_tabular",
+      "modality_scope": "Full Multimodal (126 predictors)",
+      "artifact_path": "services/api/model_development/phase6_step4_output/ph_clean_xgboost_optimized_model.json",
+      "artifact_sha256": "b301d0e6ce0978abea370a5ba845184e18d54f4924fb1402be4d40ee7caebc26",
+      "preprocessor_path": "services/api/model_development/phase6_step4_output/ph_clean_xgboost_optimized_preprocessor.joblib",
+      "preprocessor_sha256": "4edab663f4db5ad123eebbd876c477cd42a29da4541ad061bfc7757c090d3582",
+      "dev_val_mae": 0.5186482255528768,
+      "dev_val_r2": 0.4367762805554964,
+      "retrospective_test_mae": 0.480111591136678,
+      "step1_metadata_eligible_count": 948,
+      "architecture_step": "Step 4 (Optimized)",
+      "raw_predictor_count": 126,
+      "transformed_dim": 130,
+      "uses_sequences": false,
+      "technically_compatible_cohort_A": 948,
+      "incompatible_count": 0,
+      "cohort_C_geovalid_land_count": 946,
+      "cohort_B_complete_5mod_count": 919,
+      "scientific_zero_imputation_geovalid_count": 873,
+      "rows_with_median_imputation": 0,
+      "imputed_cells_count": 0,
+      "native_nan_cells_preserved": 976,
+      "dev_parity_passed": true,
+      "dev_parity_max_abs_diff": 0.0,
+      "evaluation_readiness_status": "READY_PREPROCESSING_VERIFIED_WITH_OFFSHORE_AND_SHIFT_CAVEATS",
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S4_opt_xgboost_ph_130.npz",
+      "prepared_sha256": "818546936fe86715a925afea13c07915d7fec9c9f0d6d7acb399fd0db3bfb695",
+      "details": {
+        "raw_input_cols": 126,
+        "transformed_shape": [
+          948,
+          130
+        ],
+        "dtype": "float32",
+        "nan_cells_preserved": 976,
+        "rows_with_any_nan": 75,
+        "rows_complete_zero_nan": 873,
+        "infinite_count": 0,
+        "independent_reimpl_max_abs_diff": 0.0,
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S4_opt_xgboost_ph_130.npz",
+        "prepared_sha256": "818546936fe86715a925afea13c07915d7fec9c9f0d6d7acb399fd0db3bfb695"
+      },
+      "dev_parity": {
+        "n_dev_samples": 24,
+        "shape": [
+          24,
+          130
+        ],
+        "max_abs_diff": 0.0,
+        "nan_mask_exact_match": true,
+        "shared_helper_disclosed": "transform_with_xgb_preprocessor shared + independent column_stack cross-checked",
+        "passed": true
+      }
+    },
+    "S6_D01_oc_pct_clean": {
+      "role_key": "recommended_soil_oc_model",
+      "role_label": "Recommended Soil Organic Carbon Model (Research DL)",
+      "model_id": "S6_D01_oc_pct_clean",
+      "targets": "oc_pct_clean",
+      "phase_step": "Step 6 (Temporal DL)",
+      "model_family": "pytorch_single",
+      "runtime_env": "python314_torch",
+      "modality_scope": "Weather + Terrain (44 static)",
+      "artifact_path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42",
+      "artifact_sha256": "c5127786e5064de96911c0236f26a36452fa3b602992c64d95ec5a4a79271b3f",
+      "preprocessor_path": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42/preprocessor_meta.json",
+      "preprocessor_sha256": "d8c84c8dc7834ae3009d166f215f5f264c078eaf602b6233260e059d148f1da5",
+      "dev_val_mae": 0.2435484860242988,
+      "dev_val_r2": 0.1892596227603955,
+      "retrospective_test_mae": 0.2282291945670903,
+      "step1_metadata_eligible_count": 948,
+      "architecture_step": "Step 6 (Temporal DL)",
+      "raw_predictor_count": 44,
+      "transformed_dim": 48,
+      "uses_sequences": false,
+      "technically_compatible_cohort_A": 948,
+      "incompatible_count": 0,
+      "cohort_C_geovalid_land_count": 946,
+      "cohort_B_complete_5mod_count": 919,
+      "scientific_zero_imputation_geovalid_count": 946,
+      "rows_with_median_imputation": 2,
+      "imputed_cells_count": 66,
+      "native_nan_cells_preserved": 0,
+      "dev_parity_passed": true,
+      "dev_parity_max_abs_diff": 0.0,
+      "evaluation_readiness_status": "READY_PREPROCESSING_VERIFIED_WITH_OFFSHORE_AND_SHIFT_CAVEATS",
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D01_oc_pct_clean_inputs.npz",
+      "prepared_sha256": "1fa268258303da742b2ef51cc6e2deb2429d35f5fa4b045e01f1851106a68b11",
+      "details": {
+        "param_count": 5441,
+        "seq_sensors": [],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ]
+        },
+        "target_scaling": {
+          "oc_pct_clean": {
+            "mean": 0.6345575714285715,
+            "std": 0.5526772540278968
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {},
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {},
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D01_oc_pct_clean_inputs.npz",
+        "prepared_sha256": "1fa268258303da742b2ef51cc6e2deb2429d35f5fa4b045e01f1851106a68b11"
+      },
+      "dev_parity": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      }
+    },
+    "S5_A10_random_forest_oc_pct_clean": {
+      "role_key": "recommended_unbiased_oc_tree",
+      "role_label": "Recommended Unbiased Tree Calibration Companion (Soil OC & Zero-Satellite pH)",
+      "model_id": "S5_A10_random_forest_oc_pct_clean",
+      "targets": "oc_pct_clean",
+      "phase_step": "Step 5 (Ablation)",
+      "model_family": "random_forest",
+      "runtime_env": "python311_tabular",
+      "modality_scope": "weather, terrain",
+      "artifact_path": "services/api/model_development/phase6_step5_output/models/A10_oc_pct_clean_random_forest_model.joblib",
+      "artifact_sha256": "ad3931cfa93284aeee631f73b08cb38c7d34b2959693adc2d66d23c4ee9d38b4",
+      "preprocessor_path": "services/api/model_development/phase6_step5_output/models/A10_oc_pct_clean_random_forest_preprocessor.joblib",
+      "preprocessor_sha256": "b1896c074023b62033c52a0a3dfad886d7f4518e20396d3e18c4f5448c675692",
+      "dev_val_mae": 0.2560605412045429,
+      "dev_val_r2": 0.1725427942892582,
+      "retrospective_test_mae": 0.2382497471034087,
+      "step1_metadata_eligible_count": 948,
+      "architecture_step": "Step 5 (Ablation)",
+      "raw_predictor_count": 44,
+      "transformed_dim": 48,
+      "uses_sequences": false,
+      "technically_compatible_cohort_A": 948,
+      "incompatible_count": 0,
+      "cohort_C_geovalid_land_count": 946,
+      "cohort_B_complete_5mod_count": 919,
+      "scientific_zero_imputation_geovalid_count": 946,
+      "rows_with_median_imputation": 2,
+      "imputed_cells_count": 66,
+      "native_nan_cells_preserved": 0,
+      "dev_parity_passed": true,
+      "dev_parity_max_abs_diff": 0.0,
+      "evaluation_readiness_status": "READY_PREPROCESSING_VERIFIED_WITH_OFFSHORE_AND_SHIFT_CAVEATS",
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S5_A10_rf_oc_48.npz",
+      "prepared_sha256": "9ce684ddc408d2b42f0ceefa28c1adf15b8ca82bf0999365a357ae5fe7ac6af4",
+      "details": {
+        "raw_input_cols": 44,
+        "transformed_shape": [
+          948,
+          48
+        ],
+        "dtype": "float32",
+        "post_transform_nan_count": 0,
+        "infinite_count": 0,
+        "training_median_imputed_cells": 66,
+        "rows_with_imputed_inputs": 2,
+        "rows_complete_unimputed": 946,
+        "missing_indicators_active_in_fit": 0,
+        "standalone_vs_pipeline_max_abs_diff": 0.0,
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S5_A10_rf_oc_48.npz",
+        "prepared_sha256": "9ce684ddc408d2b42f0ceefa28c1adf15b8ca82bf0999365a357ae5fe7ac6af4"
+      },
+      "dev_parity": {
+        "n_dev_samples": 24,
+        "shape": [
+          24,
+          48
+        ],
+        "max_abs_diff": 0.0,
+        "shared_helper_disclosed": "Isolated ColumnTransformer (standalone vs pipeline.named_steps['preprocessor'])",
+        "passed": true
+      }
+    },
+    "S7_M03": {
+      "role_key": "recommended_unified_multitask_model",
+      "role_label": "Recommended Unified Multitask Research Model",
+      "model_id": "S7_M03",
+      "targets": "ph_clean,oc_pct_clean",
+      "phase_step": "Step 7 (Multitask DL)",
+      "model_family": "pytorch_multitask",
+      "runtime_env": "python314_torch",
+      "modality_scope": "S1+S2+LS sequences + Wx+Ter static",
+      "artifact_path": "services/api/model_development/phase6_step7_output/models/M03_s42",
+      "artifact_sha256": "7ed67b54386d5ffc8ab5b099ec399727c9b215b1b2c203c99c23bc9199899dc3",
+      "preprocessor_path": "services/api/model_development/phase6_step7_output/models/M03_s42/preprocessor_meta.json",
+      "preprocessor_sha256": "469a8eaf7d6d61bf0cc2a13cd9eabcd48701c38824a6db4f406ce332f398d6c2",
+      "dev_val_mae": 0.5346720196313461,
+      "dev_val_r2": 0.3980360477361564,
+      "retrospective_test_mae": 0.4703116426067232,
+      "step1_metadata_eligible_count": 948,
+      "architecture_step": "Step 7 (Multitask DL)",
+      "raw_predictor_count": 44,
+      "transformed_dim": 48,
+      "uses_sequences": true,
+      "technically_compatible_cohort_A": 948,
+      "incompatible_count": 0,
+      "cohort_C_geovalid_land_count": 946,
+      "cohort_B_complete_5mod_count": 919,
+      "scientific_zero_imputation_geovalid_count": 919,
+      "rows_with_median_imputation": 2,
+      "imputed_cells_count": 66,
+      "native_nan_cells_preserved": 0,
+      "dev_parity_passed": true,
+      "dev_parity_max_abs_diff": 0.0,
+      "evaluation_readiness_status": "READY_PREPROCESSING_VERIFIED_WITH_OFFSHORE_AND_SHIFT_CAVEATS",
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S7_M03_inputs.npz",
+      "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b",
+      "details": {
+        "param_count": 54405,
+        "seq_sensors": [
+          "s1",
+          "s2",
+          "ls"
+        ],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ],
+          "s1_x": [
+            948,
+            5,
+            7
+          ],
+          "s1_pad_mask": [
+            948,
+            5
+          ],
+          "s1_time_rel": [
+            948,
+            5
+          ],
+          "s1_avail": [
+            948
+          ],
+          "s2_x": [
+            948,
+            32,
+            7
+          ],
+          "s2_pad_mask": [
+            948,
+            32
+          ],
+          "s2_time_rel": [
+            948,
+            32
+          ],
+          "s2_avail": [
+            948
+          ],
+          "ls_x": [
+            948,
+            24,
+            5
+          ],
+          "ls_pad_mask": [
+            948,
+            24
+          ],
+          "ls_time_rel": [
+            948,
+            24
+          ],
+          "ls_avail": [
+            948
+          ]
+        },
+        "target_scaling": {
+          "target_mean": {
+            "ph_clean": 6.920995828571428,
+            "oc_pct_clean": 0.6345575714285715
+          },
+          "target_std": {
+            "ph_clean": 1.0872339172872332,
+            "oc_pct_clean": 0.5526772540278968
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {
+          "s1": {
+            "raw_total_items": 3302,
+            "raw_max_len": 4,
+            "cap": 5,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "s2": {
+            "raw_total_items": 8736,
+            "raw_max_len": 63,
+            "cap": 32,
+            "trimmed_sequences": 6,
+            "trimmed_pct_all_948": 0.63,
+            "trimmed_items_dropped": 49,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "ls": {
+            "raw_total_items": 7961,
+            "raw_max_len": 21,
+            "cap": 24,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 2,
+            "avail_sequences": 947
+          }
+        },
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {
+          "s1": 0.0,
+          "s2": 0.0,
+          "ls": 0.0
+        },
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S7_M03_inputs.npz",
+        "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b"
+      },
+      "dev_parity": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      }
+    },
+    "S6_D01_ph_clean": {
+      "role_key": "recommended_lightweight_baseline_ph",
+      "role_label": "Recommended Ultra-Lightweight Static Model (Soil pH)",
+      "model_id": "S6_D01_ph_clean",
+      "targets": "ph_clean",
+      "phase_step": "Step 6 (Temporal DL)",
+      "model_family": "pytorch_single",
+      "runtime_env": "python314_torch",
+      "modality_scope": "Weather + Terrain (44 static)",
+      "artifact_path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42",
+      "artifact_sha256": "fc8da0776b5fa3920e0927e6593e91e232c767b9a9f9ea8d4062b9f19c6f6af3",
+      "preprocessor_path": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42/preprocessor_meta.json",
+      "preprocessor_sha256": "9271cb0cc4f7adbce4a77f2f93ef0fe187c87e22db6635d06e51e4358a460604",
+      "dev_val_mae": 0.5455194279100013,
+      "dev_val_r2": 0.3610553228360202,
+      "retrospective_test_mae": 0.4886522157157246,
+      "step1_metadata_eligible_count": 948,
+      "architecture_step": "Step 6 (Temporal DL)",
+      "raw_predictor_count": 44,
+      "transformed_dim": 48,
+      "uses_sequences": false,
+      "technically_compatible_cohort_A": 948,
+      "incompatible_count": 0,
+      "cohort_C_geovalid_land_count": 946,
+      "cohort_B_complete_5mod_count": 919,
+      "scientific_zero_imputation_geovalid_count": 946,
+      "rows_with_median_imputation": 2,
+      "imputed_cells_count": 66,
+      "native_nan_cells_preserved": 0,
+      "dev_parity_passed": true,
+      "dev_parity_max_abs_diff": 0.0,
+      "evaluation_readiness_status": "READY_PREPROCESSING_VERIFIED_WITH_OFFSHORE_AND_SHIFT_CAVEATS",
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D01_ph_clean_inputs.npz",
+      "prepared_sha256": "1fa268258303da742b2ef51cc6e2deb2429d35f5fa4b045e01f1851106a68b11",
+      "details": {
+        "param_count": 5441,
+        "seq_sensors": [],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ]
+        },
+        "target_scaling": {
+          "ph_clean": {
+            "mean": 6.920995828571428,
+            "std": 1.0872339172872332
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {},
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {},
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D01_ph_clean_inputs.npz",
+        "prepared_sha256": "1fa268258303da742b2ef51cc6e2deb2429d35f5fa4b045e01f1851106a68b11"
+      },
+      "dev_parity": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      }
+    },
+    "S1_ridge_oc_pct_clean": {
+      "role_key": "recommended_linear_interpretable_oc",
+      "role_label": "Recommended Linear Interpretable Baseline (Soil OC)",
+      "model_id": "S1_ridge_oc_pct_clean",
+      "targets": "oc_pct_clean",
+      "phase_step": "Step 1 (Baseline)",
+      "model_family": "baseline",
+      "runtime_env": "python311_tabular",
+      "modality_scope": "All 126 predictors (S1+S2+LS+Wx+Ter)",
+      "artifact_path": "services/api/model_development/phase6_step1_output/oc_pct_clean_ridge_model.joblib",
+      "artifact_sha256": "cbce4992d7879eb42d1824ae66ea68b1f3c324dcdfceb14918fc2d0d1ed85b38",
+      "preprocessor_path": null,
+      "preprocessor_sha256": null,
+      "dev_val_mae": 0.2741346908819209,
+      "dev_val_r2": 0.1121559961501681,
+      "retrospective_test_mae": 0.2617333881241847,
+      "step1_metadata_eligible_count": 948,
+      "architecture_step": "Step 1 (Baseline)",
+      "raw_predictor_count": 126,
+      "transformed_dim": 208,
+      "uses_sequences": false,
+      "technically_compatible_cohort_A": 948,
+      "incompatible_count": 0,
+      "cohort_C_geovalid_land_count": 946,
+      "cohort_B_complete_5mod_count": 919,
+      "scientific_zero_imputation_geovalid_count": 873,
+      "rows_with_median_imputation": 75,
+      "imputed_cells_count": 976,
+      "native_nan_cells_preserved": 0,
+      "dev_parity_passed": true,
+      "dev_parity_max_abs_diff": 0.0,
+      "evaluation_readiness_status": "READY_PREPROCESSING_VERIFIED_WITH_OFFSHORE_AND_SHIFT_CAVEATS",
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S1_ridge_oc_208.npz",
+      "prepared_sha256": "0dbf5d4c8c45c483fa8df26fc1c4462a017fa8c5a41d4d289307cef470aa30bf",
+      "details": {
+        "raw_input_cols": 126,
+        "transformed_shape": [
+          948,
+          208
+        ],
+        "dtype": "float32",
+        "post_transform_nan_count": 0,
+        "infinite_count": 0,
+        "training_median_imputed_cells": 976,
+        "rows_with_imputed_inputs": 75,
+        "rows_complete_unimputed": 873,
+        "active_missing_indicator_cols": 78,
+        "embedded_vs_stepwise_max_abs_diff": 0.0,
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S1_ridge_oc_208.npz",
+        "prepared_sha256": "0dbf5d4c8c45c483fa8df26fc1c4462a017fa8c5a41d4d289307cef470aa30bf"
+      },
+      "dev_parity": {
+        "n_dev_samples": 24,
+        "shape": [
+          24,
+          208
+        ],
+        "max_abs_diff": 0.0,
+        "shared_helper_disclosed": "Isolated pipeline.named_steps['preprocessor'] vs independent stepwise imputer/scaler/OHE",
+        "passed": true
+      }
+    },
+    "S7_M05": {
+      "role_key": "recommended_missing_modality_fallback_multitask",
+      "role_label": "Recommended Missing-Modality Fallback Multitask Model",
+      "model_id": "S7_M05",
+      "targets": "ph_clean,oc_pct_clean",
+      "phase_step": "Step 7 (Multitask DL)",
+      "model_family": "pytorch_multitask",
+      "runtime_env": "python314_torch",
+      "modality_scope": "S1+S2+LS sequences + Wx+Ter static (p=0.15 dropout)",
+      "artifact_path": "services/api/model_development/phase6_step7_output/models/M05_s42",
+      "artifact_sha256": "225404464d3116f1e4a8959dd401ee6c6fb4fc095b9bb536f75a9e5ed7601e7a",
+      "preprocessor_path": "services/api/model_development/phase6_step7_output/models/M05_s42/preprocessor_meta.json",
+      "preprocessor_sha256": "50af91c6423549565b45d3683ab73277e74f242155203e846fa1fd9189b384f7",
+      "dev_val_mae": 0.5480344891550946,
+      "dev_val_r2": 0.3588912057114997,
+      "retrospective_test_mae": 0.4884475805504873,
+      "step1_metadata_eligible_count": 948,
+      "architecture_step": "Step 7 (Multitask DL)",
+      "raw_predictor_count": 44,
+      "transformed_dim": 48,
+      "uses_sequences": true,
+      "technically_compatible_cohort_A": 948,
+      "incompatible_count": 0,
+      "cohort_C_geovalid_land_count": 946,
+      "cohort_B_complete_5mod_count": 919,
+      "scientific_zero_imputation_geovalid_count": 919,
+      "rows_with_median_imputation": 2,
+      "imputed_cells_count": 66,
+      "native_nan_cells_preserved": 0,
+      "dev_parity_passed": true,
+      "dev_parity_max_abs_diff": 0.0,
+      "evaluation_readiness_status": "READY_PREPROCESSING_VERIFIED_WITH_OFFSHORE_AND_SHIFT_CAVEATS",
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S7_M05_inputs.npz",
+      "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b",
+      "details": {
+        "param_count": 88709,
+        "seq_sensors": [
+          "s1",
+          "s2",
+          "ls"
+        ],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ],
+          "s1_x": [
+            948,
+            5,
+            7
+          ],
+          "s1_pad_mask": [
+            948,
+            5
+          ],
+          "s1_time_rel": [
+            948,
+            5
+          ],
+          "s1_avail": [
+            948
+          ],
+          "s2_x": [
+            948,
+            32,
+            7
+          ],
+          "s2_pad_mask": [
+            948,
+            32
+          ],
+          "s2_time_rel": [
+            948,
+            32
+          ],
+          "s2_avail": [
+            948
+          ],
+          "ls_x": [
+            948,
+            24,
+            5
+          ],
+          "ls_pad_mask": [
+            948,
+            24
+          ],
+          "ls_time_rel": [
+            948,
+            24
+          ],
+          "ls_avail": [
+            948
+          ]
+        },
+        "target_scaling": {
+          "target_mean": {
+            "ph_clean": 6.920995828571428,
+            "oc_pct_clean": 0.6345575714285715
+          },
+          "target_std": {
+            "ph_clean": 1.0872339172872332,
+            "oc_pct_clean": 0.5526772540278968
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {
+          "s1": {
+            "raw_total_items": 3302,
+            "raw_max_len": 4,
+            "cap": 5,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "s2": {
+            "raw_total_items": 8736,
+            "raw_max_len": 63,
+            "cap": 32,
+            "trimmed_sequences": 6,
+            "trimmed_pct_all_948": 0.63,
+            "trimmed_items_dropped": 49,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "ls": {
+            "raw_total_items": 7961,
+            "raw_max_len": 21,
+            "cap": 24,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 2,
+            "avail_sequences": 947
+          }
+        },
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {
+          "s1": 0.0,
+          "s2": 0.0,
+          "ls": 0.0
+        },
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S7_M05_inputs.npz",
+        "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b"
+      },
+      "dev_parity": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      }
+    },
+    "S6_D05_moddrop15_ph_clean": {
+      "role_key": "recommended_missing_modality_fallback_single",
+      "role_label": "Recommended Missing-Modality Fallback Single-Target Model (pH)",
+      "model_id": "S6_D05_moddrop15_ph_clean",
+      "targets": "ph_clean",
+      "phase_step": "Step 6 (Temporal DL)",
+      "model_family": "pytorch_single",
+      "runtime_env": "python314_torch",
+      "modality_scope": "S1+S2+LS sequences + Wx+Ter static (p=0.15 dropout)",
+      "artifact_path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42",
+      "artifact_sha256": "223e9514af4b22f9e4b89ad927809b3df2a967f087de31e0e174c4f865b71c8f",
+      "preprocessor_path": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_moddrop15_s42/preprocessor_meta.json",
+      "preprocessor_sha256": "10b95891c1882935dd3cf324b64d1a94eab8ab0a994f6f89b32577910e588ea9",
+      "dev_val_mae": 0.5405208560141778,
+      "dev_val_r2": 0.389304406845361,
+      "retrospective_test_mae": 0.5039756592672808,
+      "step1_metadata_eligible_count": 948,
+      "architecture_step": "Step 6 (Temporal DL)",
+      "raw_predictor_count": 44,
+      "transformed_dim": 48,
+      "uses_sequences": true,
+      "technically_compatible_cohort_A": 948,
+      "incompatible_count": 0,
+      "cohort_C_geovalid_land_count": 946,
+      "cohort_B_complete_5mod_count": 919,
+      "scientific_zero_imputation_geovalid_count": 919,
+      "rows_with_median_imputation": 2,
+      "imputed_cells_count": 66,
+      "native_nan_cells_preserved": 0,
+      "dev_parity_passed": true,
+      "dev_parity_max_abs_diff": 0.0,
+      "evaluation_readiness_status": "READY_PREPROCESSING_VERIFIED_WITH_OFFSHORE_AND_SHIFT_CAVEATS",
+      "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D05_moddrop15_ph_clean_inputs.npz",
+      "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b",
+      "details": {
+        "param_count": 49988,
+        "seq_sensors": [
+          "s1",
+          "s2",
+          "ls"
+        ],
+        "static_raw_cols": 44,
+        "static_out_dim": 48,
+        "tensor_shapes": {
+          "static": [
+            948,
+            48
+          ],
+          "s1_x": [
+            948,
+            5,
+            7
+          ],
+          "s1_pad_mask": [
+            948,
+            5
+          ],
+          "s1_time_rel": [
+            948,
+            5
+          ],
+          "s1_avail": [
+            948
+          ],
+          "s2_x": [
+            948,
+            32,
+            7
+          ],
+          "s2_pad_mask": [
+            948,
+            32
+          ],
+          "s2_time_rel": [
+            948,
+            32
+          ],
+          "s2_avail": [
+            948
+          ],
+          "ls_x": [
+            948,
+            24,
+            5
+          ],
+          "ls_pad_mask": [
+            948,
+            24
+          ],
+          "ls_time_rel": [
+            948,
+            24
+          ],
+          "ls_avail": [
+            948
+          ]
+        },
+        "target_scaling": {
+          "ph_clean": {
+            "mean": 6.920995828571428,
+            "std": 1.0872339172872332
+          }
+        },
+        "raw_static_nan_cells_imputed": 66,
+        "rows_with_imputed_static": 2,
+        "rows_complete_unimputed_static": 946,
+        "seq_trimming_stats": {
+          "s1": {
+            "raw_total_items": 3302,
+            "raw_max_len": 4,
+            "cap": 5,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "s2": {
+            "raw_total_items": 8736,
+            "raw_max_len": 63,
+            "cap": 32,
+            "trimmed_sequences": 6,
+            "trimmed_pct_all_948": 0.63,
+            "trimmed_items_dropped": 49,
+            "ls_thermal_lt_neg5c_masked": 0,
+            "avail_sequences": 935
+          },
+          "ls": {
+            "raw_total_items": 7961,
+            "raw_max_len": 21,
+            "cap": 24,
+            "trimmed_sequences": 0,
+            "trimmed_pct_all_948": 0.0,
+            "trimmed_items_dropped": 0,
+            "ls_thermal_lt_neg5c_masked": 2,
+            "avail_sequences": 947
+          }
+        },
+        "ls_qa_masked_items_lt_neg5c": 2,
+        "independent_reimpl_static_max_abs_diff": 0.0,
+        "independent_reimpl_seq_max_abs_diff": {
+          "s1": 0.0,
+          "s2": 0.0,
+          "ls": 0.0
+        },
+        "prepared_artifact": "services/api/model_development/phase7_step3_output/prepared_inputs/confirmatory_S6_D05_moddrop15_ph_clean_inputs.npz",
+        "prepared_sha256": "679e1537ef449e1b40404a482273718f81e180c2ed1ebae0c3119aaaaeda6a4b"
+      },
+      "dev_parity": {
+        "n_dev_samples": 24,
+        "static_shape": [
+          24,
+          48
+        ],
+        "static_max_abs_diff": 0.0,
+        "seq_max_abs_diff": 0.0,
+        "mask_exact_match": true,
+        "passed": true
+      }
+    }
+  }
+}

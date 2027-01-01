@@ -1,0 +1,10 @@
+# Verified local Python 3.11.9 tabular ML runtime snapshot (Phase 8 Step 4 — NOT globally altered)
+# Python==3.11.9
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.17.1
+joblib==1.6.0
+pyarrow==26.0.1
+xgboost==3.2.0
+psutil==7.2.2

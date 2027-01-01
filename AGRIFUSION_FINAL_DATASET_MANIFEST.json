@@ -1,0 +1,40 @@
+{
+  "manifest_version": "6.0.0",
+  "source": {
+    "fused_parquet": "C:\\OpenFarm\\OpenFarm\\services\\api\\data\\features\\stage_10000_fusion_v1.0.0\\agrifusion_fused_10000_v1.0.0.parquet",
+    "sequence_parquet": "C:\\OpenFarm\\OpenFarm\\services\\api\\data\\features\\stage_10000_fusion_v1.0.0\\agrifusion_transformer_sequences_10000_v1.0.0.parquet",
+    "rows": 10000,
+    "unique_samples": 10000,
+    "unique_location_groups": 10000
+  },
+  "primary_split": {
+    "manifest": "C:\\OpenFarm\\OpenFarm\\services\\api\\data\\features\\stage_10000_splits_v1.0.0\\AGRIFUSION_MASTER_SPLIT_MANIFEST.parquet",
+    "train": 7000,
+    "validation": 1500,
+    "test": 1500,
+    "seed": 42,
+    "spatial_unit": "EPSG:7755 50km"
+  },
+  "predictors": {
+    "final_count": 126,
+    "schema": "AGRIFUSION_FINAL_PREDICTOR_SCHEMA.json",
+    "allowlist": "services/api/app/core/feature_allowlist.py"
+  },
+  "targets": {
+    "ph_clean": {"classification": "Ready for exploratory baseline model development", "eligible": 10000, "train": 7000, "validation": 1500, "test": 1500},
+    "oc_pct_clean": {"classification": "Ready for exploratory baseline model development", "eligible": 10000, "train": 7000, "validation": 1500, "test": 1500},
+    "avail_n_kg_ha_clean": {"classification": "Conditionally suitable", "eligible": 8422, "train": 5849, "validation": 1311, "test": 1262},
+    "ec_ds_m_clean": {"classification": "Conditionally suitable", "eligible": 9985, "train": 6989, "validation": 1498, "test": 1498},
+    "avail_p_kg_ha_clean": {"classification": "Requires additional data", "eligible": 9919},
+    "avail_k_kg_ha_clean": {"classification": "Requires additional data", "eligible": 9924},
+    "crop_disease_risk": {"classification": "Currently unsuitable", "verified_field_labels": 0}
+  },
+  "sequence": {
+    "split_parquet": "C:\\OpenFarm\\OpenFarm\\services\\api\\data\\features\\stage_10000_splits_v1.0.0\\agrifusion_sequences_with_splits_10000_v1.0.0.parquet",
+    "rows": 10000,
+    "aligned": 10000,
+    "spatial_image_patches": 0
+  },
+  "model_training_started": false,
+  "independent_test_locked": true
+}

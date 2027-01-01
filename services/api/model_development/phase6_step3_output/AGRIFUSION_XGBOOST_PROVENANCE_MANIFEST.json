@@ -1,0 +1,225 @@
+{
+  "checksums": {
+    "AGRIFUSION_RF_XGBOOST_PAIRED_COMPARISON.csv": {
+      "bytes": 534,
+      "sha256": "a27e4c2cf3f669c8f88ee2bcf71acb4e1b8dc9057efff3963f2d4e9d680a2ad5"
+    },
+    "AGRIFUSION_RF_XGBOOST_PAIRED_COMPARISON.md": {
+      "bytes": 926,
+      "sha256": "46163debcadfe0367e140252b516fcadfadad6cf5ad48f8766bd65f09a494eb3"
+    },
+    "AGRIFUSION_XGBOOST_ARTIFACT_MANIFEST.json": {
+      "bytes": 2270,
+      "sha256": "ad8f5bdc416d5636157245507cdcfd5b6b053081356261eda1eac2c56c0aa508"
+    },
+    "AGRIFUSION_XGBOOST_CONFIG.json": {
+      "bytes": 940,
+      "sha256": "c8185d461c013a4958a6ca2f440526814a10b713971687ce79b3d48d513b6324"
+    },
+    "AGRIFUSION_XGBOOST_CV_RESULTS.csv": {
+      "bytes": 2253,
+      "sha256": "bf2ebce84fc5fa92f9c5494d2896569c089e6f21146761d56f13e9149479fdca"
+    },
+    "AGRIFUSION_XGBOOST_EXPERIMENT_MANIFEST.json": {
+      "bytes": 7576,
+      "sha256": "f80df69107fb9f50bcaa6164031906ef95e78cb68c9469d0ea34667b992f1f7b"
+    },
+    "AGRIFUSION_XGBOOST_FEATURE_IMPORTANCE.csv": {
+      "bytes": 23387,
+      "sha256": "de0ada8a431d0f0e120c886137a35ccc00a3ca5b18fd97d9dc2cb3ffd8ca7a42"
+    },
+    "AGRIFUSION_XGBOOST_INTERPRETABILITY_REPORT.md": {
+      "bytes": 647,
+      "sha256": "23f59c95a2bb0adccffb0b691aad97c8b8fde8918e35242f8bbc3e4472d63cce"
+    },
+    "AGRIFUSION_XGBOOST_METRICS.csv": {
+      "bytes": 475,
+      "sha256": "28f8a49e80b6c023168d66c94f5b01838adad19389f5ffe50872b4738fa83c45"
+    },
+    "AGRIFUSION_XGBOOST_MODEL_COMPARISON.md": {
+      "bytes": 1708,
+      "sha256": "9ddbfd4c5fff146355c66113eded566f841fba2ce087c4d8167acd02dc6f703e"
+    },
+    "AGRIFUSION_XGBOOST_REPRODUCIBILITY_GUIDE.md": {
+      "bytes": 575,
+      "sha256": "5793e404f642d450b0e626174504f614ef3df66ebad0d8e21550cc68c24fa230"
+    },
+    "AGRIFUSION_XGBOOST_RESIDUAL_ANALYSIS.md": {
+      "bytes": 822,
+      "sha256": "b005b8c4fe0b0ab3c6d31d692c5af395e426cb72a594561f39ce45c0e7c76d73"
+    },
+    "PHASE_6_STEP_3_XGBOOST_DEVELOPMENT_REPORT.md": {
+      "bytes": 4827,
+      "sha256": "f0421a56e4cce264468d04cb42020300d6064dfa595c0e24b26a2c6ca977d272"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_RF_XGBOOST_PAIRED_COMPARISON.csv": {
+      "bytes": 534,
+      "sha256": "a27e4c2cf3f669c8f88ee2bcf71acb4e1b8dc9057efff3963f2d4e9d680a2ad5"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_RF_XGBOOST_PAIRED_COMPARISON.json": {
+      "bytes": 876,
+      "sha256": "74474405a714a769a57225e0c84c8159ce764857d84599f37c4f4a0a29173ce8"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_ARTIFACT_MANIFEST.csv": {
+      "bytes": 1442,
+      "sha256": "46515aa222f5e67debda0bec5c6aec03d1a1f4393757626e91cdd7e4255e06cd"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_ARTIFACT_MANIFEST.json": {
+      "bytes": 2270,
+      "sha256": "ad8f5bdc416d5636157245507cdcfd5b6b053081356261eda1eac2c56c0aa508"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_CHECKSUMS.json": {
+      "bytes": 10227,
+      "sha256": "c516dd3db38aa1c5da0d4a174149caba944e8615b5080919a21ab4f6a2a67911"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_CV_RESULTS.csv": {
+      "bytes": 2253,
+      "sha256": "bf2ebce84fc5fa92f9c5494d2896569c089e6f21146761d56f13e9149479fdca"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_EXPERIMENT_MANIFEST.json": {
+      "bytes": 7576,
+      "sha256": "f80df69107fb9f50bcaa6164031906ef95e78cb68c9469d0ea34667b992f1f7b"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_FEATURE_IMPORTANCE.csv": {
+      "bytes": 23387,
+      "sha256": "de0ada8a431d0f0e120c886137a35ccc00a3ca5b18fd97d9dc2cb3ffd8ca7a42"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_METRICS.csv": {
+      "bytes": 475,
+      "sha256": "28f8a49e80b6c023168d66c94f5b01838adad19389f5ffe50872b4738fa83c45"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_MODEL_COMPARISON_ACTUAL.json": {
+      "bytes": 2479,
+      "sha256": "ceca60c69247e0e9a23390edd7d80682109b987e8927a21a9e1c1c93a18e35b4"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_PROVENANCE_MANIFEST.json": {
+      "bytes": 10868,
+      "sha256": "557400937c02808c59e60e22ebdd8eaa9b4328d81fa8d0c81daeb1e069ad18cb"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_RESIDUAL_SUMMARY.csv": {
+      "bytes": 306,
+      "sha256": "454e41e40b4245e46f3a289bb0199d6774e14295e457be977c6cb353429c5cee"
+    },
+    "services/api/model_development/phase6_step3_output/AGRIFUSION_XGBOOST_TRAINING_VALIDATION_GAPS.csv": {
+      "bytes": 564,
+      "sha256": "78b1f9d403c6e2be4ac2fd4a7e73b12760aa492739db02ccb787e541da6faf4b"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_six_algorithm_comparison.png": {
+      "bytes": 66580,
+      "sha256": "657d74b96ce045dadc40e6bdf2dc1e6fa851c71ce19c96dd599f1a18845bc8f7"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_six_algorithm_comparison.svg": {
+      "bytes": 59395,
+      "sha256": "a40421f8d100f60b2c69191d88cb04e9b10a96981bebed6d587e10e041314f3d"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_xgboost_actual_vs_predicted.png": {
+      "bytes": 107616,
+      "sha256": "ff90af4fe2585865ddfc0d20c89c6e6bf076969b0754c1580036be5d5b8dcae0"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_xgboost_actual_vs_predicted.svg": {
+      "bytes": 256851,
+      "sha256": "dad96cf527f4e56d5bf116624f577bbaecce840673fbd5682c907a242a26ce80"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_xgboost_residual_histogram.png": {
+      "bytes": 33187,
+      "sha256": "5dc5d78b71b0bfba46339bc1d9cfb6e71766e156af083222c3173b0ec989c2bd"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_xgboost_residual_histogram.svg": {
+      "bytes": 37810,
+      "sha256": "616d85b7a85e534a807cab02a4f066c1426b27579ec5f045aaa6883a2aadca97"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_xgboost_residual_vs_predicted.png": {
+      "bytes": 107388,
+      "sha256": "3ef6435ee2a6cb456aaf3ea07d5a6d06a78529531f4b7c5c2fa2b12218415020"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_xgboost_residual_vs_predicted.svg": {
+      "bytes": 255844,
+      "sha256": "046306e8313bd0d7c15ec060876e05545c6e1b233e6e53cfd7d66ff09f10b55d"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_xgboost_training_validation_gap.png": {
+      "bytes": 33786,
+      "sha256": "48f4fff658941be04f0bacfc1b849fcd32da45845a845f36c391220f2cf5f777"
+    },
+    "services/api/model_development/phase6_step3_output/charts/oc_pct_clean_xgboost_training_validation_gap.svg": {
+      "bytes": 31207,
+      "sha256": "225acc45674c12b13d5517b8b84d1b52183fda52d8a83bd8e750bc8032eba430"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_six_algorithm_comparison.png": {
+      "bytes": 64397,
+      "sha256": "3bbd1b4537505ea89df9a2e3266ed25faf21434fce36b66cda2e245972b436ec"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_six_algorithm_comparison.svg": {
+      "bytes": 57368,
+      "sha256": "fb3a3223fb7df2e55ac9b6b5b2adffd487938b28cbc9a31d40c10ce728aab758"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_xgboost_actual_vs_predicted.png": {
+      "bytes": 191353,
+      "sha256": "8c810c9ecf3d8c500e59c5c1b75d20010f0cf10b7834210ef6c1bee8159c8320"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_xgboost_actual_vs_predicted.svg": {
+      "bytes": 255192,
+      "sha256": "90a511946cacf4155b03cf2462f261b82df4e1f40051478dc9a77c9fd554e224"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_xgboost_residual_histogram.png": {
+      "bytes": 33576,
+      "sha256": "c7d98712c80e3fd781e0e10caa7a04f59a4bc0849b06c4467fa65171dd6ac4ae"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_xgboost_residual_histogram.svg": {
+      "bytes": 35500,
+      "sha256": "1dd4168677b43c7aeab676c82327cedba8084411ee037de52b20c1b2ee5ce61a"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_xgboost_residual_vs_predicted.png": {
+      "bytes": 174620,
+      "sha256": "31fbd7c9fab81b7178b2fb791a7b928c6a9b889304fe2d01476b3d1289c616bb"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_xgboost_residual_vs_predicted.svg": {
+      "bytes": 253991,
+      "sha256": "9cb24d8210e15c752588d3d3c65ea9fd7c019d04fded9cfe4d785fc6d6b80638"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_xgboost_training_validation_gap.png": {
+      "bytes": 32622,
+      "sha256": "505586831d2094d2c420db0950fb6466145b0aaf4f20df499fb5562a35b9b0cc"
+    },
+    "services/api/model_development/phase6_step3_output/charts/ph_clean_xgboost_training_validation_gap.svg": {
+      "bytes": 30913,
+      "sha256": "ae46d15cfc28510fbc274e02bbb5ceddf317b8c6f74f16563959222c426f9ac6"
+    },
+    "services/api/model_development/phase6_step3_output/oc_pct_clean_rf_xgboost_paired_validation.csv": {
+      "bytes": 546073,
+      "sha256": "2f43fdf1aecff71e63308e1912bdc28ea2a992d52d4aece06bbf6f6e3b9d65da"
+    },
+    "services/api/model_development/phase6_step3_output/oc_pct_clean_xgboost_model.json": {
+      "bytes": 1444341,
+      "sha256": "aad66a76a1bc61ea1c62b23c2a709d197434bbc7b63dae8820b40cad77c03fb3"
+    },
+    "services/api/model_development/phase6_step3_output/oc_pct_clean_xgboost_oof_predictions.parquet": {
+      "bytes": 161418,
+      "sha256": "95f30ead182574076460e473b0491c3496101a515baec6653b862682f091491d"
+    },
+    "services/api/model_development/phase6_step3_output/oc_pct_clean_xgboost_validation_predictions.parquet": {
+      "bytes": 35472,
+      "sha256": "56dc5caca6ea76898a5c98bf8e50415f030a06845ad852a3bdb316e7cc2c3569"
+    },
+    "services/api/model_development/phase6_step3_output/ph_clean_rf_xgboost_paired_validation.csv": {
+      "bytes": 527409,
+      "sha256": "745b04cf7b1bc6d557bbf7ff5f86391a08e488f193e49059011b64db96cfd4fa"
+    },
+    "services/api/model_development/phase6_step3_output/ph_clean_xgboost_model.json": {
+      "bytes": 1652920,
+      "sha256": "25cc0c009e97308f98e94f0d127791b91bd84eccbeb2e0513050404720772bb4"
+    },
+    "services/api/model_development/phase6_step3_output/ph_clean_xgboost_oof_predictions.parquet": {
+      "bytes": 152407,
+      "sha256": "e4981e16b1af107e5651ea476e1304055677e9ef0d4fafbde0e6844cc97141da"
+    },
+    "services/api/model_development/phase6_step3_output/ph_clean_xgboost_validation_predictions.parquet": {
+      "bytes": 33690,
+      "sha256": "8469582d94317e47da0762e6cfd6c08cc43675d597406b0d0df1b64d93cec371"
+    }
+  },
+  "independent_test_metrics_generated": false,
+  "independent_test_predictions_generated": false,
+  "manifest_version": "1.0.0",
+  "phase": "Phase 6 Step 3",
+  "test_records_locked": 1500
+}

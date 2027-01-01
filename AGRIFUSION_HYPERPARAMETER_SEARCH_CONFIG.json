@@ -1,0 +1,68 @@
+{
+  "config_version": "1.0.0",
+  "phase": "Phase 6 Step 4",
+  "seed": 42,
+  "approved_targets": {
+    "ph_clean": "pH units",
+    "oc_pct_clean": "percentage points"
+  },
+  "algorithms": ["random_forest", "xgboost"],
+  "partition_used_for_search": "train only (7,000 rows)",
+  "external_validation_used_in_search": false,
+  "independent_test_locked": true,
+  "predictor_count": 126,
+  "predictor_schema_version": "6.0.0",
+  "spatial_cv": {
+    "n_folds": 5,
+    "group_column": "spatial_block_50km_id",
+    "secondary_group_column": "location_group_id",
+    "fold_train_records": 5600,
+    "fold_validation_records": 1400
+  },
+  "search_budget": {
+    "candidates_per_target_algorithm": 20,
+    "total_candidates": 80,
+    "total_spatial_cv_fits": 400,
+    "n_jobs_controlled": 8,
+    "hardware_justification": "Host benchmark showed Fold-0 RF (300 trees, depth 20) = 21.63s and Fold-0 XGBoost (500 rounds, depth 5) = 5.41s at n_jobs=8 on 8 physical / 16 logical CPU cores with 1.48 GB initial free RAM (13.86 GB total). Bounding n_jobs=8 avoids multi-process RAM thrashing and 20 candidates/combo (400 fits) sits directly inside the 300-500 fit budget while preserving the 6 already-checkpointed ph_clean RF candidates."
+  },
+  "selection_objective": {
+    "primary_metric": "mean_fold_mae",
+    "secondary_metrics": ["pooled_mae", "mean_fold_rmse", "mean_fold_r2", "fold_mae_std", "pooled_bias", "runtime_seconds"],
+    "tie_break_rule": "If mean_fold_mae difference <= 1e-4, prefer fewer estimators, shallower max_depth, and shorter runtime."
+  },
+  "search_spaces": {
+    "random_forest": {
+      "criterion": "squared_error",
+      "bootstrap": [true],
+      "n_estimators": [150, 300, 500],
+      "max_depth": [8, 12, 16, 20, 30, null],
+      "min_samples_split": [2, 5, 10, 20],
+      "min_samples_leaf": [1, 3, 5, 10, 20],
+      "max_features": [0.3, 0.5, 0.7, 1.0],
+      "max_samples": [0.6, 0.8, 1.0],
+      "compute_guard": "Exclude (n_estimators >= 500 & max_features == 1.0 & max_samples == 1.0 & max_depth in [None, 30] & min_samples_leaf <= 3) to prevent 12+ min/candidate stalls and memory spikes."
+    },
+    "xgboost": {
+      "objective": "reg:squarederror",
+      "tree_method": "hist",
+      "device": "cpu",
+      "n_estimators": [200, 350, 500, 750],
+      "learning_rate": [0.01, 0.025, 0.05, 0.1],
+      "max_depth": [3, 4, 5, 6, 8],
+      "min_child_weight": [1, 3, 5, 10, 20],
+      "subsample": [0.6, 0.8, 1.0],
+      "colsample_bytree": [0.5, 0.7, 0.8, 1.0],
+      "reg_alpha": [0.0, 0.01, 0.1, 1.0],
+      "reg_lambda": [0.5, 1.0, 3.0, 10.0],
+      "gamma": [0.0, 0.1, 0.5, 1.0],
+      "lr_rounds_constraint": "Require n_estimators >= 350 when learning_rate <= 0.01 to avoid severe under-boosting, and exclude n_estimators >= 750 paired with max_depth >= 8 on CPU."
+    }
+  },
+  "nested_cv_bias_assessment": {
+    "enabled_for": "xgboost (both ph_clean and oc_pct_clean)",
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "pool_size": 6
+  }
+}

@@ -13,6 +13,7 @@ import type {
     CarbonEstimateResponse,
     SoilWeatherStressResponse,
     SamplingZonesResponse,
+    ShcFieldContextResponse,
 } from "@/lib/api";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
@@ -121,6 +122,9 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
     const [carbonEstimate, setCarbonEstimate] = useState<CarbonEstimateResponse | null>(null);
     const [weatherStress, setWeatherStress] = useState<SoilWeatherStressResponse | null>(null);
     const [samplingZones, setSamplingZones] = useState<SamplingZonesResponse | null>(null);
+    const [shcContext, setShcContext] = useState<ShcFieldContextResponse | null>(null);
+    const [suitSeason, setSuitSeason] = useState<"all" | "kharif" | "rabi" | "zaid">("all");
+    const [suitIrrigated, setSuitIrrigated] = useState<boolean>(true);
 
     /* ── Sampling zone map markers (target / bullseye style) ── */
 
@@ -288,25 +292,27 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
 
             // Load intelligence data (only if soil data exists)
             if (p.status === "fulfilled" && p.value) {
-                const [cs, nc, ce, ws, sz] = await Promise.allSettled([
-                    soilApi.getCropSuitability(fieldId),
+                const [cs, nc, ce, ws, sz, shc] = await Promise.allSettled([
+                    soilApi.getCropSuitability(fieldId, suitSeason, suitIrrigated),
                     soilApi.getNutrientContext(fieldId),
                     soilApi.getCarbon(fieldId),
                     soilApi.getWeatherStress(fieldId),
                     soilApi.getSamplingZones(fieldId),
+                    soilApi.getShcContext(fieldId, 25),
                 ]);
                 if (cs.status === "fulfilled") setCropSuitability(cs.value);
                 if (nc.status === "fulfilled") setNutrientContext(nc.value);
                 if (ce.status === "fulfilled") setCarbonEstimate(ce.value);
                 if (ws.status === "fulfilled") setWeatherStress(ws.value);
                 if (sz.status === "fulfilled") setSamplingZones(sz.value);
+                if (shc.status === "fulfilled") setShcContext(shc.value);
             }
         } catch {
             // empty state shown
         } finally {
             if (isInitial) setLoading(false);
         }
-    }, [fieldId]);
+    }, [fieldId, suitSeason, suitIrrigated]);
 
     useEffect(() => {
         loadData();
@@ -526,16 +532,71 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                 </div>
             </section>
 
-            {/* Property cards */}
+            {/* Property cards (0–5 cm topsoil) */}
             <section>
-                <h3 className="text-xs font-semibold mb-2">{t("properties")}</h3>
+                <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-xs font-semibold">{t("properties")}</h3>
+                    <span className="text-[10px] text-muted-foreground">
+                        {layers[0] ? `${depthLabel(layers[0].depth_top_cm, layers[0].depth_bottom_cm)} · ${t("topsoilLabel")}` : t("topsoilLabel")}
+                    </span>
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                     <PhCard layer={layers[0]} t={t} />
                     <SocCard layer={layers[0]} t={t} />
+                    <NitrogenCard layer={layers[0]} t={t} />
                     <CecCard layer={layers[0]} t={t} />
                     <BdCard layer={layers[0]} t={t} />
+                    <CfvoCard layer={layers[0]} t={t} />
+                    <KsatCard layer={layers[0]} t={t} />
+                    <MoistureRetentionCard layer={layers[0]} t={t} />
                 </div>
+                <p className="text-[10px] text-muted-foreground mt-1.5">{t("uncertaintyNote")}</p>
             </section>
+
+            {/* Full 6-depth profile table (0–200 cm) */}
+            {layers.length > 0 && (
+                <section>
+                    <h3 className="text-xs font-semibold mb-2">{t("depthBreakdown")}</h3>
+                    <div className="rounded-lg border bg-card overflow-x-auto">
+                        <table className="w-full text-[10px] tabular-nums">
+                            <thead>
+                                <tr className="border-b bg-surface-2 text-muted-foreground">
+                                    <th className="px-2 py-1.5 text-left font-medium">{t("depth")}</th>
+                                    <th className="px-1.5 py-1.5 text-right font-medium">{t("ph")}</th>
+                                    <th className="px-1.5 py-1.5 text-right font-medium">{t("soc")}</th>
+                                    <th className="px-1.5 py-1.5 text-right font-medium">{t("nitrogen")}</th>
+                                    <th className="px-1.5 py-1.5 text-right font-medium">{t("bd")}</th>
+                                    <th className="px-1.5 py-1.5 text-right font-medium">{t("cec")}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {layers.map((lyr) => (
+                                    <tr key={lyr.depth_top_cm} className="border-b last:border-b-0">
+                                        <td className="px-2 py-1 text-left font-medium whitespace-nowrap">
+                                            {depthLabel(lyr.depth_top_cm, lyr.depth_bottom_cm)}
+                                        </td>
+                                        <td className="px-1.5 py-1 text-right">
+                                            {lyr.ph != null ? lyr.ph.toFixed(1) : "—"}
+                                        </td>
+                                        <td className="px-1.5 py-1 text-right">
+                                            {lyr.soc_g_kg != null ? `${lyr.soc_g_kg.toFixed(1)}` : "—"}
+                                        </td>
+                                        <td className="px-1.5 py-1 text-right">
+                                            {lyr.nitrogen_g_kg != null ? `${lyr.nitrogen_g_kg.toFixed(2)}` : "—"}
+                                        </td>
+                                        <td className="px-1.5 py-1 text-right">
+                                            {lyr.bd_kg_dm3 != null ? `${lyr.bd_kg_dm3.toFixed(2)}` : "—"}
+                                        </td>
+                                        <td className="px-1.5 py-1 text-right">
+                                            {lyr.cec_cmol_kg != null ? `${lyr.cec_cmol_kg.toFixed(1)}` : "—"}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            )}
 
             {/* AWC & Summary */}
             {summary && (
@@ -675,12 +736,49 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                     </div>
                 </section>
             )}
-            {cropSuitability && cropSuitability.weather_available && cropSuitability.crops.length > 0 && (
+            {cropSuitability && cropSuitability.weather_available && (
                 <section className="space-y-2">
-                    <h4 className="text-xs font-semibold flex items-center gap-1.5">
-                        <Sprout className="h-4 w-4" />
-                        {t("cropSuitability")}
-                    </h4>
+                    <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-semibold flex items-center gap-1.5">
+                            <Sprout className="h-4 w-4" />
+                            {t("cropSuitability")}
+                        </h4>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                            Preliminary
+                        </span>
+                    </div>
+                    {/* Season & Irrigation controls */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+                        <div className="flex gap-1 rounded-md border bg-surface-2 p-0.5">
+                            {(["all", "kharif", "rabi", "zaid"] as const).map((sKey) => (
+                                <button
+                                    key={sKey}
+                                    type="button"
+                                    onClick={() => setSuitSeason(sKey)}
+                                    className={cn(
+                                        "px-2 py-0.5 rounded text-[10px] font-medium capitalize transition-colors",
+                                        suitSeason === sKey
+                                            ? "bg-background shadow-sm text-foreground"
+                                            : "text-muted-foreground hover:text-foreground",
+                                    )}
+                                >
+                                    {sKey === "all" ? "All" : sKey}
+                                </button>
+                            ))}
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setSuitIrrigated(!suitIrrigated)}
+                            className={cn(
+                                "px-2 py-0.5 rounded-md border text-[10px] font-medium transition-colors",
+                                suitIrrigated
+                                    ? "bg-info-subtle border-info/30 text-info"
+                                    : "bg-card text-muted-foreground",
+                            )}
+                        >
+                            {suitIrrigated ? "Irrigated" : "Rainfed"}
+                        </button>
+                    </div>
                     {cropSuitability.field_crop_suitability && (
                         <div className={cn(
                             "rounded-lg border p-2.5",
@@ -689,7 +787,14 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                                     "border-danger/30 bg-danger-subtle"
                         )}>
                             <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-medium">{cropSuitability.field_crop_suitability.name}</span>
+                                <span className="text-[11px] font-medium">
+                                    {cropSuitability.field_crop_suitability.name}
+                                    {cropSuitability.field_crop_suitability.recommended_season && (
+                                        <span className="text-[10px] text-muted-foreground ml-1 capitalize">
+                                            ({cropSuitability.field_crop_suitability.recommended_season})
+                                        </span>
+                                    )}
+                                </span>
                                 <span className={cn("text-xs font-bold tabular-nums",
                                     cropSuitability.field_crop_suitability.score >= 70 ? "text-success" :
                                         cropSuitability.field_crop_suitability.score >= 40 ? "text-warning" :
@@ -705,23 +810,38 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                             )}
                         </div>
                     )}
-                    <div className="rounded-lg border bg-white dark:bg-card p-3 max-h-[280px] overflow-y-auto space-y-1.5">
-                        {cropSuitability.crops.map((c) => (
-                            <div key={c.crop} className="flex items-center gap-2 text-[11px]">
-                                <span className="w-28 shrink-0 truncate font-medium">{c.name}</span>
-                                <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
-                                    <div
-                                        className={cn("h-full rounded-full",
-                                            c.score >= 70 ? "bg-success" :
-                                                c.score >= 40 ? "bg-warning" : "bg-danger"
-                                        )}
-                                        style={{ width: `${c.score}%` }}
-                                    />
+                    {cropSuitability.crops.length > 0 && (
+                        <div className="rounded-lg border bg-white dark:bg-card p-3 max-h-[280px] overflow-y-auto space-y-1.5">
+                            {cropSuitability.crops.map((c) => (
+                                <div key={c.crop} className="space-y-0.5">
+                                    <div className="flex items-center gap-2 text-[11px]">
+                                        <span className="w-28 shrink-0 truncate font-medium" title={c.limiting_factors.join("; ")}>
+                                            {c.name}
+                                        </span>
+                                        <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
+                                            <div
+                                                className={cn("h-full rounded-full",
+                                                    c.score >= 70 ? "bg-success" :
+                                                        c.score >= 40 ? "bg-warning" : "bg-danger"
+                                                )}
+                                                style={{ width: `${c.score}%` }}
+                                            />
+                                        </div>
+                                        <span className="w-8 text-right tabular-nums text-muted-foreground">{c.score.toFixed(0)}%</span>
+                                    </div>
+                                    {c.recommended_season && (
+                                        <p className="text-[9px] text-muted-foreground capitalize">
+                                            Season: {c.recommended_season}
+                                            {c.limiting_factors.length > 0 ? ` · ${c.limiting_factors[0]}` : ""}
+                                        </p>
+                                    )}
                                 </div>
-                                <span className="w-8 text-right tabular-nums text-muted-foreground">{c.score.toFixed(0)}%</span>
-                            </div>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
+                    )}
+                    {cropSuitability.disclaimer && (
+                        <p className="text-[10px] text-muted-foreground">{cropSuitability.disclaimer}</p>
+                    )}
                 </section>
             )}
 
@@ -782,8 +902,11 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                             <span className="text-sm font-medium">
                                 {t(`nutrientZone_${nutrientContext.zone_class}`, { defaultMessage: nutrientContext.zone_class.replace(/_/g, " ") })}
                             </span>
-                            <span className="text-[10px] text-muted-foreground ml-auto">
-                                {(nutrientContext.confidence * 100).toFixed(0)}% {t("confidence")}
+                            <span className="text-[10px] text-muted-foreground ml-auto text-right">
+                                {t("ruleScoreLabel")}: {(nutrientContext.confidence * 100).toFixed(0)}%
+                                {summary?.data_quality_score != null && (
+                                    <> · {qualityLabel(summary.data_quality_score, t)}</>
+                                )}
                             </span>
                         </div>
                         <p className="text-[10px] text-muted-foreground mb-2">{nutrientContext.interpretation}</p>
@@ -806,7 +929,7 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                         {t("carbonSequestration")}
                     </h4>
                     <div className="rounded-lg border bg-card p-3">
-                        {carbonEstimate.saturation_pct != null && (
+                        {carbonEstimate.saturation_pct != null ? (
                             <div className="mb-2">
                                 <div className="flex items-baseline justify-between mb-1">
                                     <span className="text-[10px] text-muted-foreground">{t("carbonSaturation")}</span>
@@ -831,25 +954,40 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                                             : t("socHintLow")}
                                 </p>
                             </div>
+                        ) : (
+                            <div className="mb-2 rounded-md bg-muted/60 p-2">
+                                <p className="text-[10px] font-medium text-foreground">{t("saturationUnavailable")}</p>
+                                {carbonEstimate.unavailable_reason && (
+                                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                                        {carbonEstimate.unavailable_reason}
+                                    </p>
+                                )}
+                            </div>
                         )}
                         <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px]">
-                            {carbonEstimate.current_soc_t_ha != null && (
+                            {carbonEstimate.current_soc_stock_t_ha != null && (
                                 <div>
-                                    <span className="text-muted-foreground">{t("currentSoc")}</span>
-                                    <span className="font-medium ml-1">{carbonEstimate.current_soc_t_ha.toFixed(1)} t/ha</span>
+                                    <span className="text-muted-foreground">{t("currentSoc")} (0–200 cm):</span>
+                                    <span className="font-medium ml-1">{carbonEstimate.current_soc_stock_t_ha.toFixed(1)} t/ha</span>
                                 </div>
                             )}
-                            {carbonEstimate.saturation_t_ha != null && (
+                            {carbonEstimate.topsoil_soc_stock_t_ha != null && (
                                 <div>
-                                    <span className="text-muted-foreground">{t("saturationCapacity")}</span>
-                                    <span className="font-medium ml-1">{carbonEstimate.saturation_t_ha.toFixed(1)} t/ha</span>
+                                    <span className="text-muted-foreground">{t("topsoil")}:</span>
+                                    <span className="font-medium ml-1">{carbonEstimate.topsoil_soc_stock_t_ha.toFixed(1)} t/ha</span>
                                 </div>
                             )}
-                            {carbonEstimate.seq_potential_low_t_ha_yr != null && carbonEstimate.seq_potential_high_t_ha_yr != null && (
+                            {carbonEstimate.estimated_soc_saturation_t_ha != null && (
+                                <div>
+                                    <span className="text-muted-foreground">{t("saturationCapacity")}:</span>
+                                    <span className="font-medium ml-1">{carbonEstimate.estimated_soc_saturation_t_ha.toFixed(1)} t/ha</span>
+                                </div>
+                            )}
+                            {carbonEstimate.sequestration_potential_low_t_ha != null && carbonEstimate.sequestration_potential_high_t_ha != null && (
                                 <div className="col-span-2 mt-1">
-                                    <span className="text-muted-foreground">{t("seqPotential")}</span>
+                                    <span className="text-muted-foreground">{t("seqPotential")}:</span>
                                     <span className="font-medium ml-1">
-                                        {carbonEstimate.seq_potential_low_t_ha_yr.toFixed(2)}–{carbonEstimate.seq_potential_high_t_ha_yr.toFixed(2)} t/ha/yr
+                                        {carbonEstimate.sequestration_potential_low_t_ha.toFixed(1)}–{carbonEstimate.sequestration_potential_high_t_ha.toFixed(1)} t/ha
                                     </span>
                                 </div>
                             )}
@@ -859,6 +997,129 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                                 {t("climateZone")}: {carbonEstimate.climate_zone}
                             </p>
                         )}
+                        {carbonEstimate.disclaimer && (
+                            <p className="text-[10px] text-muted-foreground mt-1">{carbonEstimate.disclaimer}</p>
+                        )}
+                    </div>
+                </section>
+            )}
+
+            {/* Regional India Soil Health Card Reference (kept separate from SoilGrids) */}
+            {shcContext && (
+                <section className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-semibold flex items-center gap-1.5">
+                            <Layers className="h-4 w-4" />
+                            {t("shcTitle")}
+                        </h4>
+                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-info-subtle text-info font-medium shrink-0">
+                            {t("shcBadge")}
+                        </span>
+                    </div>
+                    <div className="rounded-lg border bg-card p-3 space-y-2.5">
+                        {shcContext.slusi_sample_count > 0 ? (
+                            <>
+                                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-muted-foreground">
+                                    <span>
+                                        {t("shcNearbySummary", {
+                                            count: shcContext.slusi_sample_count,
+                                            radius: shcContext.search_radius_km,
+                                            nearest: shcContext.nearest_sample_km ?? "—",
+                                        })}
+                                    </span>
+                                    <span>
+                                        {Object.entries(shcContext.cycles)
+                                            .map(([cyc, n]) => `${cyc}: ${n}`)
+                                            .join(" · ")}
+                                    </span>
+                                </div>
+                                <div>
+                                    <p className="text-[10px] font-medium text-muted-foreground mb-1.5">
+                                        {t("shcNutrientsHeading")}
+                                    </p>
+                                    <div className="grid grid-cols-3 gap-1.5">
+                                        {(
+                                            [
+                                                ["n_kg_ha", "N"],
+                                                ["p_kg_ha", "P"],
+                                                ["k_kg_ha", "K"],
+                                                ["oc_pct", "OC"],
+                                                ["ph", "pH"],
+                                                ["ec_ds_m", "EC"],
+                                                ["s_ppm", "S"],
+                                                ["zn_ppm", "Zn"],
+                                                ["fe_ppm", "Fe"],
+                                                ["cu_ppm", "Cu"],
+                                                ["mn_ppm", "Mn"],
+                                                ["b_ppm", "B"],
+                                            ] as const
+                                        ).map(([key, shortLabel]) => {
+                                            const stat = shcContext.nutrient_medians[key];
+                                            return (
+                                                <div
+                                                    key={key}
+                                                    className="rounded border bg-surface-2/60 px-2 py-1 text-[10px] tabular-nums"
+                                                    title={
+                                                        stat
+                                                            ? `n=${stat.n}, IQR ${stat.p25}–${stat.p75} ${stat.unit} (${stat.ml_tier})`
+                                                            : "Not available"
+                                                    }
+                                                >
+                                                    <div className="flex items-center justify-between text-muted-foreground">
+                                                        <span className="font-semibold text-foreground">{shortLabel}</span>
+                                                        <span>{stat ? stat.unit : ""}</span>
+                                                    </div>
+                                                    <div className="font-bold text-xs">
+                                                        {stat ? stat.median : "—"}
+                                                    </div>
+                                                    {stat && (
+                                                        <div className="text-[9px] text-muted-foreground">
+                                                            IQR {stat.p25}–{stat.p75}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </>
+                        ) : (
+                            <p className="text-[11px] text-muted-foreground">
+                                {t("shcNoNearby", { radius: shcContext.search_radius_km })}
+                            </p>
+                        )}
+
+                        {shcContext.village_aggregates.length > 0 && (
+                            <div className="border-t pt-2 space-y-1">
+                                <p className="text-[10px] font-medium text-muted-foreground">
+                                    {t("shcVillageHeading")}
+                                </p>
+                                <div className="space-y-1 max-h-28 overflow-y-auto">
+                                    {shcContext.village_aggregates.slice(0, 4).map((v) => (
+                                        <div
+                                            key={`${v.year}-${v.village_code}`}
+                                            className="flex flex-wrap items-center justify-between gap-1 rounded bg-surface-2/50 px-2 py-1 text-[10px]"
+                                        >
+                                            <span className="font-medium">
+                                                {v.village_name} ({v.block_name}, {v.district_name}) · {v.year}
+                                            </span>
+                                            <span className="text-muted-foreground tabular-nums">
+                                                N(L/M/H): {v.n_low ?? 0}/{v.n_medium ?? 0}/{v.n_high ?? 0} · P:{" "}
+                                                {v.p_low ?? 0}/{v.p_medium ?? 0}/{v.p_high ?? 0} · K:{" "}
+                                                {v.k_low ?? 0}/{v.k_medium ?? 0}/{v.k_high ?? 0}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="border-t pt-2 space-y-1 text-[10px] text-muted-foreground">
+                            <p className="font-medium text-foreground">{t("shcSourceLabel")}</p>
+                            <p>{shcContext.separation_notice}</p>
+                            <p>{shcContext.sources.join(" · ")}</p>
+                            <p>{shcContext.p_and_k_advisory}</p>
+                        </div>
                     </div>
                 </section>
             )}
@@ -902,9 +1163,16 @@ export default function SoilTab({ fieldId, mapInstance, activeTab }: SoilTabProp
                 <div className="flex items-center justify-between">
                     <div className="text-[11px] text-muted-foreground space-y-0.5">
                         <p>
-                            {t("source")}: <span className="font-medium">{profile.source}</span>
+                            {t("source")}:{" "}
+                            <span className="font-medium">
+                                {profile.source === "soilgrids"
+                                    ? "ISRIC SoilGrids"
+                                    : profile.source === "polaris"
+                                        ? "POLARIS"
+                                        : profile.source}
+                            </span>
                             {profile.source_resolution_m != null && (
-                                <> · {profile.source_resolution_m}m</>
+                                <> · {t("resolution")}: {profile.source_resolution_m} m</>
                             )}
                         </p>
                         <p>
@@ -1135,6 +1403,94 @@ function BdCard({
                     : bd <= 1.6
                         ? t("riskModerate")
                         : t("riskHigh")}
+            </p>
+        </div>
+    );
+}
+
+function NitrogenCard({
+    layer,
+    t,
+}: {
+    layer: SoilLayer;
+    t: (key: string) => string;
+}) {
+    if (layer.nitrogen_g_kg == null) return null;
+    return (
+        <div className="rounded-lg border bg-card p-2.5">
+            <p className="text-[10px] text-muted-foreground">{t("nitrogen")}</p>
+            <p className="text-lg font-bold tabular-nums">
+                {layer.nitrogen_g_kg.toFixed(2)}
+                <span className="text-[10px] font-normal text-muted-foreground ml-0.5">
+                    {t("nitrogenUnit")}
+                </span>
+            </p>
+        </div>
+    );
+}
+
+function CfvoCard({
+    layer,
+    t,
+}: {
+    layer: SoilLayer;
+    t: (key: string) => string;
+}) {
+    if (layer.cfvo_pct == null) return null;
+    return (
+        <div className="rounded-lg border bg-card p-2.5">
+            <p className="text-[10px] text-muted-foreground">{t("cfvo")}</p>
+            <p className="text-lg font-bold tabular-nums">
+                {layer.cfvo_pct.toFixed(1)}
+                <span className="text-[10px] font-normal text-muted-foreground ml-0.5">
+                    {t("cfvoUnit")}
+                </span>
+            </p>
+        </div>
+    );
+}
+
+function KsatCard({
+    layer,
+    t,
+}: {
+    layer: SoilLayer;
+    t: (key: string) => string;
+}) {
+    if (layer.ksat_cm_day == null) return null;
+    return (
+        <div className="rounded-lg border bg-card p-2.5">
+            <p className="text-[10px] text-muted-foreground">{t("ksat")}</p>
+            <p className="text-lg font-bold tabular-nums">
+                {layer.ksat_cm_day.toFixed(1)}
+                <span className="text-[10px] font-normal text-muted-foreground ml-0.5">
+                    {t("ksatUnit")}
+                </span>
+            </p>
+            {layer.ksat_q05 != null && layer.ksat_q95 != null && (
+                <p className="text-[10px] text-muted-foreground tabular-nums">
+                    [{layer.ksat_q05.toFixed(1)}–{layer.ksat_q95.toFixed(1)}]
+                </p>
+            )}
+        </div>
+    );
+}
+
+function MoistureRetentionCard({
+    layer,
+    t,
+}: {
+    layer: SoilLayer;
+    t: (key: string) => string;
+}) {
+    if (layer.fc_vol_pct == null && layer.wp_vol_pct == null) return null;
+    return (
+        <div className="rounded-lg border bg-card p-2.5">
+            <p className="text-[10px] text-muted-foreground">{t("fcWp")}</p>
+            <p className="text-sm font-bold tabular-nums mt-0.5">
+                {layer.fc_vol_pct != null ? `${layer.fc_vol_pct.toFixed(1)}%` : "—"}
+                {" / "}
+                {layer.wp_vol_pct != null ? `${layer.wp_vol_pct.toFixed(1)}%` : "—"}
             </p>
         </div>
     );

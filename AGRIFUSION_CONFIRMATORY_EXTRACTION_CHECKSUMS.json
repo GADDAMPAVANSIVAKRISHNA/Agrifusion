@@ -1,0 +1,184 @@
+{
+  "schema_version": "7.2.0",
+  "generated_at_utc": "2026-12-19T04:05:42.343620+00:00",
+  "self_referential_checksum_excluded": true,
+  "file_count": 44,
+  "files": {
+    "PHASE_7_STEP_2_FEATURE_EXTRACTION_REPORT.md": {
+      "sha256": "9335f4a1b0b337a78acbe85c59d5c13b4ee68f43f6da6f6d83fc0a1a7d62f962",
+      "bytes": 2268
+    },
+    "PHASE_7_STEP_2_PROGRESS_HANDOVER.md": {
+      "sha256": "1978944d62fb0282d0dd7be1bb2eb4212495a8fb2d2aeaa91296d200816920fb",
+      "bytes": 854
+    },
+    "AGRIFUSION_CONFIRMATORY_EXTRACTION_CONFIG.json": {
+      "sha256": "81ea09c75026e2d4d49bfc3e39270b0c9f1aa8b95df289b1872795b3ab25d288",
+      "bytes": 1815
+    },
+    "AGRIFUSION_CONFIRMATORY_EXTRACTION_MANIFEST.json": {
+      "sha256": "caeb2958f4b719a73d29c19c8c463c053b95afacbb63238c4773e4c14ec97d66",
+      "bytes": 5942
+    },
+    "AGRIFUSION_CONFIRMATORY_EXTRACTION_COVERAGE.csv": {
+      "sha256": "959d6cb72eb47b9e2280b4d46af007d1de008f7b55341ef12fb3f7b4ce79169f",
+      "bytes": 270086
+    },
+    "AGRIFUSION_CONFIRMATORY_EXTRACTION_FAILURES.csv": {
+      "sha256": "60a8634491639a42995928149b93e4aa313a3dd67a460e0e56e030194410f208",
+      "bytes": 9921
+    },
+    "AGRIFUSION_CONFIRMATORY_SENTINEL1_AUDIT.md": {
+      "sha256": "9b0cc67346035ad8c3764d20a37de9a88b8d2eb6f057940843407071955251de",
+      "bytes": 976
+    },
+    "AGRIFUSION_CONFIRMATORY_SENTINEL2_AUDIT.md": {
+      "sha256": "fab802fb252d6025ea29f5c4e2ce78d1a829c73ac7e40d1b97ffae7a9e52cc78",
+      "bytes": 853
+    },
+    "AGRIFUSION_CONFIRMATORY_LANDSAT_AUDIT.md": {
+      "sha256": "aaba722abf1d8900db331d55edeb495d92e456b9b950626f26a15e88cf7916ce",
+      "bytes": 1073
+    },
+    "AGRIFUSION_CONFIRMATORY_WEATHER_AUDIT.md": {
+      "sha256": "427b07f3fac988b279025c2f8b1088f5cdf7584e5f0f3cf0b32493f144713eec",
+      "bytes": 1524
+    },
+    "AGRIFUSION_CONFIRMATORY_TERRAIN_AUDIT.md": {
+      "sha256": "f34f6306b57db1ea55aadbe974b0241dc9b633eafb2ce267e194f4675312c028",
+      "bytes": 851
+    },
+    "AGRIFUSION_CONFIRMATORY_TEMPORAL_SEQUENCE_AUDIT.md": {
+      "sha256": "2c8a03e0e98500f7eef6ff9f9717a15baeab04e6adad32a594f9db88769133e6",
+      "bytes": 1183
+    },
+    "AGRIFUSION_CONFIRMATORY_FEATURE_DICTIONARY.md": {
+      "sha256": "c336f07420cf4b94cfab98608df4061c8553e6bec48cd28dd5f5a507de5ef487",
+      "bytes": 7809
+    },
+    "AGRIFUSION_CONFIRMATORY_FEATURE_SCHEMA.json": {
+      "sha256": "a035f843dd0da183870a0be79e03868b752b9924e59a677ec2e5eab26ec69ba0",
+      "bytes": 5433
+    },
+    "AGRIFUSION_CONFIRMATORY_TABULAR_126.parquet": {
+      "sha256": "4ddfe0c65cd3c658f672a0be3e65c737a1a3385f2930a95f6b0b587423eac556",
+      "bytes": 707266
+    },
+    "AGRIFUSION_CONFIRMATORY_STATIC_44.parquet": {
+      "sha256": "1a154110e4e3b489a7cc544fb50da89aaff45358a7d2178aae2f58093c15e60f",
+      "bytes": 174852
+    },
+    "AGRIFUSION_CONFIRMATORY_TEMPORAL_SEQUENCES.parquet": {
+      "sha256": "232a0f5a185171f89e004e9ac5253b351bd7e1fe2ef8597704c5a31c529d8d6f",
+      "bytes": 256622
+    },
+    "AGRIFUSION_CONFIRMATORY_MISSINGNESS_REPORT.md": {
+      "sha256": "7abf43513eaa291728125e5bef82b35073b97fcc0d8f7aa11a303c6f7e207686",
+      "bytes": 2393
+    },
+    "AGRIFUSION_CONFIRMATORY_DISTRIBUTION_SHIFT_REPORT.md": {
+      "sha256": "ca811b40afe3bd116856fe08214dab841e01952a3cb6ec71ad7c623ca35b7a36",
+      "bytes": 3535
+    },
+    "AGRIFUSION_CONFIRMATORY_FEATURE_PROVENANCE.md": {
+      "sha256": "566e8ad2198e62b16e3924ac7ac7df6bac662db212f8d43044ee164dffdace60",
+      "bytes": 2657
+    },
+    "services/api/model_development/phase7_step2_output/pilot/PILOT_PARITY_VERIFICATION_REPORT.md": {
+      "sha256": "6cbaecd78f188f2460f9e815a3b336ee99170be9cf5e1e8ecc218722a2010910",
+      "bytes": 1121
+    },
+    "services/api/model_development/phase7_step2_output/pilot/parity_control_results.json": {
+      "sha256": "473416606e84d90aa58738b2c44b33917f0b65734480dcbcca00a2185854cefb",
+      "bytes": 2697
+    },
+    "services/api/model_development/phase7_step2_output/pilot/pilot_16_summary.json": {
+      "sha256": "09a1aaedd841d372f7f58112ac861346de34730f536e72943ba09d4af745c008",
+      "bytes": 1680
+    },
+    "services/api/model_development/phase7_step2_output/pilot/pilot_16_extracted.parquet": {
+      "sha256": "a5c6cc721ead2b69b09a40d76ead0dba6403d05deb1a81ceae4c6af6409c8b88",
+      "bytes": 161723
+    },
+    "services/api/model_development/phase7_step2_output/manifests/extraction_runtime_stats.json": {
+      "sha256": "4572e855b2a2a4b92f1745e69c00f40999bbb32e1e52d2db6038eee1b375b414",
+      "bytes": 583
+    },
+    "services/api/model_development/phase7_step2_output/raw/sentinel1/confirmatory_sentinel1_raw.parquet": {
+      "sha256": "54389fc62925c639be59e02f85f04ea105232db8dc7db2006d4e6b2f82e85aaa",
+      "bytes": 137060
+    },
+    "services/api/model_development/phase7_step2_output/raw/sentinel2/confirmatory_sentinel2_raw.parquet": {
+      "sha256": "df86395c3ee71391e0b2209ac04b3ed8f71fbfa237662975156a9e1e77874d63",
+      "bytes": 284693
+    },
+    "services/api/model_development/phase7_step2_output/raw/landsat/confirmatory_landsat_raw.parquet": {
+      "sha256": "2fc954a743c3ed7ff4aa43cb056a385d50c7101c952b8fe963e7a6d3791ae798",
+      "bytes": 190548
+    },
+    "services/api/model_development/phase7_step2_output/raw/weather/confirmatory_weather_raw.parquet": {
+      "sha256": "45ce8624b1a6bd04a9f03d739c3ad70ec74cc78c8f7096aa8d4fac90e4de1e89",
+      "bytes": 116827
+    },
+    "services/api/model_development/phase7_step2_output/raw/terrain/confirmatory_terrain_raw.parquet": {
+      "sha256": "582d21be2e4821a33b1159a217a2a36d8695cc9c625a0799d2862dd330123482",
+      "bytes": 61826
+    },
+    "services/api/model_development/phase7_step2_output/quality/distribution_shift_126.csv": {
+      "sha256": "d6a234a2e1e55716702b4b7d4781cbff86d072d0f3034f11db8f714ea25fb16e",
+      "bytes": 16310
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig01_confirmatory_modality_and_completeness.png": {
+      "sha256": "cdcda199ad75def8a1c2505733a0ea787cae13246d4582e7bd60fd542b0223d1",
+      "bytes": 111244
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig01_confirmatory_modality_and_completeness.svg": {
+      "sha256": "eb8f83c68e8150fdc9612ade8e65e3575b62cf81362862980445ad896bee7ad6",
+      "bytes": 61107
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig02_confirmatory_observation_counts.png": {
+      "sha256": "74fe03f52dfc28045a75bb56f79142ba0680d203686895baf81e9e118e7ee3e6",
+      "bytes": 125094
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig02_confirmatory_observation_counts.svg": {
+      "sha256": "4b247dd8f95098c91d08f7ee408a7472410f9052942ee687aa20a2ebaa24f3c0",
+      "bytes": 79372
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig03_confirmatory_sequence_lengths_and_missingness.png": {
+      "sha256": "c070c5905b3eb2f3a024f0978c08aa13292abaf851d57f5928516977422bf82e",
+      "bytes": 110170
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig03_confirmatory_sequence_lengths_and_missingness.svg": {
+      "sha256": "9cf1b64120691d363dd0b52ab611fe4454bce22d455f6cfe16401366d96aa962",
+      "bytes": 69279
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig04_confirmatory_state_coverage.png": {
+      "sha256": "63f5a8f75a8949df36bfd86d98075689ad17dc4391dec8ee8838b7a775b0f412",
+      "bytes": 117286
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig04_confirmatory_state_coverage.svg": {
+      "sha256": "76ef6108481991b0105d49cea0bc2b7f27a9adac8a8fb655207fbeb33b08c807",
+      "bytes": 70271
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig05_confirmatory_block_coverage.png": {
+      "sha256": "ec0933cb3b2af134e3e9e27202a9af50382d5f5688a5dde60b827037a957fe54",
+      "bytes": 160152
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig05_confirmatory_block_coverage.svg": {
+      "sha256": "ebdac11838de8dce2de5c3cef820f7ea90b600ebbbd300036bc270d1944e908c",
+      "bytes": 90741
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig06_confirmatory_dev_distribution_shift.png": {
+      "sha256": "d2d21bb48a548da403a8af76972218ac4a2afac611b3227c53b52df71f33ec6b",
+      "bytes": 116054
+    },
+    "services/api/model_development/phase7_step2_output/charts/fig06_confirmatory_dev_distribution_shift.svg": {
+      "sha256": "5b99bb85033500aaefbfe93693c50f9c90510bd2c81e0e4fd615a6afbcd0e8fe",
+      "bytes": 67749
+    },
+    "AGRIFUSION_CONFIRMATORY_EXTRACTION_ARTIFACT_MANIFEST.json": {
+      "sha256": "2efc9fe502ec2ad43a1a3d57187ec3ff35e0770b52fdabd1d2dab3291c2acc53",
+      "bytes": 9296
+    }
+  }
+}

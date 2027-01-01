@@ -95,11 +95,17 @@ def process_ndvi(self, job_id: str) -> dict:
             field_geom.bounds, field_geom
         )
 
-        # Historical means for alerts
+        # Historical means for alerts (scoped to this index type)
+        from app.models.tables import RasterLayer
+
         existing_stats = (
             session.execute(
                 select(FieldStat.mean)
-                .where(FieldStat.field_id == job.field_id)
+                .join(RasterLayer, FieldStat.layer_id == RasterLayer.id)
+                .where(
+                    FieldStat.field_id == job.field_id,
+                    RasterLayer.layer_type == index_def.label,
+                )
                 .order_by(FieldStat.date.asc())
             )
             .scalars()

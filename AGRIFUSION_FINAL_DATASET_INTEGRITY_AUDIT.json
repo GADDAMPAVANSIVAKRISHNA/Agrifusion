@@ -1,0 +1,100 @@
+{
+  "audit_version": "6.0.0",
+  "duplicate_fused_uids": 0,
+  "fused_columns": 209,
+  "fused_dataset": "C:\\OpenFarm\\OpenFarm\\services\\api\\data\\features\\stage_10000_fusion_v1.0.0\\agrifusion_fused_10000_v1.0.0.parquet",
+  "fused_rows": 10000,
+  "generated_at_utc": "2026-12-10T18:56:19.129860+00:00",
+  "infinite_numeric_values": 0,
+  "master_rows": 10000,
+  "master_split_counts": {
+    "test": 1500,
+    "train": 7000,
+    "validation": 1500
+  },
+  "nested_subset_counts": {
+    "10k": 10000,
+    "1k": 1000,
+    "5k": 5000
+  },
+  "nested_subsets_verified": true,
+  "predictor_count_final": 126,
+  "predictor_count_step4": 131,
+  "preprocessing_smoke": {
+    "categorical_count": 1,
+    "categorical_encoded_shape": [
+      7000,
+      5
+    ],
+    "categorical_encoder_fitted_rows": 7000,
+    "imputer_fitted_rows": 7000,
+    "median_shape": [
+      7000,
+      125
+    ],
+    "numeric_count": 125,
+    "predictor_count": 126,
+    "robust_shape": [
+      7000,
+      125
+    ],
+    "standard_shape": [
+      7000,
+      125
+    ]
+  },
+  "removed_predictor_justification": {
+    "ls_lst_c_mean": "Replaced by ls_lst_c_usable: 10 suspicious negative LST observations are quarantined.",
+    "s1_rvi_observation_count": "Exact duplicate alias of s1_scene_count_45d.",
+    "s1_vh_observation_count": "Exact duplicate alias of s1_scene_count_45d.",
+    "s1_vv_observation_count": "Exact duplicate alias of s1_scene_count_45d.",
+    "s2_ndvi_observation_count": "Exact duplicate alias of s2_clear_scene_count_45d."
+  },
+  "removed_predictors_step5": [
+    "ls_lst_c_mean",
+    "s1_vh_observation_count",
+    "s1_rvi_observation_count",
+    "s1_vv_observation_count",
+    "s2_ndvi_observation_count"
+  ],
+  "sequence_alignment": {
+    "rows": 10000,
+    "violations": []
+  },
+  "sequence_feature_dimensions": {
+    "landsat": {
+      "feature_dimension": 2,
+      "features": [
+        "lst_c",
+        "ndvi"
+      ],
+      "observations": 9895
+    },
+    "s1": {
+      "feature_dimension": 3,
+      "features": [
+        "vv_db",
+        "vh_db",
+        "rvi"
+      ],
+      "observations": 9903
+    },
+    "s2": {
+      "feature_dimension": 3,
+      "features": [
+        "ndvi",
+        "ndmi",
+        "bsi"
+      ],
+      "observations": 9879
+    }
+  },
+  "sha256": {
+    "fused": "149a4eff4d3ebfb35b09cd9b2022faae5e70aa53b7028230f992ba8c6fae80f6",
+    "master": "12fcbee69f327247e1da848e29da98b418d6eac7cd3bab2ce7b070d2028154de",
+    "sequences": "0132cb4d2db1965c058026ab21fb799db73d3c778ab5ef0ff93ae68ddd46a8fb"
+  },
+  "spatial_image_patches_available": 0,
+  "unique_location_groups": 10000,
+  "unique_sample_ids": 10000
+}

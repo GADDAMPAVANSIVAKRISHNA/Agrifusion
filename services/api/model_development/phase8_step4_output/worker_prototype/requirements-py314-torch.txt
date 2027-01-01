@@ -1,0 +1,15 @@
+# Verified local Python 3.14.5 PyTorch CPU runtime snapshot (Phase 8 Step 4 — NOT globally altered)
+# Python==3.14.5
+numpy==2.5.1
+pandas==3.0.5
+scikit-learn==1.9.0
+scipy==1.18.1
+joblib==1.5.3
+pyarrow==25.0.1
+torch==2.15.0+cpu
+psutil==7.2.2
+# Additional adapter dependencies verified locally:
+# earthengine-api==1.7.53
+# rasterio==1.5.2
+# shapely==2.2.0
+# pydantic==2.13.4

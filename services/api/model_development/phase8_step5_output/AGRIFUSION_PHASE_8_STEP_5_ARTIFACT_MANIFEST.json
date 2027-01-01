@@ -1,0 +1,215 @@
+{
+  "phase": "Phase 8 Step 5",
+  "scope": "offline_reliability_covariate_shift_ood_stability_disagreement_policy_and_calibration_readiness",
+  "private_excluded": true,
+  "caches_excluded": true,
+  "artifact_count": 41,
+  "total_bytes": 2186877,
+  "artifacts": [
+    {
+      "path": "AGRIFUSION_CALIBRATION_POWER_TABLE.csv",
+      "bytes": 738,
+      "sha256": "0b7dad658112a5620ed560c1cefc1f218b472a7df082ab6deabb33ce92579743"
+    },
+    {
+      "path": "AGRIFUSION_CALIBRATION_READINESS_REPORT.md",
+      "bytes": 1670,
+      "sha256": "1320b1d969d534796af0a9d49a5472bb0045bc26fcb4e1629fa25dfe9c77748e"
+    },
+    {
+      "path": "AGRIFUSION_CALIBRATION_READINESS_SPEC.json",
+      "bytes": 1811,
+      "sha256": "88595f54291de5628ecf541fa56aaadf947cfb772d0f975e4a86863a23ffcf8a"
+    },
+    {
+      "path": "AGRIFUSION_COVARIATE_SHIFT_AND_OOD_REPORT.md",
+      "bytes": 3087,
+      "sha256": "771aef79ecfc0a4ea6c33ba9889c6408ecf7b796c82a98a18175cfbf5574f411"
+    },
+    {
+      "path": "AGRIFUSION_COVARIATE_SHIFT_AUDIT.csv",
+      "bytes": 10493,
+      "sha256": "407e899f11e71fee64e7b2578cdb56b20139c6673e3a9eb21beae85780de18f9"
+    },
+    {
+      "path": "AGRIFUSION_CROSS_MODEL_DISAGREEMENT.csv",
+      "bytes": 330,
+      "sha256": "9ad23c9c8db32f083dbd2efdacec957f961c01b669f072c4007ebd588ce37f22"
+    },
+    {
+      "path": "AGRIFUSION_CROSS_MODEL_DISAGREEMENT.json",
+      "bytes": 3019,
+      "sha256": "c50f07e64eb4ba9968ac2631ded7bdd5646034bef32c9b7832c5995992cc4f8c"
+    },
+    {
+      "path": "AGRIFUSION_CROSS_MODEL_DISAGREEMENT_REPORT.md",
+      "bytes": 2008,
+      "sha256": "b3ca4d52507dcd49667436d3cacc0243b44856a95cbd66a66132523a3343d3a8"
+    },
+    {
+      "path": "AGRIFUSION_MODALITY_DROPOUT_SENSITIVITY.csv",
+      "bytes": 4240,
+      "sha256": "0378ef8d041091a11a27cf255fbfddab78c19f716a28e79eefe1da68fc61564b"
+    },
+    {
+      "path": "AGRIFUSION_MODALITY_SHIFT_SUMMARY.csv",
+      "bytes": 312,
+      "sha256": "0a08156ee545ed164a7110527f0c04515752fc41e7c4ae23f7e1b0ba21721732"
+    },
+    {
+      "path": "AGRIFUSION_MODEL_RELIABILITY_PROFILES.json",
+      "bytes": 3043,
+      "sha256": "9d4820501af606fff2576625e2464b1f0bdcc366268f1b978781a3e76a1e7717"
+    },
+    {
+      "path": "AGRIFUSION_MULTIMETHOD_OOD_VALIDATION_1500.csv",
+      "bytes": 870,
+      "sha256": "1f695bb92f84cac743dc0bdc7ad0689daa02f70c8fb6a1cf49286f78aa668fee"
+    },
+    {
+      "path": "AGRIFUSION_PERTURBATION_STABILITY.csv",
+      "bytes": 3619,
+      "sha256": "40ce5942172931e0ac3bf94253ce68d7528cb3526f7ab78f5b35b875a30a56af"
+    },
+    {
+      "path": "AGRIFUSION_PERTURBATION_STABILITY_REPORT.md",
+      "bytes": 5188,
+      "sha256": "f3620dad24b1a9b0af32a56bcc94b647267882bc9d5c40b303b3a9078629ae5b"
+    },
+    {
+      "path": "AGRIFUSION_PHASE_8_STEP_5_UPDATED_GATES.csv",
+      "bytes": 7263,
+      "sha256": "305b642d1b31fbf238661d8fd63a0e074150544a9f67ed88f9da09e1d97408ff"
+    },
+    {
+      "path": "AGRIFUSION_PHASE_8_STEP_6_HANDOVER.md",
+      "bytes": 1062,
+      "sha256": "a2dd2c2a367a276449805abc0a192d3b812015daa5cca691f47f4cbe6182c773"
+    },
+    {
+      "path": "AGRIFUSION_RELIABILITY_CONTRACT_V1.json",
+      "bytes": 1785,
+      "sha256": "af2332077d9ce7ddfdb7dc4895876506124c6bee2c4bf911dcd144d216ff8aef"
+    },
+    {
+      "path": "AGRIFUSION_RELIABILITY_POLICY_AND_SPATIAL_REPORT.md",
+      "bytes": 2977,
+      "sha256": "5eeca5d93e21263de2f033bb1ffc350ee2cd6ad4ec44cef79bedc76e1cf38fbc"
+    },
+    {
+      "path": "AGRIFUSION_RELIABILITY_POLICY_RULES.json",
+      "bytes": 1987,
+      "sha256": "27ced0390284c7b55357d62b7e2092b9b2dded58990335ef54b34cae785bb154"
+    },
+    {
+      "path": "AGRIFUSION_RELIABILITY_TIER_SUMMARY.csv",
+      "bytes": 763,
+      "sha256": "77fc4a0113e0dc4cfecddb51bfa4e8b797bd575f8f9d293c825a1a103b98cef1"
+    },
+    {
+      "path": "AGRIFUSION_SPATIAL_RELIABILITY_STRESS_TEST.csv",
+      "bytes": 760,
+      "sha256": "3887a898d271399ae96a046f84e48c949b60f16cc44f8e7ae9b1c8737024f6d3"
+    },
+    {
+      "path": "AGRIFUSION_TEMPORAL_TRAIN_BASELINE.json",
+      "bytes": 1084,
+      "sha256": "f14a80d9f4ffc1fe1725a185360cd7478e837984685e480792be177df5d4d41e"
+    },
+    {
+      "path": "charts/chart_01_covariate_shift_psi.png",
+      "bytes": 106336,
+      "sha256": "47bd7628c7b280f16437f68279347b9ad5a1686aef179bd056bc5093a967c759"
+    },
+    {
+      "path": "charts/chart_01_covariate_shift_psi.svg",
+      "bytes": 93978,
+      "sha256": "29406fd4377e3e7dbc68b3d24be47bbb911b18fb4367972c29d1eb4b03d80908"
+    },
+    {
+      "path": "charts/chart_02_multimethod_ood_comparison.png",
+      "bytes": 70917,
+      "sha256": "29b766c8e16b1f6427d0703eb64e4ae488acaa9f833be7d6f78394734dfc37fc"
+    },
+    {
+      "path": "charts/chart_02_multimethod_ood_comparison.svg",
+      "bytes": 67524,
+      "sha256": "2429fd487acb4a1b53c995da9aa9ebfa91c5b49446cdc197fb525acaae49369f"
+    },
+    {
+      "path": "charts/chart_03_perturbation_stability.png",
+      "bytes": 79303,
+      "sha256": "206706650d6794ec45e0f563aaca8990d04358b0c30dffd5bfee3ecaeefd0af8"
+    },
+    {
+      "path": "charts/chart_03_perturbation_stability.svg",
+      "bytes": 77373,
+      "sha256": "2439a2c86f7b2373dfd915cb144cd270fb7bdceaceacf603f5b386c26eca351c"
+    },
+    {
+      "path": "charts/chart_04_modality_dropout_sensitivity.png",
+      "bytes": 72374,
+      "sha256": "900b7c6dcf4827d86e2e234b22e1ddb49a45ec6e3a8d958108ea519ba4908dc7"
+    },
+    {
+      "path": "charts/chart_04_modality_dropout_sensitivity.svg",
+      "bytes": 72224,
+      "sha256": "46a59c32f908a980b0e15208b222077c332cd3fb92f584733b67cc4c1987bade"
+    },
+    {
+      "path": "charts/chart_05_reliability_tiers_and_gates.png",
+      "bytes": 86660,
+      "sha256": "e75f543578cc9c6a1b3bf9a93501e846c26e7a6fe4177f76385108560d4f324e"
+    },
+    {
+      "path": "charts/chart_05_reliability_tiers_and_gates.svg",
+      "bytes": 86123,
+      "sha256": "c1cfa0491811fb78d4a1bfe9bbef35c17653218d9d6b2416fb42ed9fca0ae360"
+    },
+    {
+      "path": "charts/chart_06_cross_model_disagreement.png",
+      "bytes": 98928,
+      "sha256": "a5d8e9bf2576aa1c7e08fa4ae535a2945ccdb4971e846be704ab905190c862bd"
+    },
+    {
+      "path": "charts/chart_06_cross_model_disagreement.svg",
+      "bytes": 92074,
+      "sha256": "22196c48cc8b7812244326dad7e7f1d88b567c69c3c4b68ff4955813f020c194"
+    },
+    {
+      "path": "diagrams/diag_01_reliability_assessment_architecture.png",
+      "bytes": 207403,
+      "sha256": "a6675d3559834cc506d59603181333a1143c7bf0e35cc1da512cd24720528460"
+    },
+    {
+      "path": "diagrams/diag_01_reliability_assessment_architecture.svg",
+      "bytes": 155058,
+      "sha256": "14d82c8e3a6b8bf70cd5195411f9300e14cf980290d4d3148dd85d625ab4aed8"
+    },
+    {
+      "path": "logs/phase8_step5_summary.json",
+      "bytes": 1804,
+      "sha256": "0e2fa389307e8023074361db0d21f5242de447d923cbe0c026f2c3366d97ffcf"
+    },
+    {
+      "path": "logs/train_reference_profiles_v1.json",
+      "bytes": 741100,
+      "sha256": "bc1f3a15ef4ba21eb39f7d47ade28e9b0555f13342a36b27f83d9ce856e9780d"
+    },
+    {
+      "path": "PHASE_8_STEP_5_PROGRESS_HANDOVER.md",
+      "bytes": 2052,
+      "sha256": "b6a4c784a1a5c65801c62ac3e6f3a7418d8ef4bc277445610b633ffc65586bd4"
+    },
+    {
+      "path": "PHASE_8_STEP_5_RELIABILITY_REPORT.md",
+      "bytes": 2896,
+      "sha256": "c3a01434a1b4c9be9bb3ba5c688aea9073938ed89b403a45557ba4534e43af55"
+    },
+    {
+      "path": "tests/test_phase8_step5_reliability.py",
+      "bytes": 14641,
+      "sha256": "0676155d7b37da072fb0e9052d98622ae4721cfcf07e608297fd332be5797633"
+    }
+  ]
+}

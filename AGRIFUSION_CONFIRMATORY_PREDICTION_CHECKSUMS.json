@@ -1,0 +1,128 @@
+{
+  "schema_version": "7.4.0",
+  "prediction_freeze_completed_at_utc": "2026-12-19T05:19:51.771955+00:00",
+  "protected_targets_accessed": false,
+  "total_primary_scalar_predictions": 9480,
+  "total_all_scenario_predictions": 33180,
+  "counts_by_scenario": {
+    "primary_inclusive": 9480,
+    "sat_only_day0_excluded_inclusive_wx": 4740,
+    "strict_shifted90_wx_pre_day0_sat": 9480,
+    "strict_truncated89_wx_pre_day0_sat": 9480
+  },
+  "implausible_prediction_counts_primary": 2,
+  "files": {
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S1_ridge_oc_pct_clean__primary_inclusive.parquet": {
+      "sha256": "4784dc9b88af21c662aba5bdc3c58e783db64883d0fd0848eae91e79e542e1f4",
+      "bytes": 24520
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S1_ridge_oc_pct_clean__strict_shifted90_wx_pre_day0_sat.parquet": {
+      "sha256": "77ad9d51125c02c75f562e43350e526e5b962505bb17eee212143857f4d9d45c",
+      "bytes": 24708
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S1_ridge_oc_pct_clean__strict_truncated89_wx_pre_day0_sat.parquet": {
+      "sha256": "f56344014308d4807cc84105980eed75b63687915bec57908bb76f2413737739",
+      "bytes": 24718
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S4_opt_xgboost_ph_clean__primary_inclusive.parquet": {
+      "sha256": "2f3f87062b8b03c672d8c5fcf03a2f797b28f04ad10a250e79856fdc8a66b859",
+      "bytes": 22415
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S4_opt_xgboost_ph_clean__strict_shifted90_wx_pre_day0_sat.parquet": {
+      "sha256": "0c3e7cdfd655c02e0364eb330b66f927043ef029fd74ce615ee0a22c0b671853",
+      "bytes": 22590
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S4_opt_xgboost_ph_clean__strict_truncated89_wx_pre_day0_sat.parquet": {
+      "sha256": "eb814b7657470e2a1c32e983e8d7021cddd778b01f0e315627a02d3d434f5d50",
+      "bytes": 22583
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S5_A10_random_forest_oc_pct_clean__primary_inclusive.parquet": {
+      "sha256": "6d7aba82595a181894c8b766ebd6c5c6f7e3a31b4e1b4ae3440e0c688984e0e6",
+      "bytes": 24286
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S5_A10_random_forest_oc_pct_clean__strict_shifted90_wx_pre_day0_sat.parquet": {
+      "sha256": "de684072f118e670714457edfef1631a52b68a661ad4ee0838b58682d2d549b9",
+      "bytes": 24353
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S5_A10_random_forest_oc_pct_clean__strict_truncated89_wx_pre_day0_sat.parquet": {
+      "sha256": "30912103dfcc550c851825b8b12aefca4eeae63c0b90adb3ed0103f3322dc36a",
+      "bytes": 24363
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D01_oc_pct_clean__primary_inclusive.parquet": {
+      "sha256": "cb7760e9ff66ef1b98c7152d3e26d5a589fd6426387e24371ec088f4f86fdc37",
+      "bytes": 24360
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D01_oc_pct_clean__strict_shifted90_wx_pre_day0_sat.parquet": {
+      "sha256": "fb96524783b646a4bf7ab076919bc54f25c4b5a5b4add74f31e43af043929f2b",
+      "bytes": 24435
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D01_oc_pct_clean__strict_truncated89_wx_pre_day0_sat.parquet": {
+      "sha256": "f7e691d1f3554a7bd370186a0d1c2d35a3914ad5616a070ea0e3cd470f5ebc81",
+      "bytes": 24445
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D01_ph_clean__primary_inclusive.parquet": {
+      "sha256": "0e7bc01821ead69a00a711eed2911116c9a8dc8e795176e3ec1308d0ce2b39ee",
+      "bytes": 24319
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D01_ph_clean__strict_shifted90_wx_pre_day0_sat.parquet": {
+      "sha256": "4f74435ef8475202177a60f8dccade53b2e9ccb128db8bf7097769f0e5690897",
+      "bytes": 24394
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D01_ph_clean__strict_truncated89_wx_pre_day0_sat.parquet": {
+      "sha256": "1ca93c16764e4f70b3d96572b322493199dd019585d04c416c8101cc42e2b0e2",
+      "bytes": 24404
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D05_moddrop15_ph_clean__primary_inclusive.parquet": {
+      "sha256": "cebed71f5d24f3e9251dad8b281a3484e56cad4c28706aaee8da92d0f7e0807e",
+      "bytes": 24423
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D05_moddrop15_ph_clean__sat_only_day0_excluded_inclusive_wx.parquet": {
+      "sha256": "7b368f488ab0fd5e214578aca3f4cb30ddc57d696bb78267d23ed1fa4a8e15fd",
+      "bytes": 24513
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D05_moddrop15_ph_clean__strict_shifted90_wx_pre_day0_sat.parquet": {
+      "sha256": "69aeb40592d7d704e186e188ad847edd28752c187824adbab4f2827333d93eb8",
+      "bytes": 24498
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S6_D05_moddrop15_ph_clean__strict_truncated89_wx_pre_day0_sat.parquet": {
+      "sha256": "cb2796150f8f6d625d1ce0a95a340010f6bc95c2160a59961c8e07a9872e98bb",
+      "bytes": 24508
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S7_M03__primary_inclusive.parquet": {
+      "sha256": "130d563914ff35ed0236cec4a76761b5210472bf58d1ebdb5ed629e4447d7347",
+      "bytes": 33556
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S7_M03__sat_only_day0_excluded_inclusive_wx.parquet": {
+      "sha256": "682140fa72833773b9df27f45a15c0e7db8413a324e62afb8db7c5010a710420",
+      "bytes": 33646
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S7_M03__strict_shifted90_wx_pre_day0_sat.parquet": {
+      "sha256": "e9fcc5ba7446d075370bea167e33dc639e13b2d2e3cdc0197bd6cd831c491929",
+      "bytes": 33631
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S7_M03__strict_truncated89_wx_pre_day0_sat.parquet": {
+      "sha256": "1bfe50fe19b3114f168607af8f5e8ca54360feeafbc1ee13c48c9e69b0a08e1a",
+      "bytes": 33641
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S7_M05__primary_inclusive.parquet": {
+      "sha256": "69774ed7302b1745392d7225d3fb491fa579a630dea5d7e385c4ebc255a50c81",
+      "bytes": 33556
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S7_M05__sat_only_day0_excluded_inclusive_wx.parquet": {
+      "sha256": "c6c1bdd65cb8972d34c2f5263a8bb13fb20641cca03205d66d882d59f0c99370",
+      "bytes": 33646
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S7_M05__strict_shifted90_wx_pre_day0_sat.parquet": {
+      "sha256": "10e891f65e0cf75f712abc3e98303ac1a9fa57bb829f4de22e0f3f88ddb837cb",
+      "bytes": 33631
+    },
+    "services/api/model_development/phase7_step4_output/checkpoints/pred_S7_M05__strict_truncated89_wx_pre_day0_sat.parquet": {
+      "sha256": "d7eff9a29c18f85e67306c3536fa173d225915242d233e8bd27b14cb7d80d1ec",
+      "bytes": 33641
+    },
+    "services/api/model_development/phase7_step4_output/private/AGRIFUSION_CONFIRMATORY_PREDICTIONS.parquet": {
+      "sha256": "0befb94acfe9274319dd387307cf5d503ad3d156f517b7c10f7f619b5878ea02",
+      "bytes": 323223
+    }
+  }
+}

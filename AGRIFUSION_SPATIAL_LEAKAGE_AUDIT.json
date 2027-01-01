@@ -1,0 +1,102 @@
+{
+  "audit_version": "1.0.0",
+  "block_evaluation": {
+    "100": {
+      "test": {
+        "blocks": 71,
+        "records": 1500
+      },
+      "train": {
+        "blocks": 202,
+        "records": 7000
+      },
+      "validation": {
+        "blocks": 72,
+        "records": 1500
+      }
+    },
+    "25": {
+      "test": {
+        "blocks": 809,
+        "records": 1500
+      },
+      "train": {
+        "blocks": 1809,
+        "records": 7000
+      },
+      "validation": {
+        "blocks": 809,
+        "records": 1500
+      }
+    },
+    "50": {
+      "test": {
+        "blocks": 233,
+        "records": 1500
+      },
+      "train": {
+        "blocks": 690,
+        "records": 7000
+      },
+      "validation": {
+        "blocks": 233,
+        "records": 1500
+      }
+    }
+  },
+  "generated_at_utc": "2026-12-10T18:40:26.548074+00:00",
+  "leakage_validation": {
+    "duplicate_sample_ids": 0,
+    "nearest_neighbor_audit": {
+      "train_to_test": {
+        "median_km": 48.48821192588679,
+        "minimum_km": 0.4402848957053507,
+        "near_100m_records": 0,
+        "near_1km_records": 2,
+        "near_30m_records": 0,
+        "near_500m_records": 2,
+        "q25_km": 27.74546277229784,
+        "q75_km": 82.7385045585844
+      },
+      "train_to_validation": {
+        "median_km": 48.87376346172134,
+        "minimum_km": 0.416722594290721,
+        "near_100m_records": 0,
+        "near_1km_records": 5,
+        "near_30m_records": 0,
+        "near_500m_records": 2,
+        "q25_km": 27.550710154225815,
+        "q75_km": 89.84582514369615
+      },
+      "validation_to_test": {
+        "median_km": 31.22985356257965,
+        "minimum_km": 0.9287999922652487,
+        "near_100m_records": 0,
+        "near_1km_records": 4,
+        "near_30m_records": 0,
+        "near_500m_records": 0,
+        "q25_km": 19.976875346189928,
+        "q75_km": 46.20092937492711
+      }
+    },
+    "remaining_risk": "Neighbouring points remain possible across 50 km block boundaries; exact 30 m/100 m neighbour counts are low but not zero context should be evaluated as block-level spatial dependence.",
+    "shared_location_groups": 0,
+    "shared_selected_blocks": 0,
+    "shared_weather_grid_cells": {
+      "train_to_test": 37,
+      "train_to_validation": 49,
+      "validation_to_test": 30
+    },
+    "spatial_exclusion_buffer_km": 0.0,
+    "violations": []
+  },
+  "primary_split": {
+    "ratios": {
+      "test": 0.15,
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "seed": 42,
+    "unit": "EPSG:7755 50km metric block"
+  }
+}

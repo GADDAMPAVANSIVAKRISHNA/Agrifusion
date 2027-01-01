@@ -1,0 +1,331 @@
+{
+  "generated_at_utc": "2026-12-19T08:10:55.117505+00:00",
+  "adapter_version": "1.0.0",
+  "contract_version": "8.2.0-v1",
+  "authorized_dev_rows": {
+    "train": 7000,
+    "validation": 1500,
+    "total": 8500
+  },
+  "test_or_confirmatory_accessed": false,
+  "targets_accessed": false,
+  "fixtures": {
+    "cached_n": 160,
+    "fresh_reserved_n": 20,
+    "disjoint_verified": true,
+    "wx_raw_cache_hits": 160,
+    "sat_dem_cache_hits": 160,
+    "cached_fixture_states_count": 28,
+    "cached_s1_missing": 26,
+    "cached_s2_missing": 27,
+    "cached_ls_missing": 24,
+    "cached_ls_lst_missing": 34,
+    "cached_s2_long_gt32": 15,
+    "cached_s2_short_1to2": 32
+  },
+  "level1_structural": {
+    "passed": true,
+    "total_126": 126,
+    "static_44": 44,
+    "satellite_82": 82
+  },
+  "level2_cached_status_counts": {
+    "CACHED_NUMERICAL_PARITY": 126
+  },
+  "level2_wx_34_pass": 34,
+  "level2_ter_10_pass": 10,
+  "level2_sat_82_pass": 82,
+  "weather_mode_operational_vs_legacy": {
+    "n_paired": 160,
+    "mean_abs_temp_30d_diff_c": 0.0948,
+    "max_abs_temp_30d_diff_c": 0.287
+  },
+  "et0_bias_audit": {
+    "om_table_columns": [
+      "grid_key",
+      "start_date",
+      "end_date",
+      "rows_json",
+      "updated_at"
+    ],
+    "paired_grid_cells": 40,
+    "paired_daily_records_max": 3871,
+    "variable_bias_om_minus_gee": {
+      "et0_fao_mm_per_day": {
+        "n": 3871,
+        "bias_om_minus_gee": 0.4244,
+        "mae": 0.938,
+        "rmse": 1.2119
+      },
+      "temperature_2m_mean_c": {
+        "n": 3871,
+        "bias_om_minus_gee": 0.7688,
+        "mae": 1.6123,
+        "rmse": 2.1813
+      },
+      "precipitation_sum_mm": {
+        "n": 3871,
+        "bias_om_minus_gee": 0.9053,
+        "mae": 2.8995,
+        "rmse": 8.5365
+      },
+      "shortwave_radiation_mj_m2": {
+        "n": 3871,
+        "bias_om_minus_gee": -0.5446,
+        "mae": 2.5837,
+        "rmse": 3.4845
+      },
+      "vpd_kpa": {
+        "n": 3871,
+        "bias_om_minus_gee": -0.1977,
+        "mae": 0.609,
+        "rmse": 0.8407
+      },
+      "relative_humidity_pct": {
+        "n": 3871,
+        "bias_om_minus_gee": 8.814,
+        "mae": 12.7025,
+        "rmse": 16.5303
+      },
+      "wind_speed_max_kmh": {
+        "n": 3871,
+        "bias_om_minus_gee": 3.8969,
+        "mae": 5.8077,
+        "rmse": 7.1332
+      },
+      "soil_moisture_0_7cm": {
+        "n": 3871,
+        "bias_om_minus_gee": 0.0288,
+        "mae": 0.0825,
+        "rmse": 0.1107
+      }
+    },
+    "root_cause_note": "Training weather uses GEE ECMWF/ERA5_LAND/DAILY_AGGR with direct net radiation (surface_net_solar_radiation_sum + surface_net_thermal_radiation_sum) and u2=hypot(u10,v10)*0.748 in FAO-56 Penman-Monteith. Open-Meteo archive returns Open-Meteo's server-side et0_fao_evapotranspiration computed from its own solar/wind formulation and timezone boundaries. Zero arbitrary offset applied."
+  },
+  "level5_temporal_sequences": [
+    {
+      "sensor": "s1",
+      "cap_t_max": 5,
+      "dev_8500_max_raw_len": 5,
+      "dev_8500_truncated_rows": 0,
+      "dev_8500_missing_rows": 78,
+      "fixture_n": 160,
+      "fixture_truncated_rows": 0,
+      "values_match": true,
+      "values_max_abs_diff": 0.0,
+      "channel_mask_exact": true,
+      "pad_mask_exact": true,
+      "time_offsets_exact": true,
+      "avail_mask_exact": true,
+      "lengths_exact": true,
+      "ls_qa_masked_lt_neg5c_adapter": 0,
+      "ls_qa_masked_lt_neg5c_ref": 0
+    },
+    {
+      "sensor": "s2",
+      "cap_t_max": 32,
+      "dev_8500_max_raw_len": 99,
+      "dev_8500_truncated_rows": 62,
+      "dev_8500_missing_rows": 97,
+      "fixture_n": 160,
+      "fixture_truncated_rows": 15,
+      "values_match": true,
+      "values_max_abs_diff": 0.0,
+      "channel_mask_exact": true,
+      "pad_mask_exact": true,
+      "time_offsets_exact": true,
+      "avail_mask_exact": true,
+      "lengths_exact": true,
+      "ls_qa_masked_lt_neg5c_adapter": 0,
+      "ls_qa_masked_lt_neg5c_ref": 0
+    },
+    {
+      "sensor": "ls",
+      "cap_t_max": 24,
+      "dev_8500_max_raw_len": 24,
+      "dev_8500_truncated_rows": 0,
+      "dev_8500_missing_rows": 87,
+      "fixture_n": 160,
+      "fixture_truncated_rows": 0,
+      "values_match": true,
+      "values_max_abs_diff": 0.0,
+      "channel_mask_exact": true,
+      "pad_mask_exact": true,
+      "time_offsets_exact": true,
+      "avail_mask_exact": true,
+      "lengths_exact": true,
+      "ls_qa_masked_lt_neg5c_adapter": 4,
+      "ls_qa_masked_lt_neg5c_ref": 4
+    }
+  ],
+  "level4_py314_preprocessing": [
+    {
+      "model_id": "S6_D01_ph_clean",
+      "tier": "tier_1",
+      "runtime": "python314_torch",
+      "n_samples": 48,
+      "static_shape": "[48, 48]",
+      "seq_shapes": "{}",
+      "dtype": "float32",
+      "static_passed": true,
+      "static_max_abs_diff": 0.0,
+      "seq_passed": true,
+      "seq_max_abs_diff": 0.0,
+      "nan_preserved_count": 0,
+      "model_weights_loaded": false,
+      "checksums_verified_count": 2
+    },
+    {
+      "model_id": "S6_D01_oc_pct_clean",
+      "tier": "tier_1",
+      "runtime": "python314_torch",
+      "n_samples": 48,
+      "static_shape": "[48, 48]",
+      "seq_shapes": "{}",
+      "dtype": "float32",
+      "static_passed": true,
+      "static_max_abs_diff": 0.0,
+      "seq_passed": true,
+      "seq_max_abs_diff": 0.0,
+      "nan_preserved_count": 0,
+      "model_weights_loaded": false,
+      "checksums_verified_count": 2
+    },
+    {
+      "model_id": "S7_M03",
+      "tier": "tier_2",
+      "runtime": "python314_torch",
+      "n_samples": 48,
+      "static_shape": "[48, 48]",
+      "seq_shapes": "{\"s1\": [48, 5, 7], \"s2\": [48, 32, 7], \"ls\": [48, 24, 5]}",
+      "dtype": "float32",
+      "static_passed": true,
+      "static_max_abs_diff": 0.0,
+      "seq_passed": true,
+      "seq_max_abs_diff": 0.0,
+      "nan_preserved_count": 0,
+      "model_weights_loaded": false,
+      "checksums_verified_count": 2
+    },
+    {
+      "model_id": "S7_M05",
+      "tier": "tier_2",
+      "runtime": "python314_torch",
+      "n_samples": 48,
+      "static_shape": "[48, 48]",
+      "seq_shapes": "{\"s1\": [48, 5, 7], \"s2\": [48, 32, 7], \"ls\": [48, 24, 5]}",
+      "dtype": "float32",
+      "static_passed": true,
+      "static_max_abs_diff": 0.0,
+      "seq_passed": true,
+      "seq_max_abs_diff": 0.0,
+      "nan_preserved_count": 0,
+      "model_weights_loaded": false,
+      "checksums_verified_count": 2
+    },
+    {
+      "model_id": "S6_D05_moddrop15_ph_clean",
+      "tier": "tier_2",
+      "runtime": "python314_torch",
+      "n_samples": 48,
+      "static_shape": "[48, 48]",
+      "seq_shapes": "{\"s1\": [48, 5, 7], \"s2\": [48, 32, 7], \"ls\": [48, 24, 5]}",
+      "dtype": "float32",
+      "static_passed": true,
+      "static_max_abs_diff": 0.0,
+      "seq_passed": true,
+      "seq_max_abs_diff": 0.0,
+      "nan_preserved_count": 0,
+      "model_weights_loaded": false,
+      "checksums_verified_count": 2
+    }
+  ],
+  "missing_modality_scenarios_observed_in_160": {
+    "missing_sentinel1": 26,
+    "partially_valid_temporal_sequences": 39,
+    "missing_sentinel2": 27,
+    "missing_landsat": 24,
+    "missing_all_satellite_modalities": 4,
+    "missing_thermal_data": 10
+  },
+  "ood_validation_summary": {
+    "train_envelope_rows": 7000,
+    "val_rows_screened": 1500,
+    "val_flagged_any_ood": 151,
+    "val_flagged_pct": 10.07,
+    "flag_counts": {
+      "EXTREME_Z_GT_5": 137,
+      "OUTSIDE_TRAIN_ENVELOPE": 22,
+      "EXCESSIVE_MISSINGNESS": 3
+    },
+    "val_max_abs_z_median": 2.627,
+    "val_max_abs_z_p95": 6.142,
+    "threshold_status": "provisional_dev_derived_not_calibrated_confidence"
+  },
+  "resources_py314_offline": {
+    "total_runtime_s": 10.965,
+    "cached_160_recon_s": 5.556,
+    "seq_pack_160_s": 0.129,
+    "py314_prep_5models_48rows_s": 0.59,
+    "recon_tracemalloc_peak_mb": 3.74,
+    "rss_start_mb": 336.98,
+    "rss_end_mb": 574.29,
+    "rss_delta_mb": 237.31,
+    "model_weights_loaded": false,
+    "existing_cache_sizes_mb": {
+      "era5_sqlite_mb": 339.25,
+      "sat_dem_sqlite_mb": 90.44,
+      "om_sqlite_mb": 34.21
+    },
+    "adapter_cache_smoke_stats": {
+      "smoke": 1
+    }
+  },
+  "predeclared_tolerances": {
+    "weather_cached_raw": {
+      "atol": 0.01,
+      "rtol": 0.0001,
+      "rationale": "Stored wx rounding: mean 3dp, sum 2dp, diff 6dp"
+    },
+    "weather_fresh_gee": {
+      "atol": 0.01,
+      "rtol": 0.0001,
+      "rationale": "ERA5-Land daily aggregate deterministic server-side"
+    },
+    "terrain_cached_or_fresh": {
+      "atol": 0.01,
+      "rtol": 0.0001,
+      "rationale": "DEM/MERIT rounding: elev/slope/tri/tpi/twi 2dp, aspect 1dp, north/east/curv 3dp"
+    },
+    "sentinel1_formula_or_fresh": {
+      "atol": 0.001,
+      "rtol": 0.0001,
+      "rationale": "S1 dB/ratios/RVI rounded 4dp (temporal summaries 6dp)"
+    },
+    "sentinel2_formula_or_fresh": {
+      "atol": 0.001,
+      "rtol": 0.0001,
+      "rationale": "S2 SR 5dp, indices 4dp (temporal summaries 6dp)"
+    },
+    "landsat_formula_or_fresh": {
+      "atol": 0.001,
+      "rtol": 0.0001,
+      "rationale": "LS SR 5dp, LST 3dp, indices 4dp (temporal summaries 6dp)"
+    },
+    "preprocessed_float32": {
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "rationale": "Exact sklearn/numpy float32 transform parity"
+    },
+    "preprocessed_float64": {
+      "atol": 1e-12,
+      "rtol": 1e-10,
+      "rationale": "Exact sklearn/numpy float64 transform parity"
+    },
+    "sequence_float32": {
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "rationale": "Exact sequence packing, masks, offsets, normalization"
+    }
+  }
+}

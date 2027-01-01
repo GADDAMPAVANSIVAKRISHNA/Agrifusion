@@ -1,0 +1,949 @@
+sample_uid,state_name,district_name,spatial_block_50km_id,modality_combination,missing_modality_count,missing_raw_126_count,missing_raw_44_count,complete_126_predictors,complete_44_predictors,is_offshore_ocean_point,ood_125_range_exceed_count,ood_max_abs_z_125,cohort_B_complete_5mod,cohort_C_geovalid_land
+shc_slusi_gps:10_201_shc_2023-24.122,Bihar,Katihar,ind7755_50km_97_82,Complete_All_5,0,0,0,True,True,False,0,1.433,True,True
+shc_slusi_gps:10_220_shc_2023-24.242,Bihar,Sheohar,ind7755_50km_92_88,Complete_All_5,0,0,0,True,True,False,0,3.813,True,True
+shc_slusi_gps:10_220_shc_2023-24.464,Bihar,Sheohar,ind7755_50km_92_88,Complete_All_5,0,0,0,True,True,False,0,5.209,True,True
+shc_slusi_gps:10_220_shc_2023-24.465,Bihar,Sheohar,ind7755_50km_94_88,Complete_All_5,0,0,0,True,True,False,0,6.382,True,True
+shc_slusi_gps:11_741_shc_2023-24.2277,Sikkim,Pakyong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.063,True,True
+shc_slusi_gps:12_230_shc_2023-24.10,Arunachal Pradesh,Dibang Valley,ind7755_50km_110_92,Complete_All_5,0,0,0,True,True,False,0,3.39,True,True
+shc_slusi_gps:12_230_shc_2023-24.11,Arunachal Pradesh,Dibang Valley,ind7755_50km_110_92,Complete_All_5,0,0,0,True,True,False,0,3.272,True,True
+shc_slusi_gps:12_242_shc_2023-24.74,Arunachal Pradesh,West Kameng,ind7755_50km_103_87,Complete_All_5,0,0,0,True,True,False,0,6.251,True,True
+shc_slusi_gps:12_628_shc_2023-24.35,Arunachal Pradesh,Anjaw,ind7755_50km_112_91,Complete_All_5,0,0,0,True,True,False,0,3.624,True,True
+shc_slusi_gps:12_628_shc_2023-24.4,Arunachal Pradesh,Anjaw,ind7755_50km_112_91,Complete_All_5,0,0,0,True,True,False,0,5.272,True,True
+shc_slusi_gps:15_267_shc_2023-24.100,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.106,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,4.038,True,True
+shc_slusi_gps:15_267_shc_2023-24.107,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.151,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,4.032,True,True
+shc_slusi_gps:15_267_shc_2023-24.152,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.875,True,True
+shc_slusi_gps:15_267_shc_2023-24.17,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.629,True,True
+shc_slusi_gps:15_267_shc_2023-24.190,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.191,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,3.831,True,True
+shc_slusi_gps:15_267_shc_2023-24.193,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.194,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.20,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,3.193,True,True
+shc_slusi_gps:15_267_shc_2023-24.227,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.629,True,True
+shc_slusi_gps:15_267_shc_2023-24.229,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.629,True,True
+shc_slusi_gps:15_267_shc_2023-24.28,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.311,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.629,True,True
+shc_slusi_gps:15_267_shc_2023-24.312,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.629,True,True
+shc_slusi_gps:15_267_shc_2023-24.313,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,3.044,True,True
+shc_slusi_gps:15_267_shc_2023-24.314,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.629,True,True
+shc_slusi_gps:15_267_shc_2023-24.344,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.346,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,3.848,True,True
+shc_slusi_gps:15_267_shc_2023-24.395,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.816,True,True
+shc_slusi_gps:15_267_shc_2023-24.412,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.416,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.629,True,True
+shc_slusi_gps:15_267_shc_2023-24.42,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.471,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.629,True,True
+shc_slusi_gps:15_267_shc_2023-24.480,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:15_267_shc_2023-24.7,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,4.055,True,True
+shc_slusi_gps:15_267_shc_2023-24.99,Mizoram,Siaha,ind7755_50km_106_76,Complete_All_5,0,0,0,True,True,False,0,2.61,True,True
+shc_slusi_gps:17_277_shc_2023-24.1022,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.814,True,True
+shc_slusi_gps:17_277_shc_2023-24.1027,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.283,True,True
+shc_slusi_gps:17_277_shc_2023-24.1036,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,8.169,True,True
+shc_slusi_gps:17_277_shc_2023-24.1041,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.261,True,True
+shc_slusi_gps:17_277_shc_2023-24.1042,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.784,True,True
+shc_slusi_gps:17_277_shc_2023-24.1044,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.036,True,True
+shc_slusi_gps:17_277_shc_2023-24.1049,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,4.366,True,True
+shc_slusi_gps:17_277_shc_2023-24.1050,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.808,True,True
+shc_slusi_gps:17_277_shc_2023-24.1056,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.727,True,True
+shc_slusi_gps:17_277_shc_2023-24.1061,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:17_277_shc_2023-24.1067,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.975,True,True
+shc_slusi_gps:17_277_shc_2023-24.1071,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.656,True,True
+shc_slusi_gps:17_277_shc_2023-24.1073,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.484,True,True
+shc_slusi_gps:17_277_shc_2023-24.1074,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.942,True,True
+shc_slusi_gps:17_277_shc_2023-24.1076,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.408,True,True
+shc_slusi_gps:17_277_shc_2023-24.1081,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,5.125,True,True
+shc_slusi_gps:17_277_shc_2023-24.1092,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.769,True,True
+shc_slusi_gps:17_277_shc_2023-24.1096,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.491,True,True
+shc_slusi_gps:17_277_shc_2023-24.1102,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.005,True,True
+shc_slusi_gps:17_277_shc_2023-24.1113,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.326,True,True
+shc_slusi_gps:17_277_shc_2023-24.1120,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.95,True,True
+shc_slusi_gps:17_277_shc_2023-24.1129,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.867,True,True
+shc_slusi_gps:17_277_shc_2023-24.1132,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.49,True,True
+shc_slusi_gps:17_277_shc_2023-24.1136,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.838,True,True
+shc_slusi_gps:17_277_shc_2023-24.1137,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.932,True,True
+shc_slusi_gps:17_277_shc_2023-24.1141,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.367,True,True
+shc_slusi_gps:17_277_shc_2023-24.1147,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.819,True,True
+shc_slusi_gps:17_277_shc_2023-24.128,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.85,True,True
+shc_slusi_gps:17_277_shc_2023-24.13,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.541,True,True
+shc_slusi_gps:17_277_shc_2023-24.131,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.555,True,True
+shc_slusi_gps:17_277_shc_2023-24.133,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.811,True,True
+shc_slusi_gps:17_277_shc_2023-24.140,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.157,True,True
+shc_slusi_gps:17_277_shc_2023-24.144,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.653,True,True
+shc_slusi_gps:17_277_shc_2023-24.20,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,6.233,True,True
+shc_slusi_gps:17_277_shc_2023-24.249,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.575,True,True
+shc_slusi_gps:17_277_shc_2023-24.250,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.787,True,True
+shc_slusi_gps:17_277_shc_2023-24.259,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.71,True,True
+shc_slusi_gps:17_277_shc_2023-24.260,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,6.292,True,True
+shc_slusi_gps:17_277_shc_2023-24.261,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.037,True,True
+shc_slusi_gps:17_277_shc_2023-24.262,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.984,True,True
+shc_slusi_gps:17_277_shc_2023-24.263,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.839,True,True
+shc_slusi_gps:17_277_shc_2023-24.269,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.865,True,True
+shc_slusi_gps:17_277_shc_2023-24.27,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.057,True,True
+shc_slusi_gps:17_277_shc_2023-24.270,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,5.757,True,True
+shc_slusi_gps:17_277_shc_2023-24.271,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.019,True,True
+shc_slusi_gps:17_277_shc_2023-24.272,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.88,True,True
+shc_slusi_gps:17_277_shc_2023-24.273,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.808,True,True
+shc_slusi_gps:17_277_shc_2023-24.282,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.631,True,True
+shc_slusi_gps:17_277_shc_2023-24.283,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.723,True,True
+shc_slusi_gps:17_277_shc_2023-24.284,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.733,True,True
+shc_slusi_gps:17_277_shc_2023-24.285,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.635,True,True
+shc_slusi_gps:17_277_shc_2023-24.286,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.305,True,True
+shc_slusi_gps:17_277_shc_2023-24.287,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.537,True,True
+shc_slusi_gps:17_277_shc_2023-24.288,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.488,True,True
+shc_slusi_gps:17_277_shc_2023-24.289,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.595,True,True
+shc_slusi_gps:17_277_shc_2023-24.297,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.159,True,True
+shc_slusi_gps:17_277_shc_2023-24.325,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.651,True,True
+shc_slusi_gps:17_277_shc_2023-24.326,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.29,True,True
+shc_slusi_gps:17_277_shc_2023-24.328,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.918,True,True
+shc_slusi_gps:17_277_shc_2023-24.329,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.729,True,True
+shc_slusi_gps:17_277_shc_2023-24.34,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.985,True,True
+shc_slusi_gps:17_277_shc_2023-24.4,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.76,True,True
+shc_slusi_gps:17_277_shc_2023-24.41,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.727,True,True
+shc_slusi_gps:17_277_shc_2023-24.44,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.821,True,True
+shc_slusi_gps:17_277_shc_2023-24.445,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.662,True,True
+shc_slusi_gps:17_277_shc_2023-24.446,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,5.128,True,True
+shc_slusi_gps:17_277_shc_2023-24.447,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.839,True,True
+shc_slusi_gps:17_277_shc_2023-24.46,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.818,True,True
+shc_slusi_gps:17_277_shc_2023-24.460,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,6.221,True,True
+shc_slusi_gps:17_277_shc_2023-24.469,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.951,True,True
+shc_slusi_gps:17_277_shc_2023-24.471,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.893,True,True
+shc_slusi_gps:17_277_shc_2023-24.472,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.615,True,True
+shc_slusi_gps:17_277_shc_2023-24.473,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.47,True,True
+shc_slusi_gps:17_277_shc_2023-24.474,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,5.351,True,True
+shc_slusi_gps:17_277_shc_2023-24.475,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.799,True,True
+shc_slusi_gps:17_277_shc_2023-24.480,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.56,True,True
+shc_slusi_gps:17_277_shc_2023-24.481,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.013,True,True
+shc_slusi_gps:17_277_shc_2023-24.482,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.727,True,True
+shc_slusi_gps:17_277_shc_2023-24.483,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.709,True,True
+shc_slusi_gps:17_277_shc_2023-24.484,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.849,True,True
+shc_slusi_gps:17_277_shc_2023-24.485,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.424,True,True
+shc_slusi_gps:17_277_shc_2023-24.486,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.312,True,True
+shc_slusi_gps:17_277_shc_2023-24.487,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.009,True,True
+shc_slusi_gps:17_277_shc_2023-24.498,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.159,True,True
+shc_slusi_gps:17_277_shc_2023-24.499,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.159,True,True
+shc_slusi_gps:17_277_shc_2023-24.52,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.256,True,True
+shc_slusi_gps:17_277_shc_2023-24.523,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.042,True,True
+shc_slusi_gps:17_277_shc_2023-24.524,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.757,True,True
+shc_slusi_gps:17_277_shc_2023-24.525,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.331,True,True
+shc_slusi_gps:17_277_shc_2023-24.526,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.885,True,True
+shc_slusi_gps:17_277_shc_2023-24.527,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.658,True,True
+shc_slusi_gps:17_277_shc_2023-24.528,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.408,True,True
+shc_slusi_gps:17_277_shc_2023-24.58,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.451,True,True
+shc_slusi_gps:17_277_shc_2023-24.633,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.352,True,True
+shc_slusi_gps:17_277_shc_2023-24.636,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.032,True,True
+shc_slusi_gps:17_277_shc_2023-24.637,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.034,True,True
+shc_slusi_gps:17_277_shc_2023-24.650,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.157,True,True
+shc_slusi_gps:17_277_shc_2023-24.654,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,4.366,True,True
+shc_slusi_gps:17_277_shc_2023-24.655,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.699,True,True
+shc_slusi_gps:17_277_shc_2023-24.656,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.876,True,True
+shc_slusi_gps:17_277_shc_2023-24.659,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,5.029,True,True
+shc_slusi_gps:17_277_shc_2023-24.660,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.45,True,True
+shc_slusi_gps:17_277_shc_2023-24.661,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.426,True,True
+shc_slusi_gps:17_277_shc_2023-24.662,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.601,True,True
+shc_slusi_gps:17_277_shc_2023-24.663,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.053,True,True
+shc_slusi_gps:17_277_shc_2023-24.664,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.608,True,True
+shc_slusi_gps:17_277_shc_2023-24.665,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.587,True,True
+shc_slusi_gps:17_277_shc_2023-24.666,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.847,True,True
+shc_slusi_gps:17_277_shc_2023-24.667,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.601,True,True
+shc_slusi_gps:17_277_shc_2023-24.674,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.159,True,True
+shc_slusi_gps:17_277_shc_2023-24.675,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.159,True,True
+shc_slusi_gps:17_277_shc_2023-24.683,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.727,True,True
+shc_slusi_gps:17_277_shc_2023-24.687,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.232,True,True
+shc_slusi_gps:17_277_shc_2023-24.703,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.357,True,True
+shc_slusi_gps:17_277_shc_2023-24.704,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.897,True,True
+shc_slusi_gps:17_277_shc_2023-24.705,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.774,True,True
+shc_slusi_gps:17_277_shc_2023-24.707,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.521,True,True
+shc_slusi_gps:17_277_shc_2023-24.708,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,5.212,True,True
+shc_slusi_gps:17_277_shc_2023-24.709,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.368,True,True
+shc_slusi_gps:17_277_shc_2023-24.76,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.931,True,True
+shc_slusi_gps:17_277_shc_2023-24.79,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.449,True,True
+shc_slusi_gps:17_277_shc_2023-24.81,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,6.256,True,True
+shc_slusi_gps:17_277_shc_2023-24.82,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.76,True,True
+shc_slusi_gps:17_277_shc_2023-24.832,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.734,True,True
+shc_slusi_gps:17_277_shc_2023-24.841,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.177,True,True
+shc_slusi_gps:17_277_shc_2023-24.844,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.449,True,True
+shc_slusi_gps:17_277_shc_2023-24.845,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.727,True,True
+shc_slusi_gps:17_277_shc_2023-24.847,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.811,True,True
+shc_slusi_gps:17_277_shc_2023-24.848,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,6.016,True,True
+shc_slusi_gps:17_277_shc_2023-24.849,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.021,True,True
+shc_slusi_gps:17_277_shc_2023-24.850,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.093,True,True
+shc_slusi_gps:17_277_shc_2023-24.851,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.221,True,True
+shc_slusi_gps:17_277_shc_2023-24.852,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.314,True,True
+shc_slusi_gps:17_277_shc_2023-24.857,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.969,True,True
+shc_slusi_gps:17_277_shc_2023-24.858,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,6.998,True,True
+shc_slusi_gps:17_277_shc_2023-24.859,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,5.27,True,True
+shc_slusi_gps:17_277_shc_2023-24.860,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.26,True,True
+shc_slusi_gps:17_277_shc_2023-24.861,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.689,True,True
+shc_slusi_gps:17_277_shc_2023-24.864,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.808,True,True
+shc_slusi_gps:17_277_shc_2023-24.865,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.775,True,True
+shc_slusi_gps:17_277_shc_2023-24.866,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.463,True,True
+shc_slusi_gps:17_277_shc_2023-24.867,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.414,True,True
+shc_slusi_gps:17_277_shc_2023-24.868,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.634,True,True
+shc_slusi_gps:17_277_shc_2023-24.869,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.373,True,True
+shc_slusi_gps:17_277_shc_2023-24.870,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.012,True,True
+shc_slusi_gps:17_277_shc_2023-24.871,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.079,True,True
+shc_slusi_gps:17_277_shc_2023-24.877,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.159,True,True
+shc_slusi_gps:17_277_shc_2023-24.900,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.333,True,True
+shc_slusi_gps:17_277_shc_2023-24.901,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.066,True,True
+shc_slusi_gps:17_277_shc_2023-24.906,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.882,True,True
+shc_slusi_gps:17_277_shc_2023-24.911,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.474,True,True
+shc_slusi_gps:17_277_shc_2023-24.914,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.899,True,True
+shc_slusi_gps:17_277_shc_2023-24.920,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.134,True,True
+shc_slusi_gps:17_277_shc_2023-24.93,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.774,True,True
+shc_slusi_gps:17_277_shc_2023-24.932,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.537,True,True
+shc_slusi_gps:17_277_shc_2023-24.935,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.889,True,True
+shc_slusi_gps:17_277_shc_2023-24.939,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.892,True,True
+shc_slusi_gps:17_277_shc_2023-24.945,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.481,True,True
+shc_slusi_gps:17_277_shc_2023-24.957,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,2.047,True,True
+shc_slusi_gps:17_277_shc_2023-24.97,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:17_277_shc_2023-24.974,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.843,True,True
+shc_slusi_gps:17_277_shc_2023-24.977,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.876,True,True
+shc_slusi_gps:17_277_shc_2023-24.98,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,4.142,True,True
+shc_slusi_gps:17_277_shc_2023-24.980,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.471,True,True
+shc_slusi_gps:17_277_shc_2023-24.984,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,3.879,True,True
+shc_slusi_gps:17_277_shc_2023-24.990,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.672,True,True
+shc_slusi_gps:17_277_shc_2023-24.994,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,2,0,False,True,False,0,3.159,True,True
+shc_slusi_gps:17_277_shc_2023-24.998,Meghalaya,South Garo Hills,ind7755_50km_101_83,Complete_All_5,0,0,0,True,True,False,0,1.875,True,True
+shc_slusi_gps:18_617_shc_2023-24.1369,Assam,Udalguri,ind7755_50km_103_87,Complete_All_5,0,0,0,True,True,False,0,6.907,True,True
+shc_slusi_gps:18_617_shc_2023-24.1402,Assam,Udalguri,ind7755_50km_103_87,Complete_All_5,0,0,0,True,True,False,0,6.907,True,True
+shc_slusi_gps:18_617_shc_2023-24.310,Assam,Udalguri,ind7755_50km_103_87,Complete_All_5,0,0,0,True,True,False,0,6.907,True,True
+shc_slusi_gps:18_617_shc_2023-24.384,Assam,Udalguri,ind7755_50km_103_87,Complete_All_5,0,0,0,True,True,False,0,6.907,True,True
+shc_slusi_gps:18_617_shc_2023-24.869,Assam,Udalguri,ind7755_50km_103_87,Complete_All_5,0,0,0,True,True,False,0,6.907,True,True
+shc_slusi_gps:19_303_shc_2023-24.11155,West Bengal,North 24 Parganas,ind7755_50km_98_78,Complete_All_5,0,0,0,True,True,False,0,7.468,True,True
+shc_slusi_gps:19_303_shc_2023-24.11336,West Bengal,North 24 Parganas,ind7755_50km_98_78,Complete_All_5,0,0,0,True,True,False,0,5.166,True,True
+shc_slusi_gps:19_303_shc_2023-24.11337,West Bengal,North 24 Parganas,ind7755_50km_98_78,Complete_All_5,0,0,0,True,True,False,0,4.171,True,True
+shc_slusi_gps:19_303_shc_2023-24.3813,West Bengal,North 24 Parganas,ind7755_50km_98_78,Complete_All_5,0,0,0,True,True,False,0,2.504,True,True
+shc_slusi_gps:19_303_shc_2023-24.7144,West Bengal,North 24 Parganas,ind7755_50km_98_78,Complete_All_5,0,0,0,True,True,False,0,2.704,True,True
+shc_slusi_gps:19_303_shc_2023-24.9192,West Bengal,North 24 Parganas,ind7755_50km_100_76,Complete_All_5,0,0,0,True,True,False,0,1.953,True,True
+shc_slusi_gps:19_316_shc_2023-24.5452,West Bengal,Malda,ind7755_50km_97_84,Complete_All_5,0,0,0,True,True,False,0,1.637,True,True
+shc_slusi_gps:19_320_shc_2023-24.6295,West Bengal,Nadia,ind7755_50km_98_80,Complete_All_5,0,0,0,True,True,False,0,3.243,True,True
+shc_slusi_gps:19_702_shc_2023-24.107,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.217,True,True
+shc_slusi_gps:19_702_shc_2023-24.1338,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.595,True,True
+shc_slusi_gps:19_702_shc_2023-24.1365,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,2,19.846,True,True
+shc_slusi_gps:19_702_shc_2023-24.1367,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,1,19.78,True,True
+shc_slusi_gps:19_702_shc_2023-24.1368,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,9.484,True,True
+shc_slusi_gps:19_702_shc_2023-24.1371,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,2.133,True,True
+shc_slusi_gps:19_702_shc_2023-24.1372,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,3,19.884,True,True
+shc_slusi_gps:19_702_shc_2023-24.1375,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,1,19.678,True,True
+shc_slusi_gps:19_702_shc_2023-24.1380,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.412,True,True
+shc_slusi_gps:19_702_shc_2023-24.1384,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.283,True,True
+shc_slusi_gps:19_702_shc_2023-24.1385,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.265,True,True
+shc_slusi_gps:19_702_shc_2023-24.1386,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,1,19.185,True,True
+shc_slusi_gps:19_702_shc_2023-24.1388,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.197,True,True
+shc_slusi_gps:19_702_shc_2023-24.1389,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.771,True,True
+shc_slusi_gps:19_702_shc_2023-24.1390,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.943,True,True
+shc_slusi_gps:19_702_shc_2023-24.1392,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.401,True,True
+shc_slusi_gps:19_702_shc_2023-24.1395,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.147,True,True
+shc_slusi_gps:19_702_shc_2023-24.1407,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.868,True,True
+shc_slusi_gps:19_702_shc_2023-24.1482,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.283,True,True
+shc_slusi_gps:19_702_shc_2023-24.160,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.497,True,True
+shc_slusi_gps:19_702_shc_2023-24.193,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.372,True,True
+shc_slusi_gps:19_702_shc_2023-24.1986,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.396,True,True
+shc_slusi_gps:19_702_shc_2023-24.1987,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.331,True,True
+shc_slusi_gps:19_702_shc_2023-24.1988,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.399,True,True
+shc_slusi_gps:19_702_shc_2023-24.1989,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.256,True,True
+shc_slusi_gps:19_702_shc_2023-24.1990,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,9.094,True,True
+shc_slusi_gps:19_702_shc_2023-24.1991,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.144,True,True
+shc_slusi_gps:19_702_shc_2023-24.1997,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.41,True,True
+shc_slusi_gps:19_702_shc_2023-24.2000,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.276,True,True
+shc_slusi_gps:19_702_shc_2023-24.2002,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.201,True,True
+shc_slusi_gps:19_702_shc_2023-24.2003,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.576,True,True
+shc_slusi_gps:19_702_shc_2023-24.2004,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.005,True,True
+shc_slusi_gps:19_702_shc_2023-24.2005,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.484,True,True
+shc_slusi_gps:19_702_shc_2023-24.2020,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.497,True,True
+shc_slusi_gps:19_702_shc_2023-24.208,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,10.926,True,True
+shc_slusi_gps:19_702_shc_2023-24.2309,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,1,19.616,True,True
+shc_slusi_gps:19_702_shc_2023-24.2310,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.368,True,True
+shc_slusi_gps:19_702_shc_2023-24.2311,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.327,True,True
+shc_slusi_gps:19_702_shc_2023-24.2312,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.309,True,True
+shc_slusi_gps:19_702_shc_2023-24.2315,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.492,True,True
+shc_slusi_gps:19_702_shc_2023-24.2316,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.713,True,True
+shc_slusi_gps:19_702_shc_2023-24.2318,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,2.353,True,True
+shc_slusi_gps:19_702_shc_2023-24.2321,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.325,True,True
+shc_slusi_gps:19_702_shc_2023-24.2325,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.554,True,True
+shc_slusi_gps:19_702_shc_2023-24.2327,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.337,True,True
+shc_slusi_gps:19_702_shc_2023-24.2329,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.201,True,True
+shc_slusi_gps:19_702_shc_2023-24.2330,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.2332,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.2334,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.494,True,True
+shc_slusi_gps:19_702_shc_2023-24.2335,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.161,True,True
+shc_slusi_gps:19_702_shc_2023-24.2352,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.924,True,True
+shc_slusi_gps:19_702_shc_2023-24.2354,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.114,True,True
+shc_slusi_gps:19_702_shc_2023-24.2470,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.324,True,True
+shc_slusi_gps:19_702_shc_2023-24.2497,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.843,True,True
+shc_slusi_gps:19_702_shc_2023-24.2507,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.245,True,True
+shc_slusi_gps:19_702_shc_2023-24.253,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,9.004,True,True
+shc_slusi_gps:19_702_shc_2023-24.2577,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.182,True,True
+shc_slusi_gps:19_702_shc_2023-24.2580,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.299,True,True
+shc_slusi_gps:19_702_shc_2023-24.260,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,1,19.701,True,True
+shc_slusi_gps:19_702_shc_2023-24.2606,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.605,True,True
+shc_slusi_gps:19_702_shc_2023-24.2680,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,1,19.741,True,True
+shc_slusi_gps:19_702_shc_2023-24.2706,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.781,True,True
+shc_slusi_gps:19_702_shc_2023-24.2719,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.303,True,True
+shc_slusi_gps:19_702_shc_2023-24.2727,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.567,True,True
+shc_slusi_gps:19_702_shc_2023-24.2765,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.845,True,True
+shc_slusi_gps:19_702_shc_2023-24.2779,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,1,19.094,True,True
+shc_slusi_gps:19_702_shc_2023-24.2785,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.26,True,True
+shc_slusi_gps:19_702_shc_2023-24.2842,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.54,True,True
+shc_slusi_gps:19_702_shc_2023-24.2898,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,2.82,True,True
+shc_slusi_gps:19_702_shc_2023-24.2904,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.017,True,True
+shc_slusi_gps:19_702_shc_2023-24.2947,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.618,True,True
+shc_slusi_gps:19_702_shc_2023-24.2956,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.2957,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.2959,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.2966,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.67,True,True
+shc_slusi_gps:19_702_shc_2023-24.2967,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.301,True,True
+shc_slusi_gps:19_702_shc_2023-24.2975,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.2976,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.2977,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.2978,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.299,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.358,True,True
+shc_slusi_gps:19_702_shc_2023-24.316,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,2.967,True,True
+shc_slusi_gps:19_702_shc_2023-24.340,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.4,True,True
+shc_slusi_gps:19_702_shc_2023-24.37,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.115,True,True
+shc_slusi_gps:19_702_shc_2023-24.411,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.209,True,True
+shc_slusi_gps:19_702_shc_2023-24.442,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.599,True,True
+shc_slusi_gps:19_702_shc_2023-24.454,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,3,20.081,True,True
+shc_slusi_gps:19_702_shc_2023-24.51,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.892,True,True
+shc_slusi_gps:19_702_shc_2023-24.58,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,2.976,True,True
+shc_slusi_gps:19_702_shc_2023-24.70,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.86,True,True
+shc_slusi_gps:19_702_shc_2023-24.820,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.606,True,True
+shc_slusi_gps:19_702_shc_2023-24.822,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.737,True,True
+shc_slusi_gps:19_702_shc_2023-24.840,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.642,True,True
+shc_slusi_gps:19_702_shc_2023-24.842,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.574,True,True
+shc_slusi_gps:19_702_shc_2023-24.843,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,5.431,True,True
+shc_slusi_gps:19_702_shc_2023-24.844,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.121,True,True
+shc_slusi_gps:19_702_shc_2023-24.845,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,2.686,True,True
+shc_slusi_gps:19_702_shc_2023-24.846,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,2.842,True,True
+shc_slusi_gps:19_702_shc_2023-24.855,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.307,True,True
+shc_slusi_gps:19_702_shc_2023-24.856,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,1,19.168,True,True
+shc_slusi_gps:19_702_shc_2023-24.857,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.324,True,True
+shc_slusi_gps:19_702_shc_2023-24.859,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.217,True,True
+shc_slusi_gps:19_702_shc_2023-24.860,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,19.172,True,True
+shc_slusi_gps:19_702_shc_2023-24.864,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.865,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.866,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.867,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.868,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,8.581,True,True
+shc_slusi_gps:19_702_shc_2023-24.872,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.953,True,True
+shc_slusi_gps:19_702_shc_2023-24.875,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,7.073,True,True
+shc_slusi_gps:19_702_shc_2023-24.88,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.88,True,True
+shc_slusi_gps:19_702_shc_2023-24.880,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,3.769,True,True
+shc_slusi_gps:19_702_shc_2023-24.884,West Bengal,Kalimpong,ind7755_50km_97_87,Complete_All_5,0,0,0,True,True,False,0,4.868,True,True
+shc_slusi_gps:1_620_shc_2024-25.10,Jammu And Kashmir,Kishtwar,ind7755_50km_72_101,Complete_All_5,0,0,0,True,True,False,0,4.545,True,True
+shc_slusi_gps:1_620_shc_2024-25.13,Jammu And Kashmir,Kishtwar,ind7755_50km_72_101,Complete_All_5,0,0,0,True,True,False,0,4.531,True,True
+shc_slusi_gps:1_620_shc_2024-25.24,Jammu And Kashmir,Kishtwar,ind7755_50km_72_101,Complete_All_5,0,0,0,True,True,False,0,4.518,True,True
+shc_slusi_gps:1_620_shc_2024-25.241,Jammu And Kashmir,Kishtwar,ind7755_50km_72_101,Complete_All_5,0,0,0,True,True,False,0,4.614,True,True
+shc_slusi_gps:21_344_shc_2023-24.2,Odisha,Angul,ind7755_50km_90_73,Complete_All_5,0,0,0,True,True,False,0,3.767,True,True
+shc_slusi_gps:21_344_shc_2023-24.4,Odisha,Angul,ind7755_50km_90_73,Complete_All_5,0,0,0,True,True,False,0,7.925,True,True
+shc_slusi_gps:21_344_shc_2023-24.5,Odisha,Angul,ind7755_50km_90_73,Complete_All_5,0,0,0,True,True,False,0,3.767,True,True
+shc_slusi_gps:21_346_shc_2023-24.1,Odisha,Baleshwar,ind7755_50km_92_74,Complete_All_5,0,0,0,True,True,False,0,3.244,True,True
+shc_slusi_gps:21_346_shc_2023-24.2,Odisha,Baleshwar,ind7755_50km_93_74,Complete_All_5,0,0,0,True,True,False,0,3.739,True,True
+shc_slusi_gps:21_352_shc_2023-24.10,Odisha,Dhenkanal,ind7755_50km_91_73,Complete_All_5,0,0,0,True,True,False,0,3.698,True,True
+shc_slusi_gps:21_352_shc_2023-24.26,Odisha,Dhenkanal,ind7755_50km_92_73,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:21_352_shc_2023-24.4,Odisha,Dhenkanal,ind7755_50km_90_73,Complete_All_5,0,0,0,True,True,False,0,1.857,True,True
+shc_slusi_gps:21_356_shc_2023-24.1,Odisha,Jajpur,ind7755_50km_92_73,Complete_All_5,0,0,0,True,True,False,0,2.893,True,True
+shc_slusi_gps:21_356_shc_2023-24.2,Odisha,Jajpur,ind7755_50km_92_73,Complete_All_5,0,0,0,True,True,False,0,2.893,True,True
+shc_slusi_gps:21_356_shc_2023-24.3,Odisha,Jajpur,ind7755_50km_92_73,Complete_All_5,0,0,0,True,True,False,0,6.698,True,True
+shc_slusi_gps:21_356_shc_2023-24.4,Odisha,Jajpur,ind7755_50km_92_73,Complete_All_5,0,0,0,True,True,False,0,2.945,True,True
+shc_slusi_gps:21_356_shc_2023-24.5,Odisha,Jajpur,ind7755_50km_92_73,Complete_All_5,0,0,0,True,True,False,0,4.24,True,True
+shc_slusi_gps:21_359_shc_2023-24.1,Odisha,Kandhamal,ind7755_50km_88_72,Complete_All_5,0,0,0,True,True,False,0,7.748,True,True
+shc_slusi_gps:21_359_shc_2023-24.2,Odisha,Kandhamal,ind7755_50km_88_72,Complete_All_5,0,0,0,True,True,False,0,1.483,True,True
+shc_slusi_gps:21_360_shc_2023-24.1,Odisha,Kendrapara,ind7755_50km_93_72,Complete_All_5,0,0,0,True,True,False,0,3.796,True,True
+shc_slusi_gps:21_360_shc_2023-24.2,Odisha,Kendrapara,ind7755_50km_93_72,Complete_All_5,0,0,0,True,True,False,0,3.156,True,True
+shc_slusi_gps:21_361_shc_2023-24.1,Odisha,Kendujhar,ind7755_50km_91_73,Complete_All_5,0,0,0,True,True,False,0,2.653,True,True
+shc_slusi_gps:21_369_shc_2023-24.10,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.712,True,True
+shc_slusi_gps:21_369_shc_2023-24.1036,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,3.774,True,True
+shc_slusi_gps:21_369_shc_2023-24.107,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,3.195,True,True
+shc_slusi_gps:21_369_shc_2023-24.108,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.862,True,True
+shc_slusi_gps:21_369_shc_2023-24.1097,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.712,True,True
+shc_slusi_gps:21_369_shc_2023-24.1103,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.712,True,True
+shc_slusi_gps:21_369_shc_2023-24.1104,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.774,True,True
+shc_slusi_gps:21_369_shc_2023-24.1105,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.712,True,True
+shc_slusi_gps:21_369_shc_2023-24.1106,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.712,True,True
+shc_slusi_gps:21_369_shc_2023-24.1117,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.712,True,True
+shc_slusi_gps:21_369_shc_2023-24.1129,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,3.195,True,True
+shc_slusi_gps:21_369_shc_2023-24.1143,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,3.185,True,True
+shc_slusi_gps:21_369_shc_2023-24.1144,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,3.185,True,True
+shc_slusi_gps:21_369_shc_2023-24.122,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.846,True,True
+shc_slusi_gps:21_369_shc_2023-24.1222,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,2.13,True,True
+shc_slusi_gps:21_369_shc_2023-24.1409,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,3.727,True,True
+shc_slusi_gps:21_369_shc_2023-24.1411,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,3.64,True,True
+shc_slusi_gps:21_369_shc_2023-24.1436,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,3.408,True,True
+shc_slusi_gps:21_369_shc_2023-24.1537,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,2.449,True,True
+shc_slusi_gps:21_369_shc_2023-24.278,Odisha,Puri,ind7755_50km_90_70,Complete_All_5,0,0,0,True,True,False,0,2.712,True,True
+shc_slusi_gps:21_369_shc_2023-24.353,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,3.408,True,True
+shc_slusi_gps:21_369_shc_2023-24.471,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,3.774,True,True
+shc_slusi_gps:21_369_shc_2023-24.496,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,3.408,True,True
+shc_slusi_gps:21_369_shc_2023-24.544,Odisha,Puri,ind7755_50km_92_72,Complete_All_5,0,0,0,True,True,False,0,3.542,True,True
+shc_slusi_gps:21_372_shc_2023-24.1,Odisha,Sonepur,ind7755_50km_87_73,Complete_All_5,0,0,0,True,True,False,0,4.366,True,True
+shc_slusi_gps:23_406_shc_2023-24.10889,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.887,True,True
+shc_slusi_gps:23_406_shc_2023-24.10947,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.734,True,True
+shc_slusi_gps:23_406_shc_2023-24.11351,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.731,True,True
+shc_slusi_gps:23_406_shc_2023-24.12420,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.734,True,True
+shc_slusi_gps:23_406_shc_2023-24.12442,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,4.046,True,True
+shc_slusi_gps:23_406_shc_2023-24.12662,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.713,True,True
+shc_slusi_gps:23_406_shc_2023-24.13028,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.739,True,True
+shc_slusi_gps:23_406_shc_2023-24.13411,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.916,True,True
+shc_slusi_gps:23_406_shc_2023-24.13576,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.779,True,True
+shc_slusi_gps:23_406_shc_2023-24.2567,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.734,True,True
+shc_slusi_gps:23_406_shc_2023-24.2742,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.734,True,True
+shc_slusi_gps:23_406_shc_2023-24.4470,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.734,True,True
+shc_slusi_gps:23_406_shc_2023-24.5121,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.713,True,True
+shc_slusi_gps:23_406_shc_2023-24.598,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.731,True,True
+shc_slusi_gps:23_406_shc_2023-24.6900,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,8.677,True,True
+shc_slusi_gps:23_406_shc_2023-24.7155,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.713,True,True
+shc_slusi_gps:23_406_shc_2023-24.9619,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.775,True,True
+shc_slusi_gps:23_406_shc_2023-24.9680,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.734,True,True
+shc_slusi_gps:23_406_shc_2023-24.9681,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.727,True,True
+shc_slusi_gps:23_406_shc_2023-24.9758,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.891,True,True
+shc_slusi_gps:23_406_shc_2024-25.1472,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.088,True,True
+shc_slusi_gps:23_406_shc_2024-25.1501,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.659,True,True
+shc_slusi_gps:23_406_shc_2024-25.1665,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.248,True,True
+shc_slusi_gps:23_406_shc_2024-25.1672,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.722,True,True
+shc_slusi_gps:23_406_shc_2024-25.1681,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.659,True,True
+shc_slusi_gps:23_406_shc_2024-25.1694,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.659,True,True
+shc_slusi_gps:23_406_shc_2024-25.2035,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.701,True,True
+shc_slusi_gps:23_406_shc_2024-25.355,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.394,True,True
+shc_slusi_gps:23_406_shc_2024-25.648,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.722,True,True
+shc_slusi_gps:23_406_shc_2024-25.719,Madhya Pradesh,Guna,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.929,True,True
+shc_slusi_gps:23_422_shc_2023-24.10868,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.266,True,True
+shc_slusi_gps:23_422_shc_2023-24.10874,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,5.63,True,True
+shc_slusi_gps:23_422_shc_2023-24.12001,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.266,True,True
+shc_slusi_gps:23_422_shc_2023-24.12616,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.567,True,True
+shc_slusi_gps:23_422_shc_2023-24.1909,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.266,True,True
+shc_slusi_gps:23_422_shc_2023-24.2014,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.266,True,True
+shc_slusi_gps:23_422_shc_2023-24.4272,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,No-LS,1,23,0,False,True,False,0,3.381,False,True
+shc_slusi_gps:23_422_shc_2023-24.6406,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.266,True,True
+shc_slusi_gps:23_422_shc_2023-24.6409,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.266,True,True
+shc_slusi_gps:23_422_shc_2023-24.643,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.926,True,True
+shc_slusi_gps:23_422_shc_2023-24.8700,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.266,True,True
+shc_slusi_gps:23_422_shc_2023-24.8701,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.667,True,True
+shc_slusi_gps:23_422_shc_2024-25.1548,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.1826,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,12.478,True,True
+shc_slusi_gps:23_422_shc_2024-25.1960,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.1968,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.1970,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.1973,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.317,True,True
+shc_slusi_gps:23_422_shc_2024-25.2040,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.252,True,True
+shc_slusi_gps:23_422_shc_2024-25.2041,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.2042,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.2052,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.2060,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.466,True,True
+shc_slusi_gps:23_422_shc_2024-25.2063,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.2465,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.2466,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.496,True,True
+shc_slusi_gps:23_422_shc_2024-25.407,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.408,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.820,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.252,True,True
+shc_slusi_gps:23_422_shc_2024-25.821,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.822,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.831,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.239,True,True
+shc_slusi_gps:23_422_shc_2024-25.833,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_422_shc_2024-25.834,Madhya Pradesh,Rajgarh,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.231,True,True
+shc_slusi_gps:23_437_shc_2023-24.100,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.146,True,True
+shc_slusi_gps:23_437_shc_2023-24.1096,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.218,True,True
+shc_slusi_gps:23_437_shc_2023-24.1231,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.1239,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.1344,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.1385,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.281,True,True
+shc_slusi_gps:23_437_shc_2023-24.1433,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.1553,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.338,True,True
+shc_slusi_gps:23_437_shc_2023-24.1658,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.895,False,True
+shc_slusi_gps:23_437_shc_2023-24.1671,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.1774,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.624,True,True
+shc_slusi_gps:23_437_shc_2023-24.1853,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.2070,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.2093,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.349,True,True
+shc_slusi_gps:23_437_shc_2023-24.2099,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.959,True,True
+shc_slusi_gps:23_437_shc_2023-24.2121,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.2122,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.2123,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.014,True,True
+shc_slusi_gps:23_437_shc_2023-24.2131,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.002,True,True
+shc_slusi_gps:23_437_shc_2023-24.214,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.57,True,True
+shc_slusi_gps:23_437_shc_2023-24.2166,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.2167,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.2168,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.2170,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.385,True,True
+shc_slusi_gps:23_437_shc_2023-24.2173,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.741,True,True
+shc_slusi_gps:23_437_shc_2023-24.2174,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.417,True,True
+shc_slusi_gps:23_437_shc_2023-24.2175,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.876,True,True
+shc_slusi_gps:23_437_shc_2023-24.2186,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.549,True,True
+shc_slusi_gps:23_437_shc_2023-24.2187,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.151,True,True
+shc_slusi_gps:23_437_shc_2023-24.2209,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.2210,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:23_437_shc_2023-24.2245,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.912,True,True
+shc_slusi_gps:23_437_shc_2023-24.2246,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.496,True,True
+shc_slusi_gps:23_437_shc_2023-24.2249,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.189,True,True
+shc_slusi_gps:23_437_shc_2023-24.2821,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.13,True,True
+shc_slusi_gps:23_437_shc_2023-24.2882,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.586,True,True
+shc_slusi_gps:23_437_shc_2023-24.340,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.765,True,True
+shc_slusi_gps:23_437_shc_2023-24.3520,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.361,True,True
+shc_slusi_gps:23_437_shc_2023-24.3522,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.506,True,True
+shc_slusi_gps:23_437_shc_2023-24.3530,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.741,True,True
+shc_slusi_gps:23_437_shc_2023-24.3535,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.551,True,True
+shc_slusi_gps:23_437_shc_2023-24.3544,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.484,True,True
+shc_slusi_gps:23_437_shc_2023-24.3545,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.77,True,True
+shc_slusi_gps:23_437_shc_2023-24.3562,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,2,0,False,True,False,0,5.99,True,True
+shc_slusi_gps:23_437_shc_2023-24.3563,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.3564,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.3566,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.3596,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.3621,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,1,3.641,True,True
+shc_slusi_gps:23_437_shc_2023-24.3622,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.545,True,True
+shc_slusi_gps:23_437_shc_2023-24.3623,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.004,True,True
+shc_slusi_gps:23_437_shc_2023-24.3644,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.3649,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.3651,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.3668,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,5.775,True,True
+shc_slusi_gps:23_437_shc_2023-24.3670,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.011,True,True
+shc_slusi_gps:23_437_shc_2023-24.3691,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.3693,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.494,True,True
+shc_slusi_gps:23_437_shc_2023-24.3706,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.777,True,True
+shc_slusi_gps:23_437_shc_2023-24.382,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.388,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.907,True,True
+shc_slusi_gps:23_437_shc_2023-24.4424,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.177,True,True
+shc_slusi_gps:23_437_shc_2023-24.490,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.199,True,True
+shc_slusi_gps:23_437_shc_2023-24.492,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,4.223,True,True
+shc_slusi_gps:23_437_shc_2023-24.4999,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.782,True,True
+shc_slusi_gps:23_437_shc_2023-24.5057,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.5068,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.5095,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.011,True,True
+shc_slusi_gps:23_437_shc_2023-24.5104,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.57,True,True
+shc_slusi_gps:23_437_shc_2023-24.5106,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:23_437_shc_2023-24.5109,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,4.62,True,True
+shc_slusi_gps:23_437_shc_2023-24.5111,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.371,True,True
+shc_slusi_gps:23_437_shc_2023-24.5127,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.663,True,True
+shc_slusi_gps:23_437_shc_2023-24.5143,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.5174,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.409,True,True
+shc_slusi_gps:23_437_shc_2023-24.5176,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.394,True,True
+shc_slusi_gps:23_437_shc_2023-24.5197,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.5218,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.5690,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,2,0,False,True,False,0,3.317,True,True
+shc_slusi_gps:23_437_shc_2023-24.57,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,3,10.039,True,True
+shc_slusi_gps:23_437_shc_2023-24.582,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.046,True,True
+shc_slusi_gps:23_437_shc_2023-24.5824,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.623,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.6497,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.269,True,True
+shc_slusi_gps:23_437_shc_2023-24.6501,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.162,True,True
+shc_slusi_gps:23_437_shc_2023-24.6534,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.6570,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.6575,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.6578,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.6583,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.741,True,True
+shc_slusi_gps:23_437_shc_2023-24.6586,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.57,True,True
+shc_slusi_gps:23_437_shc_2023-24.6587,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.57,True,True
+shc_slusi_gps:23_437_shc_2023-24.6591,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.397,False,True
+shc_slusi_gps:23_437_shc_2023-24.6600,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,1,4.132,True,True
+shc_slusi_gps:23_437_shc_2023-24.6610,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.57,True,True
+shc_slusi_gps:23_437_shc_2023-24.6616,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.6631,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.6634,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.6645,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.467,True,True
+shc_slusi_gps:23_437_shc_2023-24.6653,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,5.375,True,True
+shc_slusi_gps:23_437_shc_2023-24.6655,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,5.085,True,True
+shc_slusi_gps:23_437_shc_2023-24.6664,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.907,True,True
+shc_slusi_gps:23_437_shc_2023-24.6671,Madhya Pradesh,Vidisha,ind7755_50km_74_80,No-S1,1,23,0,False,True,False,0,4.765,False,True
+shc_slusi_gps:23_437_shc_2023-24.6674,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,4.385,True,True
+shc_slusi_gps:23_437_shc_2023-24.6676,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.257,True,True
+shc_slusi_gps:23_437_shc_2023-24.6765,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:23_437_shc_2023-24.727,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,6.911,True,True
+shc_slusi_gps:23_437_shc_2023-24.7419,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.907,True,True
+shc_slusi_gps:23_437_shc_2023-24.7815,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.419,True,True
+shc_slusi_gps:23_437_shc_2023-24.8038,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.8044,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.8054,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,4.783,True,True
+shc_slusi_gps:23_437_shc_2023-24.808,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.8154,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.8162,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:23_437_shc_2023-24.8201,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.691,True,True
+shc_slusi_gps:23_437_shc_2023-24.8241,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.127,True,True
+shc_slusi_gps:23_437_shc_2023-24.8295,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.523,True,True
+shc_slusi_gps:23_437_shc_2023-24.8390,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,1.978,True,True
+shc_slusi_gps:23_437_shc_2023-24.8408,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:23_437_shc_2023-24.8461,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.783,True,True
+shc_slusi_gps:23_437_shc_2023-24.8540,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.57,True,True
+shc_slusi_gps:23_437_shc_2023-24.8690,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.129,True,True
+shc_slusi_gps:23_437_shc_2023-24.913,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:23_437_shc_2023-24.992,Madhya Pradesh,Vidisha,ind7755_50km_74_80,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:24_449_shc_2023-24.1533,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,2.935,True,True
+shc_slusi_gps:24_449_shc_2023-24.1697,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,3.529,True,True
+shc_slusi_gps:24_449_shc_2023-24.1838,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,3.643,True,True
+shc_slusi_gps:24_449_shc_2023-24.1891,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.396,True,True
+shc_slusi_gps:24_449_shc_2023-24.240,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.94,True,True
+shc_slusi_gps:24_449_shc_2023-24.2617,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,6.808,True,True
+shc_slusi_gps:24_449_shc_2023-24.2668,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,2.867,True,True
+shc_slusi_gps:24_449_shc_2023-24.29,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.215,True,True
+shc_slusi_gps:24_449_shc_2023-24.4018,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.94,True,True
+shc_slusi_gps:24_449_shc_2023-24.4036,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,4.332,True,True
+shc_slusi_gps:24_449_shc_2023-24.4079,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.94,True,True
+shc_slusi_gps:24_449_shc_2023-24.4080,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.273,True,True
+shc_slusi_gps:24_449_shc_2023-24.4081,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,4.752,True,True
+shc_slusi_gps:24_449_shc_2023-24.4082,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,2.867,True,True
+shc_slusi_gps:24_449_shc_2023-24.4087,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,6.842,True,True
+shc_slusi_gps:24_449_shc_2023-24.4088,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,2.935,True,True
+shc_slusi_gps:24_449_shc_2023-24.4089,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.781,True,True
+shc_slusi_gps:24_449_shc_2023-24.4127,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.988,True,True
+shc_slusi_gps:24_449_shc_2023-24.458,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.416,True,True
+shc_slusi_gps:24_449_shc_2023-24.5460,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.294,True,True
+shc_slusi_gps:24_449_shc_2023-24.5526,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,3.377,True,True
+shc_slusi_gps:24_449_shc_2023-24.5527,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.981,True,True
+shc_slusi_gps:24_449_shc_2023-24.5528,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.482,True,True
+shc_slusi_gps:24_449_shc_2023-24.5557,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,9.014,True,True
+shc_slusi_gps:24_449_shc_2023-24.5558,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.968,True,True
+shc_slusi_gps:24_449_shc_2023-24.6906,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,10.61,True,True
+shc_slusi_gps:24_449_shc_2023-24.6907,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.368,True,True
+shc_slusi_gps:24_449_shc_2023-24.6908,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.247,True,True
+shc_slusi_gps:24_449_shc_2023-24.6943,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,2.867,True,True
+shc_slusi_gps:24_449_shc_2023-24.6944,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,3.354,True,True
+shc_slusi_gps:24_449_shc_2023-24.6948,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.087,True,True
+shc_slusi_gps:24_449_shc_2023-24.698,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,3.321,True,True
+shc_slusi_gps:24_449_shc_2023-24.745,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.94,True,True
+shc_slusi_gps:24_449_shc_2023-24.746,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.94,True,True
+shc_slusi_gps:24_449_shc_2023-24.7831,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,0,2.885,True,True
+shc_slusi_gps:24_449_shc_2023-24.7882,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,2.981,True,True
+shc_slusi_gps:24_449_shc_2023-24.7941,Gujarat,Kachchh,ind7755_50km_59_80,Complete_All_5,0,0,0,True,True,False,1,3.168,True,True
+shc_slusi_gps:24_674_shc_2023-24.1013,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,3.037,True,True
+shc_slusi_gps:24_674_shc_2023-24.1014,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,3.026,True,True
+shc_slusi_gps:24_674_shc_2023-24.1056,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.515,True,True
+shc_slusi_gps:24_674_shc_2023-24.121,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.273,True,True
+shc_slusi_gps:24_674_shc_2023-24.1236,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:24_674_shc_2023-24.1418,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,4.052,True,True
+shc_slusi_gps:24_674_shc_2023-24.1419,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,4.189,True,True
+shc_slusi_gps:24_674_shc_2023-24.1475,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.273,True,True
+shc_slusi_gps:24_674_shc_2023-24.1665,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:24_674_shc_2023-24.1731,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:24_674_shc_2023-24.1845,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,3.022,True,True
+shc_slusi_gps:24_674_shc_2023-24.1851,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,4.058,True,True
+shc_slusi_gps:24_674_shc_2023-24.1894,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.273,True,True
+shc_slusi_gps:24_674_shc_2023-24.1913,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.273,True,True
+shc_slusi_gps:24_674_shc_2023-24.1914,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.273,True,True
+shc_slusi_gps:24_674_shc_2023-24.1915,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.273,True,True
+shc_slusi_gps:24_674_shc_2023-24.2270,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,3.027,True,True
+shc_slusi_gps:24_674_shc_2023-24.2378,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,3.318,True,True
+shc_slusi_gps:24_674_shc_2023-24.354,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.268,True,True
+shc_slusi_gps:24_674_shc_2023-24.627,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.301,True,True
+shc_slusi_gps:24_674_shc_2023-24.695,Gujarat,Devbhumi Dwarka,ind7755_50km_58_77,Complete_All_5,0,0,0,True,True,False,0,2.273,True,True
+shc_slusi_gps:27_485_shc_2023-24.1596,Maharashtra,Nanded,ind7755_50km_76_69,Complete_All_5,0,0,0,True,True,False,0,1.839,True,True
+shc_slusi_gps:27_485_shc_2023-24.2124,Maharashtra,Nanded,ind7755_50km_76_69,Complete_All_5,0,0,0,True,True,False,0,1.975,True,True
+shc_slusi_gps:27_485_shc_2023-24.4499,Maharashtra,Nanded,ind7755_50km_76_69,Complete_All_5,0,0,0,True,True,False,0,1.936,True,True
+shc_slusi_gps:27_485_shc_2023-24.4500,Maharashtra,Nanded,ind7755_50km_76_69,Complete_All_5,0,0,0,True,True,False,0,1.939,True,True
+shc_slusi_gps:27_485_shc_2023-24.5670,Maharashtra,Nanded,ind7755_50km_76_69,Complete_All_5,0,0,0,True,True,False,0,1.58,True,True
+shc_slusi_gps:27_491_shc_2023-24.2099,Maharashtra,Raigad,ind7755_50km_64_69,Complete_All_5,0,0,0,True,True,False,18,11.636,True,True
+shc_slusi_gps:27_492_shc_2023-24.1062,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.1431,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,5.648,True,True
+shc_slusi_gps:27_492_shc_2023-24.1477,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.1479,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,1,6.373,True,True
+shc_slusi_gps:27_492_shc_2023-24.1481,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.1482,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.1483,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.1487,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,2.477,True,True
+shc_slusi_gps:27_492_shc_2023-24.1489,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,2.59,True,True
+shc_slusi_gps:27_492_shc_2023-24.159,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.1661,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,2.67,True,True
+shc_slusi_gps:27_492_shc_2023-24.17,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.2094,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.2098,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.2101,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.2104,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.2106,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.2107,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.2108,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.2784,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.2786,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.2795,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,2.381,True,True
+shc_slusi_gps:27_492_shc_2023-24.3394,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,5.648,True,True
+shc_slusi_gps:27_492_shc_2023-24.3441,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.3447,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.3722,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.3736,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.3747,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.426,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,5,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.479,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,4.109,True,True
+shc_slusi_gps:27_492_shc_2023-24.510,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,2,0,False,True,False,0,4.964,True,True
+shc_slusi_gps:27_492_shc_2023-24.606,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,1,5.039,True,True
+shc_slusi_gps:27_492_shc_2023-24.624,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,2.537,True,True
+shc_slusi_gps:27_492_shc_2023-24.836,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,2.388,True,True
+shc_slusi_gps:27_492_shc_2023-24.895,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:27_492_shc_2023-24.942,Maharashtra,Ratnagiri,ind7755_50km_65_64,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:28_510_shc_2023-24.3163,Andhra Pradesh,Krishna,ind7755_50km_80_65,Complete_All_5,0,0,0,True,True,False,0,2.262,True,True
+shc_slusi_gps:28_510_shc_2023-24.6753,Andhra Pradesh,Krishna,ind7755_50km_80_65,Complete_All_5,0,0,0,True,True,False,0,2.002,True,True
+shc_slusi_gps:28_510_shc_2023-24.8515,Andhra Pradesh,Krishna,ind7755_50km_80_65,Complete_All_5,0,0,0,True,True,False,0,2.307,True,True
+shc_slusi_gps:28_510_shc_2023-24.8547,Andhra Pradesh,Krishna,ind7755_50km_80_65,Complete_All_5,0,0,0,True,True,False,0,1.92,True,True
+shc_slusi_gps:28_743_shc_2023-24.575,Andhra Pradesh,Parvathipuram Manyam,ind7755_50km_86_70,No-S2,1,32,0,False,True,False,0,5.64,False,True
+shc_slusi_gps:28_745_shc_2023-24.267,Andhra Pradesh,Alluri Sitharama Raju,ind7755_50km_83_66,Complete_All_5,0,0,0,True,True,False,0,1.504,True,True
+shc_slusi_gps:28_745_shc_2023-24.32,Andhra Pradesh,Alluri Sitharama Raju,ind7755_50km_83_66,Complete_All_5,0,0,0,True,True,False,0,1.926,True,True
+shc_slusi_gps:28_745_shc_2023-24.343,Andhra Pradesh,Alluri Sitharama Raju,ind7755_50km_83_66,Complete_All_5,0,0,0,True,True,False,0,1.9,True,True
+shc_slusi_gps:28_745_shc_2023-24.38,Andhra Pradesh,Alluri Sitharama Raju,ind7755_50km_83_66,Complete_All_5,0,0,0,True,True,False,0,1.503,True,True
+shc_slusi_gps:28_745_shc_2023-24.422,Andhra Pradesh,Alluri Sitharama Raju,ind7755_50km_83_66,Complete_All_5,0,0,0,True,True,False,0,1.924,True,True
+shc_slusi_gps:28_745_shc_2023-24.460,Andhra Pradesh,Alluri Sitharama Raju,ind7755_50km_83_66,Complete_All_5,0,0,0,True,True,False,0,2.197,True,True
+shc_slusi_gps:28_745_shc_2023-24.50,Andhra Pradesh,Alluri Sitharama Raju,ind7755_50km_83_66,Complete_All_5,0,0,0,True,True,False,0,4.198,True,True
+shc_slusi_gps:28_748_shc_2023-24.3430,Andhra Pradesh,Eluru,ind7755_50km_83_66,Complete_All_5,0,0,0,True,True,False,0,1.773,True,True
+shc_slusi_gps:28_749_shc_2023-24.1744,Andhra Pradesh,Ntr,ind7755_50km_78_66,Complete_All_5,0,0,0,True,True,False,0,1.886,True,True
+shc_slusi_gps:28_749_shc_2023-24.5488,Andhra Pradesh,Ntr,ind7755_50km_80_65,Complete_All_5,0,0,0,True,True,False,0,4.28,True,True
+shc_slusi_gps:28_750_shc_2023-24.2798,Andhra Pradesh,Bapatla,ind7755_50km_81_60,No-LS+No-Wx,2,38,33,False,False,True,10,11.636,False,False
+shc_slusi_gps:29_529_shc_2023-24.2850,Karnataka,Bidar,ind7755_50km_75_67,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:29_529_shc_2023-24.334,Karnataka,Bidar,ind7755_50km_75_66,Complete_All_5,0,0,0,True,True,False,0,2.656,True,True
+shc_slusi_gps:29_529_shc_2023-24.3765,Karnataka,Bidar,ind7755_50km_75_66,Complete_All_5,0,0,0,True,True,False,0,11.401,True,True
+shc_slusi_gps:29_529_shc_2023-24.3766,Karnataka,Bidar,ind7755_50km_75_66,Complete_All_5,0,0,0,True,True,False,0,2.827,True,True
+shc_slusi_gps:29_529_shc_2023-24.5518,Karnataka,Bidar,ind7755_50km_75_66,Complete_All_5,0,0,0,True,True,False,0,2.851,True,True
+shc_slusi_gps:29_529_shc_2023-24.5520,Karnataka,Bidar,ind7755_50km_75_66,Complete_All_5,0,0,0,True,True,False,0,2.931,True,True
+shc_slusi_gps:29_529_shc_2023-24.7717,Karnataka,Bidar,ind7755_50km_75_66,Complete_All_5,0,0,0,True,True,False,0,4.875,True,True
+shc_slusi_gps:29_529_shc_2023-24.7784,Karnataka,Bidar,ind7755_50km_75_67,Complete_All_5,0,2,0,False,True,False,0,3.159,True,True
+shc_slusi_gps:29_529_shc_2023-24.8516,Karnataka,Bidar,ind7755_50km_75_66,Complete_All_5,0,0,0,True,True,False,0,4.545,True,True
+shc_slusi_gps:2_18_shc_2023-24.1413,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.308,True,True
+shc_slusi_gps:2_18_shc_2023-24.1462,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.969,True,True
+shc_slusi_gps:2_18_shc_2023-24.1480,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.027,True,True
+shc_slusi_gps:2_18_shc_2023-24.1584,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.947,True,True
+shc_slusi_gps:2_18_shc_2023-24.1610,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.481,True,True
+shc_slusi_gps:2_18_shc_2023-24.1720,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.758,True,True
+shc_slusi_gps:2_18_shc_2023-24.1902,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.811,True,True
+shc_slusi_gps:2_18_shc_2023-24.372,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.982,True,True
+shc_slusi_gps:2_18_shc_2023-24.374,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.711,True,True
+shc_slusi_gps:2_18_shc_2023-24.375,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.347,True,True
+shc_slusi_gps:2_18_shc_2023-24.376,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,3.722,True,True
+shc_slusi_gps:2_18_shc_2023-24.378,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,4.091,True,True
+shc_slusi_gps:2_18_shc_2023-24.42,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.239,True,True
+shc_slusi_gps:2_18_shc_2023-24.43,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.19,True,True
+shc_slusi_gps:2_18_shc_2023-24.45,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.062,True,True
+shc_slusi_gps:2_18_shc_2023-24.641,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.713,True,True
+shc_slusi_gps:2_18_shc_2023-24.642,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,4.705,True,True
+shc_slusi_gps:2_18_shc_2023-24.644,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.867,True,True
+shc_slusi_gps:2_18_shc_2023-24.645,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.808,True,True
+shc_slusi_gps:2_18_shc_2023-24.646,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.761,True,True
+shc_slusi_gps:2_18_shc_2023-24.647,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,6.793,True,True
+shc_slusi_gps:2_18_shc_2023-24.757,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,3.06,True,True
+shc_slusi_gps:2_18_shc_2023-24.760,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.001,True,True
+shc_slusi_gps:2_18_shc_2023-24.761,Himachal Pradesh,Kangra,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.811,True,True
+shc_slusi_gps:2_19_shc_2023-24.116,Himachal Pradesh,Kinnaur,ind7755_50km_77_96,Complete_All_5,0,0,0,True,True,False,6,5.794,True,True
+shc_slusi_gps:2_19_shc_2023-24.35,Himachal Pradesh,Kinnaur,ind7755_50km_77_96,Complete_All_5,0,0,0,True,True,False,10,8.091,True,True
+shc_slusi_gps:2_19_shc_2023-24.6,Himachal Pradesh,Kinnaur,ind7755_50km_77_96,Complete_All_5,0,0,0,True,True,False,6,5.794,True,True
+shc_slusi_gps:2_19_shc_2023-24.7,Himachal Pradesh,Kinnaur,ind7755_50km_77_96,Complete_All_5,0,0,0,True,True,False,6,6.064,True,True
+shc_slusi_gps:2_21_shc_2023-24.1,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,9,8.346,True,True
+shc_slusi_gps:2_21_shc_2023-24.12,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,13,8.137,True,True
+shc_slusi_gps:2_21_shc_2023-24.14,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_98,Complete_All_5,0,0,0,True,True,False,13,11.691,True,True
+shc_slusi_gps:2_21_shc_2023-24.26,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,13,12.185,True,True
+shc_slusi_gps:2_21_shc_2023-24.27,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,3,0,False,True,False,22,17.158,True,True
+shc_slusi_gps:2_21_shc_2023-24.28,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,10,8.327,True,True
+shc_slusi_gps:2_21_shc_2023-24.29,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,14,14.012,True,True
+shc_slusi_gps:2_21_shc_2023-24.30,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,11,7.767,True,True
+shc_slusi_gps:2_21_shc_2023-24.31,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_98,Complete_All_5,0,0,0,True,True,False,13,8.441,True,True
+shc_slusi_gps:2_21_shc_2023-24.32,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,13,12.992,True,True
+shc_slusi_gps:2_21_shc_2023-24.43,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,13,9.473,True,True
+shc_slusi_gps:2_21_shc_2023-24.44,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,12,11.751,True,True
+shc_slusi_gps:2_21_shc_2023-24.45,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,11,9.1,True,True
+shc_slusi_gps:2_21_shc_2023-24.47,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_98,Complete_All_5,0,0,0,True,True,False,15,13.456,True,True
+shc_slusi_gps:2_21_shc_2023-24.58,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,22,15.705,True,True
+shc_slusi_gps:2_21_shc_2023-24.59,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_98,Complete_All_5,0,0,0,True,True,False,24,18.591,True,True
+shc_slusi_gps:2_21_shc_2023-24.62,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,16,14.095,True,True
+shc_slusi_gps:2_21_shc_2023-24.63,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,20,15.859,True,True
+shc_slusi_gps:2_21_shc_2023-24.71,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,13,7.834,True,True
+shc_slusi_gps:2_21_shc_2023-24.72,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,23,20.856,True,True
+shc_slusi_gps:2_21_shc_2023-24.77,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,12,10.343,True,True
+shc_slusi_gps:2_21_shc_2023-24.87,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,16,15.272,True,True
+shc_slusi_gps:2_21_shc_2023-24.88,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,13,11.763,True,True
+shc_slusi_gps:2_21_shc_2023-24.89,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,11,8.315,True,True
+shc_slusi_gps:2_21_shc_2023-24.91,Himachal Pradesh,Lahaul And Spiti,ind7755_50km_76_97,Complete_All_5,0,0,0,True,True,False,11,8.313,True,True
+shc_slusi_gps:33_583_shc_2023-24.13,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_583_shc_2023-24.1564,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_583_shc_2023-24.2413,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,2.593,True,True
+shc_slusi_gps:33_583_shc_2023-24.2556,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_583_shc_2023-24.3823,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_583_shc_2023-24.3824,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_583_shc_2023-24.5235,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_583_shc_2023-24.5236,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_583_shc_2023-24.5242,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.094,True,True
+shc_slusi_gps:33_583_shc_2023-24.6937,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,2.449,True,True
+shc_slusi_gps:33_583_shc_2023-24.8150,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_583_shc_2023-24.8152,Tamil Nadu,Ramanathapuram,ind7755_50km_78_47,Complete_All_5,0,0,0,True,True,False,0,3.655,True,True
+shc_slusi_gps:33_588_shc_2023-24.1307,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.99,True,True
+shc_slusi_gps:33_588_shc_2023-24.1712,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.494,True,True
+shc_slusi_gps:33_588_shc_2023-24.1714,Tamil Nadu,Theni,ind7755_50km_73_49,No-S2,1,32,0,False,True,False,0,3.494,False,True
+shc_slusi_gps:33_588_shc_2023-24.1715,Tamil Nadu,Theni,ind7755_50km_73_49,No-S2,1,32,0,False,True,False,0,3.494,False,True
+shc_slusi_gps:33_588_shc_2023-24.1717,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.99,True,True
+shc_slusi_gps:33_588_shc_2023-24.1718,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.99,True,True
+shc_slusi_gps:33_588_shc_2023-24.1719,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.99,True,True
+shc_slusi_gps:33_588_shc_2023-24.1720,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.516,True,True
+shc_slusi_gps:33_588_shc_2023-24.2151,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.99,True,True
+shc_slusi_gps:33_588_shc_2023-24.2358,Tamil Nadu,Theni,ind7755_50km_73_48,Complete_All_5,0,0,0,True,True,False,0,2.36,True,True
+shc_slusi_gps:33_588_shc_2023-24.790,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.98,True,True
+shc_slusi_gps:33_588_shc_2023-24.865,Tamil Nadu,Theni,ind7755_50km_73_49,No-S2,1,32,0,False,True,False,0,3.494,False,True
+shc_slusi_gps:33_588_shc_2023-24.866,Tamil Nadu,Theni,ind7755_50km_73_49,No-S2,1,32,0,False,True,False,0,3.494,False,True
+shc_slusi_gps:33_588_shc_2023-24.867,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.494,True,True
+shc_slusi_gps:33_588_shc_2023-24.868,Tamil Nadu,Theni,ind7755_50km_73_49,Complete_All_5,0,0,0,True,True,False,0,3.516,True,True
+shc_slusi_gps:33_730_shc_2023-24.438,Tamil Nadu,Chengalpattu,ind7755_50km_81_55,No-Wx,1,33,33,False,False,True,2,5.481,False,False
+shc_slusi_gps:35_602_shc_2023-24.171,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,No-S2,1,32,0,False,True,False,0,5.658,False,True
+shc_slusi_gps:35_602_shc_2023-24.172,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,No-S2,1,32,0,False,True,False,0,5.61,False,True
+shc_slusi_gps:35_602_shc_2023-24.222,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,No-S2,1,32,0,False,True,False,0,5.61,False,True
+shc_slusi_gps:35_602_shc_2023-24.223,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,Complete_All_5,0,0,0,True,True,False,0,2.52,True,True
+shc_slusi_gps:35_602_shc_2023-24.224,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,Complete_All_5,0,0,0,True,True,False,0,1.758,True,True
+shc_slusi_gps:35_602_shc_2023-24.293,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,No-S2,1,32,0,False,True,False,0,5.61,False,True
+shc_slusi_gps:35_602_shc_2023-24.343,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,No-S2,1,32,0,False,True,False,0,5.61,False,True
+shc_slusi_gps:35_602_shc_2023-24.344,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,No-S2,1,32,0,False,True,False,0,5.61,False,True
+shc_slusi_gps:35_602_shc_2023-24.35,Andaman And Nicobar Islands,South Andamans,ind7755_50km_108_54,No-S2,1,32,0,False,True,False,0,5.61,False,True
+shc_slusi_gps:35_603_shc_2023-24.106,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,No-S2,1,32,0,False,True,False,0,2.468,False,True
+shc_slusi_gps:35_603_shc_2023-24.113,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.157,True,True
+shc_slusi_gps:35_603_shc_2023-24.116,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.914,True,True
+shc_slusi_gps:35_603_shc_2023-24.117,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,4.032,True,True
+shc_slusi_gps:35_603_shc_2023-24.118,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.441,True,True
+shc_slusi_gps:35_603_shc_2023-24.119,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,4.337,True,True
+shc_slusi_gps:35_603_shc_2023-24.12,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,2.793,True,True
+shc_slusi_gps:35_603_shc_2023-24.120,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,3.023,True,True
+shc_slusi_gps:35_603_shc_2023-24.131,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.427,True,True
+shc_slusi_gps:35_603_shc_2023-24.132,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.427,True,True
+shc_slusi_gps:35_603_shc_2023-24.139,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.501,True,True
+shc_slusi_gps:35_603_shc_2023-24.140,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.279,True,True
+shc_slusi_gps:35_603_shc_2023-24.153,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.055,True,True
+shc_slusi_gps:35_603_shc_2023-24.154,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.851,True,True
+shc_slusi_gps:35_603_shc_2023-24.166,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.073,True,True
+shc_slusi_gps:35_603_shc_2023-24.167,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.427,True,True
+shc_slusi_gps:35_603_shc_2023-24.169,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.678,True,True
+shc_slusi_gps:35_603_shc_2023-24.174,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,20.484,True,True
+shc_slusi_gps:35_603_shc_2023-24.179,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.514,True,True
+shc_slusi_gps:35_603_shc_2023-24.18,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.279,True,True
+shc_slusi_gps:35_603_shc_2023-24.180,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.426,True,True
+shc_slusi_gps:35_603_shc_2023-24.181,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,6.681,True,True
+shc_slusi_gps:35_603_shc_2023-24.182,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,2.795,True,True
+shc_slusi_gps:35_603_shc_2023-24.183,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,3.085,True,True
+shc_slusi_gps:35_603_shc_2023-24.184,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,2.793,True,True
+shc_slusi_gps:35_603_shc_2023-24.185,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,3.241,True,True
+shc_slusi_gps:35_603_shc_2023-24.186,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,0,0,True,True,False,0,2.966,True,True
+shc_slusi_gps:35_603_shc_2023-24.187,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,0,0,True,True,False,0,3.041,True,True
+shc_slusi_gps:35_603_shc_2023-24.20,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.279,True,True
+shc_slusi_gps:35_603_shc_2023-24.22,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,2.793,True,True
+shc_slusi_gps:35_603_shc_2023-24.24,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.363,True,True
+shc_slusi_gps:35_603_shc_2023-24.26,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,3.173,True,True
+shc_slusi_gps:35_603_shc_2023-24.27,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.279,True,True
+shc_slusi_gps:35_603_shc_2023-24.29,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,5.63,True,True
+shc_slusi_gps:35_603_shc_2023-24.33,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.885,True,True
+shc_slusi_gps:35_603_shc_2023-24.37,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,3.345,True,True
+shc_slusi_gps:35_603_shc_2023-24.39,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.441,True,True
+shc_slusi_gps:35_603_shc_2023-24.41,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.678,True,True
+shc_slusi_gps:35_603_shc_2023-24.42,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,4.76,True,True
+shc_slusi_gps:35_603_shc_2023-24.5,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,7.395,True,True
+shc_slusi_gps:35_603_shc_2023-24.50,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,3.113,True,True
+shc_slusi_gps:35_603_shc_2023-24.64,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,3.678,True,True
+shc_slusi_gps:35_603_shc_2023-24.66,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.851,True,True
+shc_slusi_gps:35_603_shc_2023-24.67,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,1,0,False,True,False,0,2.198,True,True
+shc_slusi_gps:35_603_shc_2023-24.68,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,0,0,True,True,False,0,3.291,True,True
+shc_slusi_gps:35_603_shc_2023-24.70,Andaman And Nicobar Islands,Nicobars,ind7755_50km_110_46,Complete_All_5,0,7,0,False,True,False,0,3.283,True,True
+shc_slusi_gps:35_603_shc_2023-24.77,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.919,True,True
+shc_slusi_gps:35_603_shc_2023-24.82,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,7,0,False,True,False,0,2.851,True,True
+shc_slusi_gps:35_603_shc_2023-24.85,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,11.583,True,True
+shc_slusi_gps:35_603_shc_2023-24.91,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,2.851,True,True
+shc_slusi_gps:35_603_shc_2023-24.92,Andaman And Nicobar Islands,Nicobars,ind7755_50km_108_48,Complete_All_5,0,0,0,True,True,False,0,11.701,True,True
+shc_slusi_gps:35_603_shc_2023-24.98,Andaman And Nicobar Islands,Nicobars,ind7755_50km_109_46,Complete_All_5,0,7,0,False,True,False,0,2.764,True,True
+shc_slusi_gps:35_632_shc_2023-24.1,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.11,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.621,True,True
+shc_slusi_gps:35_632_shc_2023-24.13,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,3.878,True,True
+shc_slusi_gps:35_632_shc_2023-24.14,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.552,True,True
+shc_slusi_gps:35_632_shc_2023-24.19,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.2,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.20,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.21,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.912,True,True
+shc_slusi_gps:35_632_shc_2023-24.25,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.26,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.621,True,True
+shc_slusi_gps:35_632_shc_2023-24.27,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.36,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.395,True,True
+shc_slusi_gps:35_632_shc_2023-24.4,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.43,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.44,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:35_632_shc_2023-24.8,Andaman And Nicobar Islands,North And Middle Andaman,ind7755_50km_107_56,Complete_All_5,0,0,0,True,True,False,0,2.382,True,True
+shc_slusi_gps:3_31_shc_2023-24.483,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:3_31_shc_2023-24.484,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:3_31_shc_2023-24.510,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,0,1.722,True,True
+shc_slusi_gps:3_31_shc_2023-24.520,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:3_31_shc_2023-24.532,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:3_31_shc_2023-24.652,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,0,3.342,True,True
+shc_slusi_gps:3_31_shc_2023-24.724,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,2,7.74,True,True
+shc_slusi_gps:3_31_shc_2023-24.729,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:3_31_shc_2023-24.939,Punjab,Ferozepur,ind7755_50km_69_95,Complete_All_5,0,0,0,True,True,False,0,3.103,True,True
+shc_slusi_gps:3_38_shc_2023-24.1,Punjab,Moga,ind7755_50km_70_95,Complete_All_5,0,0,0,True,True,False,0,3.326,True,True
+shc_slusi_gps:3_41_shc_2023-24.1675,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.1676,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.1677,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.072,True,True
+shc_slusi_gps:3_41_shc_2023-24.1681,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.1682,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.1683,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.776,True,True
+shc_slusi_gps:3_41_shc_2023-24.1686,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.776,True,True
+shc_slusi_gps:3_41_shc_2023-24.1688,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.776,True,True
+shc_slusi_gps:3_41_shc_2023-24.2195,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.2196,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.2207,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.776,True,True
+shc_slusi_gps:3_41_shc_2023-24.2208,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.903,True,True
+shc_slusi_gps:3_41_shc_2023-24.2319,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.318,True,True
+shc_slusi_gps:3_41_shc_2023-24.2329,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.2834,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.958,True,True
+shc_slusi_gps:3_41_shc_2023-24.2835,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.2836,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.2973,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.3553,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.3565,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.776,True,True
+shc_slusi_gps:3_41_shc_2023-24.3674,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.3881,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.3883,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.3884,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.898,True,True
+shc_slusi_gps:3_41_shc_2023-24.4220,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.776,True,True
+shc_slusi_gps:3_41_shc_2023-24.4330,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.4445,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.793,True,True
+shc_slusi_gps:3_41_shc_2023-24.5034,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.826,True,True
+shc_slusi_gps:3_41_shc_2023-24.5204,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,1.854,True,True
+shc_slusi_gps:3_41_shc_2023-24.5527,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.4,True,True
+shc_slusi_gps:3_41_shc_2023-24.5630,Punjab,Patiala,ind7755_50km_71_97,Complete_All_5,0,0,0,True,True,False,0,2.045,True,True
+shc_slusi_gps:5_53_shc_2023-24.597,Uttarakhand,Pithoragarh,ind7755_50km_81_93,Complete_All_5,0,0,0,True,True,False,0,4.912,True,True
+shc_slusi_gps:5_57_shc_2023-24.13,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,3,10.696,True,True
+shc_slusi_gps:5_57_shc_2023-24.2763,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,7.052,True,True
+shc_slusi_gps:5_57_shc_2023-24.2766,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,6.796,True,True
+shc_slusi_gps:5_57_shc_2023-24.2772,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,5.794,True,True
+shc_slusi_gps:5_57_shc_2023-24.3325,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,6.297,True,True
+shc_slusi_gps:5_57_shc_2023-24.3326,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,6.552,True,True
+shc_slusi_gps:5_57_shc_2023-24.4142,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,7.341,True,True
+shc_slusi_gps:5_57_shc_2023-24.4647,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,6.153,True,True
+shc_slusi_gps:5_57_shc_2023-24.5038,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,6.685,True,True
+shc_slusi_gps:5_57_shc_2023-24.5637,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,5.821,True,True
+shc_slusi_gps:5_57_shc_2023-24.5720,Uttarakhand,Uttarkashi,ind7755_50km_77_95,Complete_All_5,0,0,0,True,True,False,2,7.676,True,True
+shc_slusi_gps:8_103_shc_2023-24.1514,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.598,True,True
+shc_slusi_gps:8_103_shc_2023-24.2539,Rajasthan,Jaisalmer,ind7755_50km_61_85,Complete_All_5,0,0,0,True,True,False,0,2.864,True,True
+shc_slusi_gps:8_103_shc_2023-24.2585,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.334,True,True
+shc_slusi_gps:8_103_shc_2023-24.2586,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.325,True,True
+shc_slusi_gps:8_103_shc_2023-24.2587,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.13,True,True
+shc_slusi_gps:8_103_shc_2023-24.2912,Rajasthan,Jaisalmer,ind7755_50km_61_85,Complete_All_5,0,0,0,True,True,False,0,6.177,True,True
+shc_slusi_gps:8_103_shc_2023-24.2917,Rajasthan,Jaisalmer,ind7755_50km_61_85,Complete_All_5,0,0,0,True,True,False,0,2.31,True,True
+shc_slusi_gps:8_103_shc_2023-24.2968,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.15,True,True
+shc_slusi_gps:8_103_shc_2023-24.2969,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.242,True,True
+shc_slusi_gps:8_103_shc_2023-24.305,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.222,True,True
+shc_slusi_gps:8_103_shc_2023-24.5075,Rajasthan,Jaisalmer,ind7755_50km_61_85,Complete_All_5,0,0,0,True,True,False,0,6.912,True,True
+shc_slusi_gps:8_103_shc_2023-24.5092,Rajasthan,Jaisalmer,ind7755_50km_61_85,Complete_All_5,0,0,0,True,True,False,0,3.195,True,True
+shc_slusi_gps:8_103_shc_2023-24.535,Rajasthan,Jaisalmer,ind7755_50km_61_85,Complete_All_5,0,0,0,True,True,False,0,2.324,True,True
+shc_slusi_gps:8_103_shc_2023-24.54,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.404,True,True
+shc_slusi_gps:8_103_shc_2023-24.5406,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.259,True,True
+shc_slusi_gps:8_103_shc_2023-24.5579,Rajasthan,Jaisalmer,ind7755_50km_61_85,Complete_All_5,0,0,0,True,True,False,0,3.434,True,True
+shc_slusi_gps:8_103_shc_2023-24.5586,Rajasthan,Jaisalmer,ind7755_50km_60_85,Complete_All_5,0,0,0,True,True,False,0,3.124,True,True
+shc_slusi_gps:8_103_shc_2023-24.593,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.254,True,True
+shc_slusi_gps:8_103_shc_2023-24.595,Rajasthan,Jaisalmer,ind7755_50km_62_88,Complete_All_5,0,0,0,True,True,False,0,2.31,True,True
+shc_slusi_gps:8_103_shc_2023-24.64,Rajasthan,Jaisalmer,ind7755_50km_63_88,Complete_All_5,0,0,0,True,True,False,0,2.304,True,True
+shc_slusi_gps:8_104_shc_2023-24.1554,Rajasthan,Jalore,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,4.041,True,True
+shc_slusi_gps:8_90_shc_2023-24.1287,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.829,True,True
+shc_slusi_gps:8_90_shc_2023-24.1288,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.208,True,True
+shc_slusi_gps:8_90_shc_2023-24.1292,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.232,True,True
+shc_slusi_gps:8_90_shc_2023-24.1293,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.208,True,True
+shc_slusi_gps:8_90_shc_2023-24.1298,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.784,True,True
+shc_slusi_gps:8_90_shc_2023-24.1442,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.22,True,True
+shc_slusi_gps:8_90_shc_2023-24.1477,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.497,True,True
+shc_slusi_gps:8_90_shc_2023-24.1482,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.208,True,True
+shc_slusi_gps:8_90_shc_2023-24.1518,Rajasthan,Barmer,ind7755_50km_61_85,Complete_All_5,0,0,0,True,True,False,0,3.17,True,True
+shc_slusi_gps:8_90_shc_2023-24.1531,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.702,True,True
+shc_slusi_gps:8_90_shc_2023-24.1780,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.298,True,True
+shc_slusi_gps:8_90_shc_2023-24.373,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,1,4.048,True,True
+shc_slusi_gps:8_90_shc_2023-24.380,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,3.362,True,True
+shc_slusi_gps:8_90_shc_2023-24.50,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.442,True,True
+shc_slusi_gps:8_90_shc_2023-24.54,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.208,True,True
+shc_slusi_gps:8_90_shc_2023-24.947,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,1,4.048,True,True
+shc_slusi_gps:8_90_shc_2023-24.957,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.702,True,True
+shc_slusi_gps:8_90_shc_2023-24.958,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.22,True,True
+shc_slusi_gps:8_90_shc_2023-24.961,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.208,True,True
+shc_slusi_gps:8_90_shc_2023-24.962,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.208,True,True
+shc_slusi_gps:8_90_shc_2023-24.965,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.22,True,True
+shc_slusi_gps:8_90_shc_2023-24.966,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.687,True,True
+shc_slusi_gps:8_90_shc_2023-24.967,Rajasthan,Barmer,ind7755_50km_62_82,Complete_All_5,0,0,0,True,True,False,0,2.784,True,True

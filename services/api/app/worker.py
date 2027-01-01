@@ -19,6 +19,9 @@ celery_app.conf.update(
     broker_transport_options={"visibility_timeout": 7200},
     # Concurrency - match 8 vCPU / 16 GB RAM spec
     worker_concurrency=4,
+    # Fetch one task at a time so fast soil/weather tasks aren't trapped behind
+    # long-running vegetation backfill jobs in worker prefetch buffers.
+    worker_prefetch_multiplier=1,
     # Timeouts
     task_time_limit=1800,  # 30 min hard kill
     task_soft_time_limit=1500,  # 25 min soft warning
@@ -30,6 +33,8 @@ celery_app.conf.update(
     include=[
         "app.tasks.ndvi",
         "app.tasks.vegetation",
+        "app.tasks.sar",
+        "app.tasks.landsat",
         "app.tasks.weather",
         "app.tasks.backfill",
         "app.tasks.soil",

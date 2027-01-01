@@ -1,0 +1,326 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at_utc": "2026-12-12T06:46:44.289431+00:00",
+  "search_config_path": "AGRIFUSION_HYPERPARAMETER_SEARCH_CONFIG.json",
+  "candidates_total": 80,
+  "candidates_succeeded": 80,
+  "candidates_failed": 0,
+  "experiments": [
+    {
+      "experiment_id": "phase6_step4_ph_clean_random_forest_optimized",
+      "target": "ph_clean",
+      "algorithm": "optimized_random_forest",
+      "search_id": "phase6_step4_spatial_cv_search_v1",
+      "selected_hyperparameters": {
+        "bootstrap": true,
+        "max_depth": 20,
+        "max_features": 0.7,
+        "max_samples": 1.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 300
+      },
+      "tuning_cv_mean_mae": 0.5617717675965522,
+      "validation_metrics": {
+        "mae": 0.5213463301890727,
+        "rmse": 0.6833603894166821,
+        "r2": 0.4285094039665205,
+        "mean_bias_pred_minus_true": -0.13130054018140974,
+        "median_absolute_error": 0.42361702449965977,
+        "mean_true": 7.276767333333333,
+        "mean_predicted": 7.1454667931519245
+      },
+      "training_diagnostics": {
+        "mae": 0.22765197750930805,
+        "rmse": 0.31469893425749135,
+        "r2": 0.9162191890065188,
+        "mean_bias_pred_minus_true": -0.0023383804584656918,
+        "median_absolute_error": 0.16723511877920538,
+        "mean_true": 6.920995828571428,
+        "mean_predicted": 6.918657448112962
+      },
+      "training_seconds": 25.67575450000004,
+      "artifact_path": "services\\api\\model_development\\phase6_step4_output\\ph_clean_random_forest_optimized_model.joblib",
+      "artifact_sha256": "8bf56371a55aa37fb65758052a6e1785bb62fe8f565d07d8ecc4840f151fee4e"
+    },
+    {
+      "experiment_id": "phase6_step4_ph_clean_xgboost_optimized",
+      "target": "ph_clean",
+      "algorithm": "optimized_xgboost",
+      "search_id": "phase6_step4_spatial_cv_search_v1",
+      "selected_hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 3,
+        "n_estimators": 500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 3.0,
+        "subsample": 0.8
+      },
+      "tuning_cv_mean_mae": 0.543264935193852,
+      "validation_metrics": {
+        "mae": 0.5186482255528768,
+        "rmse": 0.6783998223186805,
+        "r2": 0.43677628055549644,
+        "mean_bias_pred_minus_true": -0.09796885329945879,
+        "median_absolute_error": 0.4101316165924067,
+        "mean_true": 7.276767333333333,
+        "mean_predicted": 7.178798480033874
+      },
+      "training_diagnostics": {
+        "mae": 0.03023273880615234,
+        "rmse": 0.044878791043655435,
+        "r2": 0.9982961305577183,
+        "mean_bias_pred_minus_true": 9.79263331822001e-05,
+        "median_absolute_error": 0.019549465179443448,
+        "mean_true": 6.920995828571428,
+        "mean_predicted": 6.921093754904611
+      },
+      "training_seconds": 27.139069900000322,
+      "artifact_path": "services\\api\\model_development\\phase6_step4_output\\ph_clean_xgboost_optimized_model.json",
+      "artifact_sha256": "b301d0e6ce0978abea370a5ba845184e18d54f4924fb1402be4d40ee7caebc26"
+    },
+    {
+      "experiment_id": "phase6_step4_oc_pct_clean_random_forest_optimized",
+      "target": "oc_pct_clean",
+      "algorithm": "optimized_random_forest",
+      "search_id": "phase6_step4_spatial_cv_search_v1",
+      "selected_hyperparameters": {
+        "bootstrap": true,
+        "max_depth": 12,
+        "max_features": 0.5,
+        "max_samples": 0.6,
+        "min_samples_leaf": 20,
+        "min_samples_split": 5,
+        "n_estimators": 150
+      },
+      "tuning_cv_mean_mae": 0.27790288671163044,
+      "validation_metrics": {
+        "mae": 0.25977986029197964,
+        "rmse": 0.39715761591915355,
+        "r2": 0.16510069177400677,
+        "mean_bias_pred_minus_true": 0.0072907925746345465,
+        "median_absolute_error": 0.18919269360313773,
+        "mean_true": 0.5708011333333333,
+        "mean_predicted": 0.5780919259079679
+      },
+      "training_diagnostics": {
+        "mae": 0.23953676815234712,
+        "rmse": 0.4645302869052835,
+        "r2": 0.29354437515981835,
+        "mean_bias_pred_minus_true": 0.0009207416431595772,
+        "median_absolute_error": 0.16183237671365763,
+        "mean_true": 0.6345575714285715,
+        "mean_predicted": 0.635478313071731
+      },
+      "training_seconds": 5.7539988000007725,
+      "artifact_path": "services\\api\\model_development\\phase6_step4_output\\oc_pct_clean_random_forest_optimized_model.joblib",
+      "artifact_sha256": "3b1f762fb066d5cdb1f2c41b1143d65e7a56d7f1bb4fe0994ce6fc30cc116d48"
+    },
+    {
+      "experiment_id": "phase6_step4_oc_pct_clean_xgboost_optimized",
+      "target": "oc_pct_clean",
+      "algorithm": "optimized_xgboost",
+      "search_id": "phase6_step4_spatial_cv_search_v1",
+      "selected_hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.5,
+        "learning_rate": 0.01,
+        "max_depth": 6,
+        "min_child_weight": 5,
+        "n_estimators": 750,
+        "reg_alpha": 0.1,
+        "reg_lambda": 10.0,
+        "subsample": 0.8
+      },
+      "tuning_cv_mean_mae": 0.2773132972392934,
+      "validation_metrics": {
+        "mae": 0.25763565066456795,
+        "rmse": 0.3989014192341314,
+        "r2": 0.15775299735992998,
+        "mean_bias_pred_minus_true": -0.0029641759283224756,
+        "median_absolute_error": 0.1797170535326004,
+        "mean_true": 0.5708011333333333,
+        "mean_predicted": 0.5678369574050108
+      },
+      "training_diagnostics": {
+        "mae": 0.1955457704139471,
+        "rmse": 0.33089856855306193,
+        "r2": 0.6415351350353563,
+        "mean_bias_pred_minus_true": -0.004146966481191772,
+        "median_absolute_error": 0.14327267410755154,
+        "mean_true": 0.6345575714285715,
+        "mean_predicted": 0.6304106049473797
+      },
+      "training_seconds": 10.347840899999937,
+      "artifact_path": "services\\api\\model_development\\phase6_step4_output\\oc_pct_clean_xgboost_optimized_model.json",
+      "artifact_sha256": "34df200058ecaa2b8e5d56c8fb12eb134ae3e8307d99d22f6f08c35427a2e637"
+    }
+  ],
+  "residual_diagnostics": [
+    {
+      "target": "ph_clean",
+      "algorithm": "optimized_random_forest",
+      "val_mae": 0.5213463301890727,
+      "complete_count": 1446,
+      "complete_mae": 0.5142433906548961,
+      "partial_count": 54,
+      "partial_mae": 0.7115472666042456,
+      "moran_i_50km_blocks": 0.24841795417478368,
+      "state_top5_worst_mae": {
+        "Goa": 1.7631,
+        "Ladakh": 1.2365,
+        "Assam": 0.923,
+        "Tripura": 0.811,
+        "Odisha": 0.7628
+      },
+      "acidic_ph_lt_5_5_count": 79,
+      "acidic_ph_lt_5_5_bias": 1.2225681846060297,
+      "alkaline_ph_gt_8_0_count": 289,
+      "alkaline_ph_gt_8_0_bias": -0.7473336668372436
+    },
+    {
+      "target": "ph_clean",
+      "algorithm": "optimized_xgboost",
+      "val_mae": 0.5186482255528768,
+      "complete_count": 1446,
+      "complete_mae": 0.5111831379701817,
+      "partial_count": 54,
+      "partial_mae": 0.7185466819339328,
+      "moran_i_50km_blocks": 0.1990341250388448,
+      "state_top5_worst_mae": {
+        "Goa": 1.546,
+        "Ladakh": 1.1873,
+        "Tamil Nadu": 0.7773,
+        "Bihar": 0.7461,
+        "Andhra Pradesh": 0.7226
+      },
+      "acidic_ph_lt_5_5_count": 79,
+      "acidic_ph_lt_5_5_bias": 1.0894969565958916,
+      "alkaline_ph_gt_8_0_count": 289,
+      "alkaline_ph_gt_8_0_bias": -0.6792413850936097
+    },
+    {
+      "target": "oc_pct_clean",
+      "algorithm": "optimized_random_forest",
+      "val_mae": 0.25977986029197964,
+      "complete_count": 1446,
+      "complete_mae": 0.26111297584438986,
+      "partial_count": 54,
+      "partial_mae": 0.22408198827744005,
+      "moran_i_50km_blocks": 0.12167699145768279,
+      "state_top5_worst_mae": {
+        "Himachal Pradesh": 1.0174,
+        "Jammu And Kashmir": 0.9284,
+        "Uttarakhand": 0.5509,
+        "Arunachal Pradesh": 0.541,
+        "Tripura": 0.4647
+      },
+      "low_oc_le_0_3_count": 371,
+      "low_oc_le_0_3_bias": 0.2955592024803158,
+      "high_oc_ge_1_0_count": 164,
+      "high_oc_ge_1_0_bias": -0.7944464223509307
+    },
+    {
+      "target": "oc_pct_clean",
+      "algorithm": "optimized_xgboost",
+      "val_mae": 0.25763565066456795,
+      "complete_count": 1446,
+      "complete_mae": 0.2582776543410982,
+      "partial_count": 54,
+      "partial_mae": 0.24044421888192496,
+      "moran_i_50km_blocks": 0.09072188263832175,
+      "state_top5_worst_mae": {
+        "Jammu And Kashmir": 1.0439,
+        "Himachal Pradesh": 1.0128,
+        "Goa": 0.8432,
+        "Uttarakhand": 0.5896,
+        "Arunachal Pradesh": 0.5378
+      },
+      "low_oc_le_0_3_count": 371,
+      "low_oc_le_0_3_bias": 0.275175955410145,
+      "high_oc_ge_1_0_count": 164,
+      "high_oc_ge_1_0_bias": -0.7752989969640243
+    }
+  ],
+  "charts": [
+    {
+      "name": "search_convergence_tuning_cv",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\search_convergence_tuning_cv.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\search_convergence_tuning_cv.svg"
+    },
+    {
+      "name": "candidate_mae_distributions",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\candidate_mae_distributions.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\candidate_mae_distributions.svg"
+    },
+    {
+      "name": "top_candidate_configurations",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\top_candidate_configurations.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\top_candidate_configurations.svg"
+    },
+    {
+      "name": "ph_clean_eight_model_comparison",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\ph_clean_eight_model_comparison.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\ph_clean_eight_model_comparison.svg"
+    },
+    {
+      "name": "ph_clean_untuned_vs_optimized",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\ph_clean_untuned_vs_optimized.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\ph_clean_untuned_vs_optimized.svg"
+    },
+    {
+      "name": "oc_pct_clean_eight_model_comparison",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\oc_pct_clean_eight_model_comparison.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\oc_pct_clean_eight_model_comparison.svg"
+    },
+    {
+      "name": "oc_pct_clean_untuned_vs_optimized",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\oc_pct_clean_untuned_vs_optimized.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\oc_pct_clean_untuned_vs_optimized.svg"
+    },
+    {
+      "name": "spatial_cv_fold_performance",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\spatial_cv_fold_performance.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\spatial_cv_fold_performance.svg"
+    },
+    {
+      "name": "ph_clean_random_forest_optimized_val_diagnostics",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\ph_clean_random_forest_optimized_val_diagnostics.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\ph_clean_random_forest_optimized_val_diagnostics.svg"
+    },
+    {
+      "name": "ph_clean_xgboost_optimized_val_diagnostics",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\ph_clean_xgboost_optimized_val_diagnostics.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\ph_clean_xgboost_optimized_val_diagnostics.svg"
+    },
+    {
+      "name": "oc_pct_clean_random_forest_optimized_val_diagnostics",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\oc_pct_clean_random_forest_optimized_val_diagnostics.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\oc_pct_clean_random_forest_optimized_val_diagnostics.svg"
+    },
+    {
+      "name": "oc_pct_clean_xgboost_optimized_val_diagnostics",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\oc_pct_clean_xgboost_optimized_val_diagnostics.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\oc_pct_clean_xgboost_optimized_val_diagnostics.svg"
+    },
+    {
+      "name": "train_cv_validation_mae_gaps",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\train_cv_validation_mae_gaps.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\train_cv_validation_mae_gaps.svg"
+    },
+    {
+      "name": "paired_block_bootstrap_cis",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\paired_block_bootstrap_cis.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\paired_block_bootstrap_cis.svg"
+    },
+    {
+      "name": "performance_vs_compute_cost",
+      "png": "services\\api\\model_development\\phase6_step4_output\\charts\\performance_vs_compute_cost.png",
+      "svg": "services\\api\\model_development\\phase6_step4_output\\charts\\performance_vs_compute_cost.svg"
+    }
+  ],
+  "independent_test_locked": true
+}

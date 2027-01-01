@@ -1,0 +1,240 @@
+{
+  "phase": "Phase 8 Step 4",
+  "scope": "offline_secure_model_loading_unified_inference_engine_worker_prototype_and_benchmarks",
+  "private_excluded": true,
+  "caches_excluded": true,
+  "artifact_count": 46,
+  "total_bytes": 1093770,
+  "artifacts": [
+    {
+      "path": "AGRIFUSION_EXPERIMENTAL_PREDICTION_POLICY.md",
+      "bytes": 1032,
+      "sha256": "b31921af339b1d82e4fe3ceaaba109f8e70a3b358e4db2cd699985c926823845"
+    },
+    {
+      "path": "AGRIFUSION_FROZEN_PREPROCESSING_INTEGRATION.md",
+      "bytes": 709,
+      "sha256": "381c3f1f74f6e4ded9ec3baf88e7c10c60442eb2a630f884bf1bffa3d96b980e"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_ARTIFACT_INTEGRITY_AUDIT.md",
+      "bytes": 1622,
+      "sha256": "267ab2bf27a90867d2fa879f460d9d030a7b6ad4b85076ad905d968189895b22"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_ENGINE_ARCHITECTURE.md",
+      "bytes": 456,
+      "sha256": "c9e3061f780a0ab5a1e65a385761d5bc3742d769f5acb928511d75413780ef3d"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_ENGINE_USER_GUIDE.md",
+      "bytes": 444,
+      "sha256": "cd592c880e6ffd52fe81c17fa54eb1ddbc23cd8b281f7182edbc115ed9c471ae"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_ERROR_HANDLING.md",
+      "bytes": 669,
+      "sha256": "21c366490a6efd423dea930fb01d1eb90b8e9010c197648b327c92e1e6fd26c3"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_LATENCY_BENCHMARK.csv",
+      "bytes": 968,
+      "sha256": "809ed1a6644fcc7a57e9cc6ec6608eb4bd00c8268c911ea19d195162ad0ec74e"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_MEMORY_BENCHMARK.csv",
+      "bytes": 946,
+      "sha256": "5281dd77b540d058f4bc7e2972e6c898c98738e778fb5a10d0133da8f690bc73"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_MODEL_REGISTRY_V1.json",
+      "bytes": 45978,
+      "sha256": "2d23e13655477dd6467ab58431c20dfc6eb801858b5116a3a7d5675bb6ef7b75"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_NUMERICAL_PARITY.csv",
+      "bytes": 1731,
+      "sha256": "749a7ad73f64c4f9c6efc64f07f54f784a388d1cd807d0091df34d7e26534926"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_NUMERICAL_PROTOCOL.json",
+      "bytes": 814,
+      "sha256": "1f791e1ff5ac25050bffc0809b91644d18d082d1180ca344501ea7538097d501"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_OOD_POLICY.md",
+      "bytes": 1380,
+      "sha256": "ff73516ea7c1c25340b88e70e8f13cf63bbc643c25e6b763784ad422b50841f8"
+    },
+    {
+      "path": "AGRIFUSION_INFERENCE_REPRODUCIBILITY_REPORT.md",
+      "bytes": 2041,
+      "sha256": "be6409d52f859265156185a6b25e65f68f0e8ab7123f46c7fe219a341ad7d2cb"
+    },
+    {
+      "path": "AGRIFUSION_MISSING_MODALITY_INFERENCE_REPORT.md",
+      "bytes": 673,
+      "sha256": "df0f5cdce2d63e462c699acc760f3763358533dbff77fca5fb3b04f0ab4e75e2"
+    },
+    {
+      "path": "AGRIFUSION_MODEL_INPUT_CONTRACT.json",
+      "bytes": 3750,
+      "sha256": "d7bdf4add14af6f2743cd55a7674d2f27638521bdf016b6f57266857c3ea9e0c"
+    },
+    {
+      "path": "AGRIFUSION_MODEL_LOADING_BENCHMARK.csv",
+      "bytes": 1111,
+      "sha256": "1b7d1af5a48358891a4edd2bd09a0d2e16d1e94e4e4ecf63e9c6a05778c96246"
+    },
+    {
+      "path": "AGRIFUSION_MODEL_OUTPUT_CONTRACT.json",
+      "bytes": 1130,
+      "sha256": "6ffd3c4ee8da407d729ef4571c2d822d37b5d8178cfcd61da42d36dd34c47bf2"
+    },
+    {
+      "path": "AGRIFUSION_MODEL_RUNTIME_COMPATIBILITY.csv",
+      "bytes": 1216,
+      "sha256": "a8e933038baf3b41ca06b96e50aa8e19878f2d79f7423a6b25ed1b15645020cc"
+    },
+    {
+      "path": "AGRIFUSION_MULTITASK_INFERENCE_VERIFICATION.md",
+      "bytes": 541,
+      "sha256": "f82cc95bd2b716de8645aa29934436e86be727458e360afffb2e7e199959e157"
+    },
+    {
+      "path": "AGRIFUSION_OPTION_D_WORKER_PROTOTYPE.md",
+      "bytes": 815,
+      "sha256": "10f20338f297856181b246dfd81c2a1b26dfe0e131c5082bc53cfc4033c4f52c"
+    },
+    {
+      "path": "AGRIFUSION_PHASE_8_STEP_4_UPDATED_GATES.csv",
+      "bytes": 6908,
+      "sha256": "85fd6ac289c958c385b5012ad0a7fb8ffa7cb473621b688d11e40dc9758a8c70"
+    },
+    {
+      "path": "AGRIFUSION_PHASE_8_STEP_5_RELIABILITY_HANDOVER.md",
+      "bytes": 1190,
+      "sha256": "1d582133f148cc1bd59cbfbfde64ff4dd91cd9477205c4c0e20b392bb0ab9ada"
+    },
+    {
+      "path": "AGRIFUSION_PINNED_RUNTIME_RECOMMENDATION.md",
+      "bytes": 1383,
+      "sha256": "d8b5b1604d0ae80476775a580806db0a73699e9a036f6fc9c6c33cf73876c6d2"
+    },
+    {
+      "path": "AGRIFUSION_SECURE_MODEL_LOADING_REPORT.md",
+      "bytes": 1690,
+      "sha256": "2185c823157d238cb3b51f0a0bd11651b8de27e10c675c57084dbe8b51b217d5"
+    },
+    {
+      "path": "AGRIFUSION_WORKER_JOB_CONTRACT.json",
+      "bytes": 511,
+      "sha256": "41d990909e73b2f04709b8390461f52af6885851ae3e1bdfc4e104bbff0b456a"
+    },
+    {
+      "path": "AGRIFUSION_WORKER_RESOURCE_RECOMMENDATION.md",
+      "bytes": 3383,
+      "sha256": "73a588ecdf969120757bfb1e2ac71ef11b9ef72a741a405c82c35ebdfe0d8423"
+    },
+    {
+      "path": "AGRIFUSION_WORKER_SECURITY_REPORT.md",
+      "bytes": 552,
+      "sha256": "f331b309be5dd925c031d8efb62cd93a35dfca8c3d9df07f3fcfc5af330a3443"
+    },
+    {
+      "path": "charts/chart_01_numerical_parity_10_heads.png",
+      "bytes": 83945,
+      "sha256": "76885918179df4bff9758d5514f7a5b2b7d8ae845228c2a4086c80d676a211f3"
+    },
+    {
+      "path": "charts/chart_01_numerical_parity_10_heads.svg",
+      "bytes": 91710,
+      "sha256": "6124fd00fd678f126597f3cad0901a5694fe1fac81e8aef9f9d533419ee361c2"
+    },
+    {
+      "path": "charts/chart_02_loading_and_warm_latency.png",
+      "bytes": 83408,
+      "sha256": "1f217f3fafd47dc951f3dbf08f92d554d7d2e205bc5930e8a6500e0c47ae65ce"
+    },
+    {
+      "path": "charts/chart_02_loading_and_warm_latency.svg",
+      "bytes": 79997,
+      "sha256": "b06c0b2d9b7e0d5686569b57442d999aa17e97c4368626767580d9c033c76061"
+    },
+    {
+      "path": "charts/chart_03_throughput_and_peak_memory.png",
+      "bytes": 98733,
+      "sha256": "be49b1b86349988e7d2ca9575a32a7cbd063e48999fb83650f9ac493d5dc8d5a"
+    },
+    {
+      "path": "charts/chart_03_throughput_and_peak_memory.svg",
+      "bytes": 85278,
+      "sha256": "10f6e353fbc44e8748ce0b8f37c6644a3d38148957ebb9351094fda7d7c29bc3"
+    },
+    {
+      "path": "charts/chart_04_updated_deployment_gates.png",
+      "bytes": 47178,
+      "sha256": "797aa4a533101c66be5c12527f072c5ce7508c0a6812ea711c9e2d87e451d0a5"
+    },
+    {
+      "path": "charts/chart_04_updated_deployment_gates.svg",
+      "bytes": 59097,
+      "sha256": "ed9d522facaf70afab21d5223187d37df8be2e86ca654f7f3c2f7667d49c72ef"
+    },
+    {
+      "path": "diagrams/diag_01_unified_inference_architecture.png",
+      "bytes": 211860,
+      "sha256": "de3eea8c9bbf6426869f2135a83176d784ddffb3df196a4b80740512e9ceb0cf"
+    },
+    {
+      "path": "diagrams/diag_01_unified_inference_architecture.svg",
+      "bytes": 145615,
+      "sha256": "087d0ca07bea7ac8d5f6ed5e24b924553155c4a1de128db12309b31a3fb9370f"
+    },
+    {
+      "path": "logs/phase8_step4_summary.json",
+      "bytes": 1436,
+      "sha256": "f64b3e4650487712a7818fa3266490ad29d579de36a08283332b3af3bb7f836d"
+    },
+    {
+      "path": "PHASE_8_STEP_4_INFERENCE_ENGINE_REPORT.md",
+      "bytes": 1864,
+      "sha256": "abce9d4901950070a39ebe0c7a67823fa1f4d9629439187995b5e570013160eb"
+    },
+    {
+      "path": "PHASE_8_STEP_4_PROGRESS_HANDOVER.md",
+      "bytes": 2185,
+      "sha256": "fac323347b5a8aaeb3ca09a4f161e47c802fb96e488ebd5db0246ccd378b484d"
+    },
+    {
+      "path": "tests/test_phase8_step4_inference.py",
+      "bytes": 13491,
+      "sha256": "5c7191a4182999fd0aabb0bc74f165674767d991e7bb9a86ad59c73d0c11312b"
+    },
+    {
+      "path": "worker_prototype/Dockerfile.cpu-worker",
+      "bytes": 1565,
+      "sha256": "5393dbc9beabb1e6a95bcd9dd62975ef792c97ffd1a3b614a58dfebf4104f596"
+    },
+    {
+      "path": "worker_prototype/README_OFFLINE_SMOKE.md",
+      "bytes": 1232,
+      "sha256": "1724f5fee05093fca606b0bde1659d36af42c2ca936941bb2da8e8cdcd613c67"
+    },
+    {
+      "path": "worker_prototype/requirements-py311-tabular.txt",
+      "bytes": 238,
+      "sha256": "9c3e7346352748272599c16e7ef70eccaaa2301790a2910c004947fdadc3d4c1"
+    },
+    {
+      "path": "worker_prototype/requirements-py314-torch.txt",
+      "bytes": 374,
+      "sha256": "898de71424e6fa6784d252cba2f08215c2979097f747f1cf55a012d78207e687"
+    },
+    {
+      "path": "worker_prototype/worker-config.dev.yaml",
+      "bytes": 921,
+      "sha256": "747ebe1b82b7c833771eefb4f814a288fffed612e839f327e8983cbe28030c20"
+    }
+  ]
+}

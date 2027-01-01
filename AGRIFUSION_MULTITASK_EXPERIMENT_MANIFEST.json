@@ -1,0 +1,24 @@
+{
+  "schema_version": "6.7.0",
+  "generated_at_utc": "2026-12-17T16:28:47.396800+00:00",
+  "completed_multitask_configs": [
+    "M01",
+    "M02",
+    "M03",
+    "M03_cap",
+    "M04",
+    "M05"
+  ],
+  "total_joint_models": 6,
+  "total_cv_fits": 30,
+  "total_dev_fits": 6,
+  "extra_seed_fits": 24,
+  "loss_diagnostic_cv_fits": 10,
+  "strongest_joint_model": "M03",
+  "strongest_mt_by_target": {
+    "ph_clean": "M03_cap",
+    "oc_pct_clean": "M02"
+  },
+  "locked_test_set_untouched": true,
+  "deployed_to_live_app": false
+}

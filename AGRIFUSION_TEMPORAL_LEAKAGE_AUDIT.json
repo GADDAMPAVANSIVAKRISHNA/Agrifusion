@@ -1,0 +1,76 @@
+{
+  "audit_timestamp_utc": "2026-12-10T18:01:05.146626+00:00",
+  "policy": "All satellite acquisitions and daily meteorological archive observations must strictly satisfy obs_date <= sample_date; no target soil laboratory values or co-measured targets may appear in predictor feature sets.",
+  "stages": {
+    "stage_1000": {
+      "rows_verified": 1000,
+      "unique_sample_uids": 1000,
+      "unique_location_groups": 1000,
+      "future_s1_acquisitions": 0,
+      "future_s2_acquisitions": 0,
+      "future_landsat_acquisitions": 0,
+      "future_weather_observations": 0,
+      "future_sequence_observations": 0,
+      "min_lags_days_before_ref": {
+        "s1_min_days_before_ref": 0,
+        "s2_min_days_before_ref": 0,
+        "ls_min_days_before_ref": 0
+      },
+      "max_wx_future_excluded_count": 271,
+      "zero_temporal_leakage": true
+    },
+    "stage_5000": {
+      "rows_verified": 5000,
+      "unique_sample_uids": 5000,
+      "unique_location_groups": 5000,
+      "future_s1_acquisitions": 0,
+      "future_s2_acquisitions": 0,
+      "future_landsat_acquisitions": 0,
+      "future_weather_observations": 0,
+      "future_sequence_observations": 0,
+      "min_lags_days_before_ref": {
+        "s1_min_days_before_ref": 0,
+        "s2_min_days_before_ref": 0,
+        "ls_min_days_before_ref": 0
+      },
+      "max_wx_future_excluded_count": 449,
+      "zero_temporal_leakage": true
+    },
+    "stage_10000": {
+      "rows_verified": 10000,
+      "unique_sample_uids": 10000,
+      "unique_location_groups": 10000,
+      "future_s1_acquisitions": 0,
+      "future_s2_acquisitions": 0,
+      "future_landsat_acquisitions": 0,
+      "future_weather_observations": 0,
+      "future_sequence_observations": 0,
+      "min_lags_days_before_ref": {
+        "s1_min_days_before_ref": 0,
+        "s2_min_days_before_ref": 0,
+        "ls_min_days_before_ref": 0
+      },
+      "max_wx_future_excluded_count": 449,
+      "zero_temporal_leakage": true
+    }
+  },
+  "predictor_allowlist_verification": {
+    "soil_shc_ph": {
+      "denied_overlap_count": 0,
+      "denied_overlap_cols": []
+    },
+    "soil_shc_oc_pct": {
+      "denied_overlap_count": 0,
+      "denied_overlap_cols": []
+    },
+    "soil_shc_avail_n_kg_ha": {
+      "denied_overlap_count": 0,
+      "denied_overlap_cols": []
+    },
+    "soil_shc_ec_ds_m": {
+      "denied_overlap_count": 0,
+      "denied_overlap_cols": []
+    }
+  },
+  "overall_pass": true
+}

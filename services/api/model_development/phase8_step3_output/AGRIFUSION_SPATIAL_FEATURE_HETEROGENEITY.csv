@@ -1,0 +1,23 @@
+field_alias,variable,data_source_compatibility_label,scene_count,avg_mean,avg_within_field_std,avg_p90_minus_p10,avg_range,interpretation_caveat
+Field_11_populated,NDVI,S2_PC_LIVE_INCOMPATIBLE,1,0.446,0.0969,0.2593,0.3745,Mixed pixels + single scene; NOT soil pH/OC variation
+Field_11_populated,EVI,S2_PC_LIVE_INCOMPATIBLE,1,0.3586,0.0838,0.221,0.3241,Single scene
+Field_11_populated,SAVI,S2_PC_LIVE_INCOMPATIBLE,1,0.3321,0.069,0.1838,0.2682,Single scene
+Field_11_populated,NDMI,S2_PC_LIVE_INCOMPATIBLE,1,-0.009,0.0592,0.1603,0.2226,Near-zero mean -> CV omitted
+Field_11_populated,NDWI,S2_PC_LIVE_INCOMPATIBLE,1,-0.4852,0.0622,0.1724,0.2462,Negative scale -> CV omitted
+Field_11_populated,VV_dB,S1_PC_RTC_GAMMA0_LEE_INCOMPATIBLE,8,-8.9399,1.1205,2.9837,4.4706,dB log scale -> CV omitted; Lee smoothed
+Field_11_populated,VH_dB,S1_PC_RTC_GAMMA0_LEE_INCOMPATIBLE,8,-14.6979,1.5339,3.9865,6.5771,dB log scale -> CV omitted; Lee smoothed
+Field_11_populated,RVI,S1_PC_RTC_GAMMA0_LEE_INCOMPATIBLE,8,0.8652,0.2219,0.5778,0.9554,Speckle + canopy
+Field_11_populated,LANDSAT_NDVI,LS_PC_C2_L2_30M_EXPLORATORY,14,0.4828,0.0495,0.1211,0.172,High boundary pixel share
+Field_11_populated,LANDSAT_NDMI,LS_PC_C2_L2_30M_EXPLORATORY,14,0.0675,0.0451,0.111,0.1575,Near-zero mean -> CV omitted
+Field_11_populated,LANDSAT_LST_C,LS_PC_TIRS_100M_RESAMPLED_30M,14,35.7207,0.5162,1.3544,1.7348,<1 native TIRS px (avg 0.918); 14/14 warn
+Field_43_populated,NDVI,S2_PC_LIVE_INCOMPATIBLE,35,0.5025,0.0797,0.1987,0.4036,Elongated border/mixed pixels + holes
+Field_43_populated,EVI,S2_PC_LIVE_INCOMPATIBLE,35,0.3307,0.0503,0.1222,0.278,Multi-date avg
+Field_43_populated,SAVI,S2_PC_LIVE_INCOMPATIBLE,35,0.3162,0.0421,0.1024,0.2313,Multi-date avg
+Field_43_populated,NDMI,S2_PC_LIVE_INCOMPATIBLE,34,-0.0123,0.062,0.1469,0.3587,Near-zero mean -> CV omitted
+Field_43_populated,NDWI,S2_PC_LIVE_INCOMPATIBLE,35,-0.526,0.0425,0.1041,0.2327,Negative scale -> CV omitted
+Field_43_populated,VV_dB,S1_PC_RTC_GAMMA0_LEE_INCOMPATIBLE,13,-9.5748,1.5335,3.9806,7.7687,dB log scale -> CV omitted; Lee smoothed
+Field_43_populated,VH_dB,S1_PC_RTC_GAMMA0_LEE_INCOMPATIBLE,13,-15.4192,1.8002,4.7532,8.6852,dB log scale -> CV omitted; Lee smoothed
+Field_43_populated,RVI,S1_PC_RTC_GAMMA0_LEE_INCOMPATIBLE,13,0.8562,0.2538,0.6372,1.3426,Speckle + canopy
+Field_43_populated,LANDSAT_NDVI,LS_PC_C2_L2_30M_EXPLORATORY,14,0.465,0.0741,0.182,0.2916,Elongated border/mixed pixels
+Field_43_populated,LANDSAT_NDMI,LS_PC_C2_L2_30M_EXPLORATORY,14,0.0505,0.065,0.1615,0.2567,Near-zero mean -> CV omitted
+Field_43_populated,LANDSAT_LST_C,LS_PC_TIRS_100M_RESAMPLED_30M,14,34.5677,1.6616,4.3568,6.4041,~3.371 native TIRS px; 7/14 warn

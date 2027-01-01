@@ -67,8 +67,34 @@ const MapStyleSwitcher = dynamic(() => import("@/components/map/map-style-switch
     ssr: false,
 });
 
+import type { ActiveSarTile } from "@/components/field/sar-tab";
+import type { ActiveLandsatTile } from "@/components/field/landsat-tab";
+
 /** Satellite codes as stored by the pipeline, expanded for the reader. */
-const SATELLITE_LABELS: Record<string, string> = { S2: "Sentinel-2 L2A" };
+const SATELLITE_LABELS: Record<string, string> = {
+    S2: "Sentinel-2 L2A",
+    S1: "Sentinel-1 RTC",
+    L8: "Landsat 8 C2 L2",
+    L9: "Landsat 9 C2 L2",
+};
+
+const SarTab = dynamic(() => import("@/components/field/sar-tab"), {
+    ssr: false,
+    loading: () => (
+        <div className="flex items-center justify-center py-8">
+            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+        </div>
+    ),
+});
+
+const LandsatTab = dynamic(() => import("@/components/field/landsat-tab"), {
+    ssr: false,
+    loading: () => (
+        <div className="flex items-center justify-center py-8">
+            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+        </div>
+    ),
+});
 
 const NdviLegend = dynamic(() => import("@/components/field/ndvi-legend"), {
     ssr: false,
@@ -119,6 +145,15 @@ const SoilTab = dynamic(() => import("@/components/field/soil-tab"), {
     ),
 });
 
+const AiSoilTab = dynamic(() => import("@/components/field/ai-soil-tab"), {
+    ssr: false,
+    loading: () => (
+        <div className="flex items-center justify-center py-8">
+            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+        </div>
+    ),
+});
+
 /* ── Index overlay helpers ───────────────────────────────────── */
 
 function indexSourceId(indexType: IndexType) {
@@ -136,8 +171,70 @@ function removeIndexOverlay(map: maplibregl.Map, indexType: IndexType) {
 }
 
 function removeAllIndexOverlays(map: maplibregl.Map) {
-    const types: IndexType[] = ["NDVI", "EVI", "SAVI", "NDWI"];
+    const types: IndexType[] = ["NDVI", "EVI", "SAVI", "NDWI", "NDMI"];
     for (const t of types) removeIndexOverlay(map, t);
+}
+
+function removeSarOverlay(map: maplibregl.Map) {
+    if (map.getLayer("sar-raster")) map.removeLayer("sar-raster");
+    if (map.getSource("sar-tiles")) map.removeSource("sar-tiles");
+}
+
+function removeLandsatOverlay(map: maplibregl.Map) {
+    if (map.getLayer("landsat-raster")) map.removeLayer("landsat-raster");
+    if (map.getSource("landsat-tiles")) map.removeSource("landsat-tiles");
+}
+
+function addLandsatOverlay(map: maplibregl.Map, tile: ActiveLandsatTile, field: Field) {
+    if (!tile.tileUrl || !field.geom) return;
+    const bounds = computeGeomBounds(field.geom);
+    if (!map.getSource("landsat-tiles")) {
+        map.addSource("landsat-tiles", {
+            type: "raster",
+            tiles: [tile.tileUrl],
+            tileSize: 256,
+            ...(bounds ? { bounds } : {}),
+        });
+    }
+    if (!map.getLayer("landsat-raster")) {
+        map.addLayer(
+            {
+                id: "landsat-raster",
+                type: "raster",
+                source: "landsat-tiles",
+                paint: { "raster-opacity": 0.8 },
+                minzoom: 10,
+                maxzoom: 18,
+            },
+            map.getLayer("field-outline") ? "field-outline" : undefined,
+        );
+    }
+}
+
+function addSarOverlay(map: maplibregl.Map, tile: ActiveSarTile, field: Field) {
+    if (!tile.tileUrl || !field.geom) return;
+    const bounds = computeGeomBounds(field.geom);
+    if (!map.getSource("sar-tiles")) {
+        map.addSource("sar-tiles", {
+            type: "raster",
+            tiles: [tile.tileUrl],
+            tileSize: 256,
+            ...(bounds ? { bounds } : {}),
+        });
+    }
+    if (!map.getLayer("sar-raster")) {
+        map.addLayer(
+            {
+                id: "sar-raster",
+                type: "raster",
+                source: "sar-tiles",
+                paint: { "raster-opacity": 0.78 },
+                minzoom: 10,
+                maxzoom: 18,
+            },
+            map.getLayer("field-outline") ? "field-outline" : undefined,
+        );
+    }
 }
 
 function addIndexOverlay(map: maplibregl.Map, layer: RasterLayer, field: Field, indexType: IndexType) {
@@ -225,6 +322,10 @@ export default function FieldDetailPage() {
     const [activeIndexType, setActiveIndexType] = useState<IndexType>("NDVI");
     const indexLayerRef = useRef<RasterLayer | null>(null);
     const activeIndexTypeRef = useRef<IndexType>("NDVI");
+    const [sarTile, setSarTile] = useState<ActiveSarTile | null>(null);
+    const sarTileRef = useRef<ActiveSarTile | null>(null);
+    const [landsatTile, setLandsatTile] = useState<ActiveLandsatTile | null>(null);
+    const landsatTileRef = useRef<ActiveLandsatTile | null>(null);
     const fieldRef = useRef<Field | null>(null);
 
     // Available index types (only indices with computed layers)
@@ -279,6 +380,12 @@ export default function FieldDetailPage() {
         activeIndexTypeRef.current = activeIndexType;
     }, [activeIndexType]);
     useEffect(() => {
+        sarTileRef.current = sarTile;
+    }, [sarTile]);
+    useEffect(() => {
+        landsatTileRef.current = landsatTile;
+    }, [landsatTile]);
+    useEffect(() => {
         fieldRef.current = field;
     }, [field]);
 
@@ -329,9 +436,15 @@ export default function FieldDetailPage() {
             paint: { "line-color": tokenColor("--map-field-stroke"), "line-width": 2 },
         });
 
-        // Re-add index overlay if active
+        // Re-add index, SAR, or Landsat overlay if active
         const layer = indexLayerRef.current;
-        if (layer?.tile_url) {
+        const sTile = sarTileRef.current;
+        const lTile = landsatTileRef.current;
+        if (sTile?.tileUrl) {
+            addSarOverlay(map, sTile, f);
+        } else if (lTile?.tileUrl) {
+            addLandsatOverlay(map, lTile, f);
+        } else if (layer?.tile_url) {
             addIndexOverlay(map, layer, f, activeIndexTypeRef.current);
         }
     }, []);
@@ -393,19 +506,45 @@ export default function FieldDetailPage() {
         [mapInstance, setupMapLayers],
     );
 
-    // Index tile overlay management
+    // Index, SAR & Landsat tile overlay management
     useEffect(() => {
         const map = mapInstance;
         if (!map || !map.isStyleLoaded()) return;
         removeAllIndexOverlays(map);
-        if (indexLayer?.tile_url && field) {
+        removeSarOverlay(map);
+        removeLandsatOverlay(map);
+        if (sarTile?.tileUrl && field && activeTab === "radar") {
+            addSarOverlay(map, sarTile, field);
+        } else if (landsatTile?.tileUrl && field && activeTab === "landsat") {
+            addLandsatOverlay(map, landsatTile, field);
+        } else if (indexLayer?.tile_url && field) {
             addIndexOverlay(map, indexLayer, field, activeIndexType);
         }
-    }, [indexLayer, field, mapInstance, activeIndexType]);
+    }, [indexLayer, sarTile, landsatTile, field, mapInstance, activeIndexType, activeTab]);
 
     const handleShowLayer = useCallback((layer: RasterLayer | null, indexType: IndexType) => {
         setIndexLayer(layer);
         setActiveIndexType(indexType);
+        if (layer) {
+            setSarTile(null);
+            setLandsatTile(null);
+        }
+    }, []);
+
+    const handleShowSarLayer = useCallback((tile: ActiveSarTile | null) => {
+        setSarTile(tile);
+        if (tile) {
+            setIndexLayer(null);
+            setLandsatTile(null);
+        }
+    }, []);
+
+    const handleShowLandsatLayer = useCallback((tile: ActiveLandsatTile | null) => {
+        setLandsatTile(tile);
+        if (tile) {
+            setIndexLayer(null);
+            setSarTile(null);
+        }
     }, []);
 
     const handleSave = async () => {
@@ -479,7 +618,7 @@ export default function FieldDetailPage() {
             </div>
 
             {/* Top-left: Back + Style Switcher + Search */}
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
+            <div className={cn("absolute top-4 left-4 z-20 items-center gap-2", sidebarOpen ? "hidden md:flex" : "flex")}>
                 <Link
                     href={`/farms/${farmId}`}
                     className={cn("inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-foreground transition-colors hover:bg-surface-3", MAP_CHROME)}
@@ -524,6 +663,32 @@ export default function FieldDetailPage() {
                     </div>
                 )}
 
+                {sarTile && activeTab === "radar" && (
+                    <div
+                        className="max-w-full rounded-lg border border-border px-3.5 py-2"
+                        style={{ background: "hsl(var(--map-scrim) / 0.82)" }}
+                    >
+                        <p className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]">
+                            <Satellite className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            {`Sentinel-1 RTC · ${sarTile.layerKey} · ${sarTile.date} · ${sarTile.orbitLabel}`}
+                        </p>
+                    </div>
+                )}
+
+                {landsatTile && activeTab === "landsat" && (
+                    <div
+                        className="max-w-full rounded-lg border border-border px-3.5 py-2"
+                        style={{ background: "hsl(var(--map-scrim) / 0.82)" }}
+                    >
+                        <p className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]">
+                            <Satellite className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            {`${landsatTile.platformLabel} C2 L2 · ${landsatTile.layerKey} · ${landsatTile.date} · ${
+                                landsatTile.layerKey === "LST" ? "100m native TIRS / 30m grid" : "30m"
+                            }`}
+                        </p>
+                    </div>
+                )}
+
                 {/* Satellite, date, cloud cover and colormap in one mono
                     line: the reproducibility claim, made visible where the
                     user is actually looking. */}
@@ -553,7 +718,7 @@ export default function FieldDetailPage() {
             <button
                 type="button"
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className={cn("absolute top-4 z-20 rounded-lg p-2 transition-all hover:bg-surface-3", MAP_CHROME)}
+                className={cn("absolute top-4 z-40 rounded-lg p-2 transition-all hover:bg-surface-3", MAP_CHROME)}
                 style={{ right: sidebarOpen ? "calc(var(--panel-w) + 2rem)" : "1rem" }}
                 title={sidebarOpen ? "Hide panel (⌘.)" : "Show panel (⌘.)"}
             >
@@ -566,7 +731,7 @@ export default function FieldDetailPage() {
 
             {/* Floating tabbed sidebar - right */}
             <div
-                className={`absolute top-4 right-4 bottom-4 z-10 w-[var(--panel-w)] transition-transform duration-300 ease-in-out ${sidebarOpen ? "translate-x-0" : "translate-x-[calc(100%+1rem)]"}`}
+                className={`absolute top-4 right-4 bottom-4 z-30 w-[var(--panel-w)] transition-transform duration-300 ease-in-out ${sidebarOpen ? "translate-x-0" : "translate-x-[calc(100%+1rem)]"}`}
             >
                 <div className={cn("flex h-full flex-col overflow-hidden rounded-xl", MAP_CHROME)}>
                     <Tabs defaultValue="info" value={activeTab} onValueChange={setActiveTab} className="flex flex-col flex-1 overflow-hidden">
@@ -589,6 +754,20 @@ export default function FieldDetailPage() {
                                 {t("tabNdvi")}
                             </TabsTrigger>
                             <TabsTrigger
+                                value="radar"
+                                variant="underline"
+                                className="text-[13px]"
+                            >
+                                {t("tabRadar")}
+                            </TabsTrigger>
+                            <TabsTrigger
+                                value="landsat"
+                                variant="underline"
+                                className="text-[13px]"
+                            >
+                                {t("tabLandsat")}
+                            </TabsTrigger>
+                            <TabsTrigger
                                 value="weather"
                                 variant="underline"
                                 className="text-[13px]"
@@ -601,6 +780,13 @@ export default function FieldDetailPage() {
                                 className="text-[13px]"
                             >
                                 {t("tabSoil")}
+                            </TabsTrigger>
+                            <TabsTrigger
+                                value="ai-soil"
+                                variant="underline"
+                                className="text-[13px]"
+                            >
+                                {t("tabAiSoil")}
                             </TabsTrigger>
                             <TabsTrigger
                                 value="alerts"
@@ -792,6 +978,20 @@ export default function FieldDetailPage() {
                                         />
                                     </TabsContent>
 
+                                    <TabsContent value="radar" className="mt-0 p-4">
+                                        <SarTab
+                                            fieldId={fieldId}
+                                            onShowSarLayer={handleShowSarLayer}
+                                        />
+                                    </TabsContent>
+
+                                    <TabsContent value="landsat" className="mt-0 p-4">
+                                        <LandsatTab
+                                            fieldId={fieldId}
+                                            onShowLandsatLayer={handleShowLandsatLayer}
+                                        />
+                                    </TabsContent>
+
                                     <TabsContent value="alerts" className="mt-0 p-4">
                                         <AlertsTab fieldId={fieldId} onOpenCountChange={setOpenAlertCount} />
                                     </TabsContent>
@@ -806,6 +1006,10 @@ export default function FieldDetailPage() {
 
                                     <TabsContent value="soil" className="mt-0 p-4">
                                         <SoilTab fieldId={fieldId} mapInstance={mapInstance} activeTab={activeTab} />
+                                    </TabsContent>
+
+                                    <TabsContent value="ai-soil" className="mt-0 p-4">
+                                        <AiSoilTab field={field} activeTab={activeTab} />
                                     </TabsContent>
 
                                     <TabsContent value="share" className="mt-0">

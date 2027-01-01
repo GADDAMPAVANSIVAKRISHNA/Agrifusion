@@ -1,0 +1,193 @@
+{
+  "train_reference_rows": 7000,
+  "validation_rows_screened": 1500,
+  "validation_rows_flagged_any": 151,
+  "validation_rows_flagged_pct": 10.07,
+  "exact_fraction_str": "151/1500 (10.07%)",
+  "rows_with_multiple_ood_reasons": 10,
+  "flag_counts": {
+    "EXTREME_Z_GT_5": 137,
+    "OUTSIDE_TRAIN_ENVELOPE": 22,
+    "EXCESSIVE_MISSINGNESS": 3
+  },
+  "flag_combinations": {
+    "EXTREME_Z_GT_5": 128,
+    "EXTREME_Z_GT_5+OUTSIDE_TRAIN_ENVELOPE": 8,
+    "OUTSIDE_TRAIN_ENVELOPE": 12,
+    "EXCESSIVE_MISSINGNESS": 1,
+    "EXCESSIVE_MISSINGNESS+EXTREME_Z_GT_5+OUTSIDE_TRAIN_ENVELOPE": 1,
+    "EXCESSIVE_MISSINGNESS+OUTSIDE_TRAIN_ENVELOPE": 1
+  },
+  "per_modality_rows_with_value_ood_flag": {
+    "sentinel1": 56,
+    "sentinel2": 40,
+    "landsat": 29,
+    "weather": 27,
+    "terrain": 9
+  },
+  "top_flagged_features": [
+    {
+      "feature": "s1_days_before_ref",
+      "modality": "sentinel1",
+      "extreme_z_gt5": 39,
+      "outside_train_env": 0,
+      "missing": 27
+    },
+    {
+      "feature": "s2_valid_pixel_pct",
+      "modality": "sentinel2",
+      "extreme_z_gt5": 28,
+      "outside_train_env": 0,
+      "missing": 23
+    },
+    {
+      "feature": "ls_valid_pixel_pct",
+      "modality": "landsat",
+      "extreme_z_gt5": 16,
+      "outside_train_env": 0,
+      "missing": 17
+    },
+    {
+      "feature": "wx_7d_precip_sum_mm",
+      "modality": "weather",
+      "extreme_z_gt5": 10,
+      "outside_train_env": 0,
+      "missing": 0
+    },
+    {
+      "feature": "ls_blue_mean",
+      "modality": "landsat",
+      "extreme_z_gt5": 5,
+      "outside_train_env": 0,
+      "missing": 17
+    },
+    {
+      "feature": "ls_green_mean",
+      "modality": "landsat",
+      "extreme_z_gt5": 5,
+      "outside_train_env": 0,
+      "missing": 17
+    },
+    {
+      "feature": "s1_vv_vh_ratio_linear",
+      "modality": "sentinel1",
+      "extreme_z_gt5": 5,
+      "outside_train_env": 0,
+      "missing": 27
+    },
+    {
+      "feature": "ter_elevation_m",
+      "modality": "terrain",
+      "extreme_z_gt5": 5,
+      "outside_train_env": 0,
+      "missing": 0
+    },
+    {
+      "feature": "wx_14d_precip_sum_mm",
+      "modality": "weather",
+      "extreme_z_gt5": 5,
+      "outside_train_env": 0,
+      "missing": 0
+    },
+    {
+      "feature": "ls_red_mean",
+      "modality": "landsat",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 17
+    },
+    {
+      "feature": "s1_vh_db_std_45d",
+      "modality": "sentinel1",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 27
+    },
+    {
+      "feature": "s1_vh_temporal_std_db",
+      "modality": "sentinel1",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 27
+    },
+    {
+      "feature": "s2_b2_blue",
+      "modality": "sentinel2",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 23
+    },
+    {
+      "feature": "s2_b3_green",
+      "modality": "sentinel2",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 23
+    },
+    {
+      "feature": "s2_ci_rededge",
+      "modality": "sentinel2",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 23
+    },
+    {
+      "feature": "s2_clear_scene_count_45d",
+      "modality": "sentinel2",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 0
+    },
+    {
+      "feature": "wx_30d_precip_sum_mm",
+      "modality": "weather",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 0
+    },
+    {
+      "feature": "wx_30d_water_balance_mm",
+      "modality": "weather",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 0
+    },
+    {
+      "feature": "wx_60d_precip_sum_mm",
+      "modality": "weather",
+      "extreme_z_gt5": 4,
+      "outside_train_env": 0,
+      "missing": 0
+    },
+    {
+      "feature": "s1_vv_temporal_mean_db",
+      "modality": "sentinel1",
+      "extreme_z_gt5": 3,
+      "outside_train_env": 1,
+      "missing": 27
+    }
+  ],
+  "total_features_with_any_extreme_z_or_range": 70,
+  "val_missing_pct_median": 0.0,
+  "val_missing_pct_max": 61.9,
+  "val_rows_excessive_missing_ge50pct": 3,
+  "val_max_abs_z_median": 2.627,
+  "val_max_abs_z_p95": 6.142,
+  "applied_thresholds": {
+    "z_threshold": 5.0,
+    "excessive_missingness_pct": 50.0,
+    "train_envelope_bounds": "min/max on n=7,000 train rows",
+    "physical_bounds": "authoritative domain bounds in contracts.py",
+    "status": "provisional_dev_derived_not_calibrated_confidence"
+  },
+  "geographic_extrapolation_note": {
+    "step2_runner_passed_hardcoded_in_india_bbox_true": true,
+    "actual_val_rows_outside_india_bbox": 0,
+    "finding": "Minor runner simplification documented: Step 2 hardcoded in_india_bbox=True; verified 0 validation rows actually lie outside India advisory bbox (6.4-37.6N, 68.0-97.6E)."
+  },
+  "consistency_check": {
+    "parity_summary_json_matches_recomputed": true,
+    "step2_markdown_matches_recomputed": true,
+    "previous_chat_estimate_345_was_incorrect": true
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "contract_version": "8.4.0-v1",
+  "feature_contract_version": "8.2.0-v1",
+  "models": {
+    "S4_opt_xgboost_ph_clean": {
+      "runtime_id": "python311_tabular",
+      "raw_feature_count": 126,
+      "exact_feature_order_required": true,
+      "transformed_static_dim": 130,
+      "temporal_tensor_dims_per_sample": {},
+      "input_dtype": "float32",
+      "missing_modality_behavior": "Native XGBoost NaN branch"
+    },
+    "S6_D01_oc_pct_clean": {
+      "runtime_id": "python314_torch",
+      "raw_feature_count": 44,
+      "exact_feature_order_required": true,
+      "transformed_static_dim": 48,
+      "temporal_tensor_dims_per_sample": {},
+      "input_dtype": "float32",
+      "missing_modality_behavior": "Train-fold median imputation + binary missingness indicator (+ learned missing embedding for M03)"
+    },
+    "S5_A10_random_forest_oc_pct_clean": {
+      "runtime_id": "python311_tabular",
+      "raw_feature_count": 44,
+      "exact_feature_order_required": true,
+      "transformed_static_dim": 48,
+      "temporal_tensor_dims_per_sample": {},
+      "input_dtype": "float32",
+      "missing_modality_behavior": "Train-fold median imputation + binary missingness indicator (+ learned missing embedding for M03)"
+    },
+    "S7_M03": {
+      "runtime_id": "python314_torch",
+      "raw_feature_count": 44,
+      "exact_feature_order_required": true,
+      "transformed_static_dim": 48,
+      "temporal_tensor_dims_per_sample": {
+        "s1": [
+          5,
+          7
+        ],
+        "s2": [
+          32,
+          7
+        ],
+        "ls": [
+          24,
+          5
+        ]
+      },
+      "input_dtype": "float32",
+      "missing_modality_behavior": "Train-fold median imputation + binary missingness indicator (+ learned missing embedding for M03)"
+    },
+    "S6_D01_ph_clean": {
+      "runtime_id": "python314_torch",
+      "raw_feature_count": 44,
+      "exact_feature_order_required": true,
+      "transformed_static_dim": 48,
+      "temporal_tensor_dims_per_sample": {},
+      "input_dtype": "float32",
+      "missing_modality_behavior": "Train-fold median imputation + binary missingness indicator (+ learned missing embedding for M03)"
+    },
+    "S1_ridge_oc_pct_clean": {
+      "runtime_id": "python311_tabular",
+      "raw_feature_count": 126,
+      "exact_feature_order_required": true,
+      "transformed_static_dim": 208,
+      "temporal_tensor_dims_per_sample": {},
+      "input_dtype": "float64",
+      "missing_modality_behavior": "Train-fold median imputation + binary missingness indicator (+ learned missing embedding for M03)"
+    },
+    "S7_M05": {
+      "runtime_id": "python314_torch",
+      "raw_feature_count": 44,
+      "exact_feature_order_required": true,
+      "transformed_static_dim": 48,
+      "temporal_tensor_dims_per_sample": {
+        "s1": [
+          5,
+          7
+        ],
+        "s2": [
+          32,
+          7
+        ],
+        "ls": [
+          24,
+          5
+        ]
+      },
+      "input_dtype": "float32",
+      "missing_modality_behavior": "Learned missing-modality embedding + p=0.15 dropout training"
+    },
+    "S6_D05_moddrop15_ph_clean": {
+      "runtime_id": "python314_torch",
+      "raw_feature_count": 44,
+      "exact_feature_order_required": true,
+      "transformed_static_dim": 48,
+      "temporal_tensor_dims_per_sample": {
+        "s1": [
+          5,
+          7
+        ],
+        "s2": [
+          32,
+          7
+        ],
+        "ls": [
+          24,
+          5
+        ]
+      },
+      "input_dtype": "float32",
+      "missing_modality_behavior": "Learned missing-modality embedding + p=0.15 dropout training"
+    }
+  }
+}

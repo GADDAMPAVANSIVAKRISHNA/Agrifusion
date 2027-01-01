@@ -1,0 +1,140 @@
+{
+  "audit_version": "1.0.0",
+  "rows_total": 10000,
+  "spatial_image_patches_available": false,
+  "per_modality": {
+    "sentinel1": {
+      "available_records": 9903,
+      "availability_pct": 99.03,
+      "length_min": 0,
+      "length_median": 4.0,
+      "length_mean": 3.5369,
+      "length_max": 5,
+      "length_p90": 4.0,
+      "length_p95": 4.0,
+      "length_p99": 4.0,
+      "unique_date_length_median": 4.0,
+      "unique_date_length_mean": 3.5365,
+      "unique_date_length_max": 4,
+      "records_with_duplicate_dates": 4,
+      "channels": [
+        "vv_db",
+        "vh_db",
+        "rvi"
+      ],
+      "channel_count": 3,
+      "channel_units": {
+        "vv_db": "dB",
+        "vh_db": "dB",
+        "rvi": "dimensionless [0,2]"
+      },
+      "missing_sequence_records": 97,
+      "total_observations": 35466,
+      "missing_channel_values": 0,
+      "physically_invalid_values_screened": 13,
+      "duplicate_observation_dates": 4,
+      "future_observation_violations": 0,
+      "median_inter_observation_gap_days": 12.0,
+      "mean_inter_observation_gap_days": 12.474589584478831,
+      "coverage_by_split_mean_length": {
+        "train": 3.592857142857143,
+        "validation": 3.3553333333333333,
+        "test": 3.457333333333333
+      },
+      "coverage_by_split_available_pct": {
+        "train": 99.27142857142857,
+        "validation": 98.2,
+        "test": 98.73333333333333
+      }
+    },
+    "sentinel2": {
+      "available_records": 9879,
+      "availability_pct": 98.79,
+      "length_min": 0,
+      "length_median": 7.0,
+      "length_mean": 8.5565,
+      "length_max": 99,
+      "length_p90": 16.0,
+      "length_p95": 18.0,
+      "length_p99": 32.0,
+      "unique_date_length_median": 6.0,
+      "unique_date_length_mean": 6.5345,
+      "unique_date_length_max": 19,
+      "records_with_duplicate_dates": 2818,
+      "channels": [
+        "ndvi",
+        "ndmi",
+        "bsi"
+      ],
+      "channel_count": 3,
+      "channel_units": {
+        "ndvi": "dimensionless [-1,1]",
+        "ndmi": "dimensionless [-1,1]",
+        "bsi": "dimensionless [-1,1]"
+      },
+      "missing_sequence_records": 121,
+      "total_observations": 85686,
+      "missing_channel_values": 0,
+      "physically_invalid_values_screened": 0,
+      "duplicate_observation_dates": 20220,
+      "future_observation_violations": 0,
+      "median_inter_observation_gap_days": 5.0,
+      "mean_inter_observation_gap_days": 5.891483070709985,
+      "coverage_by_split_mean_length": {
+        "train": 8.823142857142857,
+        "validation": 7.8966666666666665,
+        "test": 7.972
+      },
+      "coverage_by_split_available_pct": {
+        "train": 98.94285714285715,
+        "validation": 98.46666666666667,
+        "test": 98.4
+      }
+    },
+    "landsat": {
+      "available_records": 9895,
+      "availability_pct": 98.95,
+      "length_min": 0,
+      "length_median": 6.0,
+      "length_mean": 6.9398,
+      "length_max": 24,
+      "length_p90": 13.0,
+      "length_p95": 15.0,
+      "length_p99": 20.0,
+      "unique_date_length_median": 5.0,
+      "unique_date_length_mean": 5.7726,
+      "unique_date_length_max": 16,
+      "records_with_duplicate_dates": 2548,
+      "channels": [
+        "lst_c",
+        "ndvi"
+      ],
+      "channel_count": 2,
+      "channel_units": {
+        "lst_c": "degrees Celsius",
+        "ndvi": "dimensionless [-1,1]"
+      },
+      "missing_sequence_records": 105,
+      "total_observations": 69503,
+      "missing_channel_values": 62,
+      "physically_invalid_values_screened": 0,
+      "duplicate_observation_dates": 11672,
+      "future_observation_violations": 0,
+      "median_inter_observation_gap_days": 8.0,
+      "mean_inter_observation_gap_days": 8.60632225962242,
+      "coverage_by_split_mean_length": {
+        "train": 7.0804285714285715,
+        "validation": 6.741333333333333,
+        "test": 6.482
+      },
+      "coverage_by_split_available_pct": {
+        "train": 99.0,
+        "validation": 98.86666666666667,
+        "test": 98.8
+      }
+    }
+  },
+  "weather_dependent_lst_qa_note": "ls_lst_c_usable and the negative-LST quarantine (LST<0 C and |LST-wx_30d_temp_mean_c|>25 C) are weather-dependent quality screens. They are excluded from satellite-only experiments (D03/D04) and are not injected into any sequence tensor; only a purely physical finite/plausible-range screen is applied.",
+  "temporal_cutoff": "Every observed sequence date must satisfy obs_date <= sample_date (0 future observations).",
+  "duplicate_date_policy": "Where the frozen data contains repeated same-day acquisitions (near-identical values), modelling tensors collapse each acquisition date to a single genuine observation (first occurrence after chronological sort). No observation is fabricated; raw totals and unique-date lengths are both reported."
+}

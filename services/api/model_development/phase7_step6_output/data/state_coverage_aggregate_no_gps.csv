@@ -1,0 +1,41 @@
+target_name,model_id,state_name,n_valid,n_blocks,mae,rmse,r2,mean_bias_pred_minus_true,small_state_caution
+ph_clean,S4_opt_xgboost_ph_clean,Madhya Pradesh,189,1,0.366734,0.445111,-0.777802,-0.123592,True
+ph_clean,S4_opt_xgboost_ph_clean,Meghalaya,168,1,0.413643,0.485111,-0.324931,-0.165054,True
+ph_clean,S4_opt_xgboost_ph_clean,West Bengal,121,5,0.659927,0.73232,-2.272488,0.594587,False
+ph_clean,S4_opt_xgboost_ph_clean,Andaman And Nicobar Islands,77,5,0.576714,0.712258,-0.803142,-0.33766,False
+ph_clean,S4_opt_xgboost_ph_clean,Gujarat,58,2,0.502215,0.608315,-0.340647,0.112488,False
+ph_clean,S4_opt_xgboost_ph_clean,Himachal Pradesh,53,4,1.029255,1.129691,-0.930549,0.059095,False
+ph_clean,S4_opt_xgboost_ph_clean,Rajasthan,44,5,0.313762,0.406936,-1.432603,-0.29099,False
+ph_clean,S4_opt_xgboost_ph_clean,Odisha,43,10,1.089598,1.209215,-2.658423,0.855156,False
+ph_clean,S4_opt_xgboost_ph_clean,Maharashtra,42,3,0.416601,0.550229,-0.225716,-0.3177,False
+ph_clean,S4_opt_xgboost_ph_clean,Punjab,41,3,0.444693,0.560375,0.116247,-0.236261,False
+ph_clean,S4_opt_xgboost_ph_clean,Tamil Nadu,28,4,0.953365,1.095825,-0.015336,-0.916419,False
+ph_clean,S4_opt_xgboost_ph_clean,Mizoram,28,1,0.276277,0.317407,-1.967135,0.232238,True
+ph_clean,S4_opt_xgboost_ph_clean,Andhra Pradesh,16,5,0.565205,0.662817,-0.069803,-0.305335,True
+ph_clean,S4_opt_xgboost_ph_clean,Uttarakhand,12,2,0.791976,0.806081,-10.154779,-0.669045,True
+ph_clean,S4_opt_xgboost_ph_clean,Karnataka,9,2,0.510049,0.59161,-5.718052,0.510049,True
+ph_clean,S4_opt_xgboost_ph_clean,Arunachal Pradesh,5,3,0.770243,0.80406,-5.796803,-0.770243,True
+ph_clean,S4_opt_xgboost_ph_clean,Assam,5,1,0.497615,0.552378,-1.923067,0.115296,True
+ph_clean,S4_opt_xgboost_ph_clean,Jammu And Kashmir,4,1,0.970988,1.091225,-9.584648,-0.970988,True
+ph_clean,S4_opt_xgboost_ph_clean,Bihar,4,3,0.909063,1.311347,-5.356282,-0.731716,True
+ph_clean,S4_opt_xgboost_ph_clean,Sikkim,1,1,0.53673,0.53673,,0.53673,True
+oc_pct_clean,S7_M05,Madhya Pradesh,189,1,0.137259,0.170875,-0.327404,-0.064072,True
+oc_pct_clean,S7_M05,Meghalaya,168,1,0.133213,0.179417,-0.103167,0.007964,True
+oc_pct_clean,S7_M05,West Bengal,121,5,0.180344,0.259029,-0.526093,0.019538,False
+oc_pct_clean,S7_M05,Andaman And Nicobar Islands,77,5,0.368424,0.412885,-12.987185,0.368424,False
+oc_pct_clean,S7_M05,Gujarat,58,2,0.146582,0.188185,-0.08284,-0.008907,False
+oc_pct_clean,S7_M05,Himachal Pradesh,53,4,0.470431,0.613796,-0.694738,-0.425684,False
+oc_pct_clean,S7_M05,Rajasthan,44,5,0.117344,0.152818,-5.759099,0.109922,False
+oc_pct_clean,S7_M05,Odisha,43,10,0.239526,0.28958,-0.347638,0.036317,False
+oc_pct_clean,S7_M05,Maharashtra,42,3,1.866666,2.148021,-2.42333,-1.85224,False
+oc_pct_clean,S7_M05,Punjab,41,3,0.248118,0.282033,-1.950045,-0.237585,False
+oc_pct_clean,S7_M05,Tamil Nadu,28,4,0.367533,0.398812,-17.025137,0.367533,False
+oc_pct_clean,S7_M05,Mizoram,28,1,0.470229,0.488102,-17.046663,0.470229,True
+oc_pct_clean,S7_M05,Andhra Pradesh,16,5,0.389457,0.505921,-0.304956,-0.046092,True
+oc_pct_clean,S7_M05,Uttarakhand,12,2,0.356719,0.368947,-2.67077,0.326592,True
+oc_pct_clean,S7_M05,Karnataka,9,2,0.119929,0.152632,-0.474457,-0.113427,True
+oc_pct_clean,S7_M05,Arunachal Pradesh,5,3,0.511886,0.583722,-1.486063,0.260706,True
+oc_pct_clean,S7_M05,Assam,5,1,0.136166,0.180221,-0.30419,0.059788,True
+oc_pct_clean,S7_M05,Jammu And Kashmir,4,1,0.453305,0.468324,-16.312493,0.453305,True
+oc_pct_clean,S7_M05,Bihar,4,3,0.263572,0.327511,-16.512354,0.263572,True
+oc_pct_clean,S7_M05,Sikkim,1,1,1.598678,1.598678,,-1.598678,True

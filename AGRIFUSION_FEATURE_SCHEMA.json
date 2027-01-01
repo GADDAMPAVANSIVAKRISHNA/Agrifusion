@@ -1,0 +1,205 @@
+{
+  "schema_name": "agrifusion_multimodal_soil_pilot",
+  "schema_version": "1.0.0",
+  "schema_status": "Phase 4 pilot schema; 116 flattened fields in pilot_batch.flatten_pilot_record",
+  "row_grain": "One source-specific SHC point sample or one WoSIS soil horizon, with sensor/environment summaries eligible no later than its sampling date.",
+  "format": "Apache Parquet, Zstandard compression recommended; dates are ISO-8601 strings in the JSONL checkpoint and should be typed as date32 in Parquet only after strict parsing.",
+  "null_policy": "All unavailable features and unmeasured target values are null. Never zero-fill. Availability masks and reason/status columns distinguish missing from measured zero.",
+  "source_separation": "SHC available nutrients, WoSIS method-specific lab values, SoilGrids estimates, and village aggregates are separate source families. The current pilot has no SoilGrids target columns and does not expand village aggregates into point rows.",
+  "target_leakage_policy": "Targets are output columns only and must be excluded from input features. Same-target SoilGrids predictions are not independent ground truth and require explicit leakage review before feature use.",
+  "spatial_reference": "latitude/longitude are decimal degrees in WGS84 (EPSG:4326); no geometry is included in the flattened pilot table.",
+  "recommended_parquet_metadata": {
+    "dataset_version": "semver",
+    "schema_version": "1.0.0",
+    "generated_at_utc": "ISO-8601 timestamp",
+    "source_snapshot_ids": "source release/date and local manifest checksums",
+    "extraction_config_sha256": "SHA-256 of sanitized extraction configuration",
+    "code_revision": "Git commit or explicit uncommitted-worktree identifier",
+    "random_seed": "integer for any downstream split",
+    "source_licenses": "per-source license/attribution manifest",
+    "coordinate_crs": "EPSG:4326",
+    "feature_temporal_cutoff": "acquisition_date <= sampling_date",
+    "preprocessing_fit_scope": "training split only"
+  },
+  "field_groups": [
+    {
+      "group": "identity_and_provenance",
+      "fields": {
+        "sample_uid": "string, required",
+        "data_source": "string, required",
+        "source_record_id": "string, required",
+        "source_provenance": "string, nullable",
+        "state_name": "string, nullable",
+        "district_name": "string, nullable",
+        "cycle_or_dataset": "string, nullable",
+        "agroclimatic_region": "string, nullable",
+        "region_info": "string, nullable"
+      }
+    },
+    {
+      "group": "location_and_grouping",
+      "fields": {
+        "latitude": "float64, decimal degrees",
+        "longitude": "float64, decimal degrees",
+        "coordinate_valid": "bool",
+        "spatial_uncertainty": "string, nullable; source label, not a numeric error radius",
+        "spatial_block_10km_id": "string, approximate 0.1-degree grid id; not a true equal-area 10 km block",
+        "spatial_block_50km_id": "string, approximate 0.5-degree grid id; not a true equal-area 50 km block",
+        "profile_or_survey_group_id": "string; repeated horizon/site group"
+      }
+    },
+    {
+      "group": "sampling_time_and_depth",
+      "fields": {
+        "sampling_date": "string or nullable; exact date only for subannual alignment",
+        "sampling_date_precision": "string: exact_day, year_only, missing, cycle_mismatch, or cycle_unknown; only exact_day with a cycle-consistent SHC date is temporally eligible",
+        "depth_top_cm": "float64, cm, nullable",
+        "depth_bottom_cm": "float64, cm, nullable",
+        "depth_basis": "string, nullable; distinguish measured horizon from assumed SHC standard depth"
+      }
+    },
+    {
+      "group": "eligibility_quality_and_masks",
+      "fields": {
+        "ml_eligible_flag": "bool",
+        "completeness_tier": "string, nullable",
+        "mod_sentinel1_sar": "bool",
+        "mod_sentinel2_optical": "bool",
+        "mod_landsat_c2_l2": "bool",
+        "mod_weather_windows": "bool",
+        "mod_terrain_dem": "bool",
+        "mod_soil_lab": "bool",
+        "suitability_warnings_json": "string, JSON array",
+        "exclusion_reasons_json": "string, JSON array",
+        "s1_status_or_reason": "string, nullable",
+        "s2_status_or_reason": "string, nullable",
+        "landsat_status_or_reason": "string, nullable",
+        "weather_status_or_reason": "string, nullable"
+      }
+    },
+    {
+      "group": "sentinel1_sar",
+      "fields": {
+        "s1_scene_id": "string, nullable",
+        "s1_acquisition_date": "string/date, nullable",
+        "s1_days_before_ref": "int32, days, nullable",
+        "s1_orbit_state": "string, nullable",
+        "s1_relative_orbit": "int32, nullable",
+        "s1_vv_db_mean": "float64, dB, nullable",
+        "s1_vh_db_mean": "float64, dB, nullable",
+        "s1_vv_vh_ratio_linear": "float64, linear ratio, nullable",
+        "s1_vh_vv_ratio_linear": "float64, linear ratio, nullable",
+        "s1_rvi_mean": "float64, dimensionless, nullable"
+      }
+    },
+    {
+      "group": "sentinel2_optical",
+      "fields": {
+        "s2_scene_id": "string, nullable",
+        "s2_acquisition_date": "string/date, nullable",
+        "s2_days_before_ref": "int32, days, nullable",
+        "s2_ndvi_mean": "float64, dimensionless, nullable"
+      },
+      "known_point_pilot_scope": "Only NDVI is currently extracted into the point pilot. Other field-level S2 indices are stored operationally but are not silently implied in this point-level schema."
+    },
+    {
+      "group": "landsat_optical_and_thermal",
+      "fields": {
+        "ls_scene_id": "string, nullable",
+        "ls_platform": "string, nullable",
+        "ls_acquisition_date": "string/date, nullable",
+        "ls_days_before_ref": "int32, days, nullable",
+        "ls_valid_pixel_pct": "float64, percent, nullable",
+        "ls_ndvi_mean": "float64, dimensionless, nullable",
+        "ls_evi_mean": "float64, dimensionless, nullable",
+        "ls_savi_mean": "float64, dimensionless, nullable",
+        "ls_ndwi_mean": "float64, dimensionless, nullable",
+        "ls_ndmi_mean": "float64, dimensionless, nullable",
+        "ls_bsi_mean": "float64, dimensionless, nullable",
+        "ls_lst_c_mean": "float64, degrees Celsius, nullable",
+        "ls_st_qa_k_mean": "float64, Kelvin uncertainty, nullable"
+      }
+    },
+    {
+      "group": "historical_weather",
+      "fields": {
+        "wx_7d_temp_mean_c": "float64, degrees Celsius, nullable",
+        "wx_7d_precip_sum_mm": "float64, mm, nullable",
+        "wx_30d_temp_mean_c": "float64, degrees Celsius, nullable",
+        "wx_30d_precip_sum_mm": "float64, mm, nullable",
+        "wx_30d_et0_sum_mm": "float64, mm, nullable",
+        "wx_30d_water_balance_mm": "float64, mm, nullable",
+        "wx_30d_vpd_mean_kpa": "float64, kPa, nullable",
+        "wx_30d_soil_moisture_0_7cm": "float64, volumetric fraction, nullable",
+        "wx_30d_soil_temp_0_7cm_c": "float64, degrees Celsius, nullable",
+        "wx_90d_temp_mean_c": "float64, degrees Celsius, nullable",
+        "wx_90d_precip_sum_mm": "float64, mm, nullable",
+        "wx_90d_et0_sum_mm": "float64, mm, nullable",
+        "wx_90d_water_balance_mm": "float64, mm, nullable",
+        "wx_90d_gdd_sum_c_days": "float64, Celsius-days, nullable",
+        "wx_90d_heat_days_gt35c": "int32, days, nullable"
+      }
+    },
+    {
+      "group": "terrain",
+      "fields": {
+        "ter_elevation_m": "float64, m, nullable",
+        "ter_slope_deg": "float64, degrees, nullable",
+        "ter_aspect_deg": "float64, degrees, nullable",
+        "ter_northness": "float64, dimensionless, nullable",
+        "ter_eastness": "float64, dimensionless, nullable",
+        "ter_tri_m": "float64, m, nullable",
+        "ter_tpi_150m": "float64, m, nullable",
+        "ter_twi_mean": "float64, dimensionless, nullable",
+        "ter_profile_curvature": "float64, 1/m, nullable",
+        "ter_landform_class": "string, nullable"
+      }
+    },
+    {
+      "group": "soil_targets_shc",
+      "fields": {
+        "soil_shc_ph": "float64, pH scale, nullable",
+        "soil_shc_oc_pct": "float64, percent, nullable",
+        "soil_shc_avail_n_kg_ha": "float64, kg/ha, nullable",
+        "soil_shc_avail_p_kg_ha": "float64, kg/ha, nullable",
+        "soil_shc_avail_k_kg_ha": "float64, kg/ha, nullable",
+        "soil_shc_ec_ds_m": "float64, dS/m, nullable",
+        "soil_shc_s_ppm": "float64, ppm, nullable",
+        "soil_shc_zn_ppm": "float64, ppm, nullable",
+        "soil_shc_fe_ppm": "float64, ppm, nullable",
+        "soil_shc_cu_ppm": "float64, ppm, nullable",
+        "soil_shc_mn_ppm": "float64, ppm, nullable",
+        "soil_shc_b_ppm": "float64, ppm, nullable"
+      }
+    },
+    {
+      "group": "soil_targets_wosis",
+      "fields": {
+        "soil_wosis_ph_h2o": "float64, pH in H2O, nullable",
+        "soil_wosis_ph_h2o_method": "string, nullable",
+        "soil_wosis_ph_cacl2": "float64, pH in CaCl2, nullable",
+        "soil_wosis_ph_kcl": "float64, pH in KCl, nullable",
+        "soil_wosis_soc_g_kg": "float64, g/kg, nullable",
+        "soil_wosis_soc_method": "string, nullable",
+        "soil_wosis_total_n_g_kg": "float64, g/kg, nullable",
+        "soil_wosis_nitrogen_method": "string, nullable",
+        "soil_wosis_clay_pct": "float64, percent, nullable",
+        "soil_wosis_silt_pct": "float64, percent, nullable",
+        "soil_wosis_sand_pct": "float64, percent, nullable",
+        "soil_wosis_cec_cmol_kg": "float64, cmol(c)/kg, nullable",
+        "soil_wosis_ec_sat_ds_m": "float64, dS/m, saturated paste method, nullable",
+        "soil_wosis_ec_1_2_5_ds_m": "float64, dS/m, 1:2.5 method, nullable",
+        "soil_wosis_bd_fine_kg_dm3": "float64, kg/dm3, nullable",
+        "soil_wosis_wc33_vol_pct": "float64, volumetric percent, nullable",
+        "soil_wosis_wc1500_vol_pct": "float64, volumetric percent, nullable"
+      }
+    }
+  ],
+  "storage": {
+    "file_layout": "dataset_version=1.0.0/source_family=<source>/part-*.parquet; keep low-cardinality partition keys only.",
+    "compression": "zstd",
+    "row_group_size": "Choose based on measured pilot volume; do not partition by sample id or coordinates.",
+    "manifest": "Store file SHA-256, row counts, null counts, source licenses, checksums of source snapshots, query/config hash, software versions, code revision, extraction timestamp, temporal policy, and coordinate-reference metadata.",
+    "validation": ["Unique sample_uid", "finite/in-range coordinates", "date parse and no future sensor acquisition", "target/source consistency", "null/mask consistency", "measurement depth/method present or explicitly unknown", "profile and spatial group uniqueness"]
+  }
+}

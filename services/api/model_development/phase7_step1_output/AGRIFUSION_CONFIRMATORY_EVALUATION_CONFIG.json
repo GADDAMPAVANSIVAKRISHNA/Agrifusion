@@ -1,0 +1,98 @@
+{
+  "config_version": "7.1.0",
+  "generated_at_utc": "2026-12-19T03:23:18.281029+00:00",
+  "seed": 42,
+  "pre_registered_eligibility_rules": {
+    "disjoint_50km_epsg7755_blocks": true,
+    "disjoint_25km_epsg7755_blocks": true,
+    "require_coord_valid": true,
+    "require_high_or_medium_precision": true,
+    "require_exact_day_cycle_consistent": true,
+    "min_sampling_date": "2017-07-01",
+    "exclude_same_site_date_conflicting_lab": true,
+    "exclude_cross_set_12_nutrient_clones": true,
+    "min_geodesic_nn_distance_km": 10.0,
+    "require_era5_0p1deg_cell_disjoint": true,
+    "deduplicate_per_location_group_11m": true,
+    "deduplicate_within_state_district_date_lab12": true,
+    "selection_blind_to_target_values": true
+  },
+  "feature_extraction_targets": {
+    "feature_manifest_path": "AGRIFUSION_CONFIRMATORY_ELIGIBILITY_MANIFEST.parquet",
+    "protected_targets_path": "services/api/model_development/phase7_step1_output/protected/AGRIFUSION_CONFIRMATORY_PROTECTED_TARGETS.parquet",
+    "gee_project": "agrifusion-513805",
+    "s1_lookback_days": 45,
+    "s2_lookback_days": 45,
+    "landsat_lookback_days": 60,
+    "weather_windows_days": [
+      7,
+      14,
+      30,
+      60,
+      90
+    ]
+  },
+  "frozen_evaluation_metrics": {
+    "primary_target_metric": "mae",
+    "additional_regression_metrics": [
+      "rmse",
+      "r2",
+      "mse",
+      "mean_bias_pred_minus_true",
+      "median_absolute_error"
+    ],
+    "bootstrap_method": "paired_50km_block_cluster_bootstrap",
+    "bootstrap_replicates": 1000,
+    "multiple_comparison_adjustment": "holm_bonferroni"
+  },
+  "primary_comparisons": [
+    [
+      "S4_opt_xgboost_ph_clean",
+      "S7_M03__ph_clean"
+    ],
+    [
+      "S4_opt_xgboost_ph_clean",
+      "S6_D01_ph_clean"
+    ],
+    [
+      "S6_D01_oc_pct_clean",
+      "S7_M03__oc_pct_clean"
+    ],
+    [
+      "S6_D01_oc_pct_clean",
+      "S5_A10_random_forest_oc_pct_clean"
+    ]
+  ],
+  "secondary_comparisons": [
+    [
+      "S1_ridge_oc_pct_clean",
+      "S6_D01_oc_pct_clean"
+    ],
+    [
+      "S7_M05",
+      "S7_M03"
+    ],
+    [
+      "S6_D05_moddrop15_ph_clean",
+      "S4_opt_xgboost_ph_clean"
+    ]
+  ],
+  "counts_summary": {
+    "shc_raw_db": 5181660,
+    "canonical_shc_rows": 5124657,
+    "unseen_location_groups_strict_all": 2282908,
+    "unseen_50km_blocks_raw_rows": 81153,
+    "unseen_50km_blocks_raw_count": 227,
+    "preliminary_base_rows": 5626,
+    "preliminary_base_blocks": 73,
+    "preliminary_base_states": 21,
+    "preliminary_strict_rows": 1881,
+    "preliminary_strict_blocks": 66,
+    "preliminary_strict_states": 20,
+    "final_eligible_sites": 948,
+    "final_unique_50km_blocks": 59,
+    "final_unique_25km_blocks": 80,
+    "final_unique_states": 20,
+    "final_unique_districts": 55
+  }
+}

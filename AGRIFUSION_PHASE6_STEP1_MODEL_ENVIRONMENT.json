@@ -1,0 +1,24 @@
+{
+  "environment_version": "1.0.0",
+  "scope": "host-side Phase 6 Step 1 baseline model development",
+  "python": "3.11.9",
+  "python_executable": "C:\\Users\\Pavan\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  },
+  "hardware": {
+    "logical_cpus": 16,
+    "physical_cpus": 8,
+    "ram_gb": 13.86,
+    "gpu_available": false
+  },
+  "production_api_container_changed": false,
+  "paid_services_used": false
+}

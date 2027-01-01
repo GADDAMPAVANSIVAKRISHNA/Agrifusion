@@ -1,0 +1,18 @@
+{
+  "schema_version": "6.7.0",
+  "execution_device": "cpu",
+  "torch_num_threads": 4,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0015,
+  "weight_decay": 0.0001,
+  "batch_size": 128,
+  "max_epochs": 60,
+  "early_stopping_patience": 10,
+  "grad_clip_norm": 1.0,
+  "lr_scheduler": "ReduceLROnPlateau(mode='min', factor=0.5, patience=4)",
+  "seed": 42,
+  "extra_stability_seeds": [101, 202],
+  "inner_early_stopping_criterion": "0.5 * (inner_ph_mae / train_ph_sd + inner_oc_mae / train_oc_sd) on spatially disjoint inner fold cv_fold == (fold_id + 1) % 5",
+  "full_dev_epoch_policy": "Median best_epoch across the 5 spatial CV folds (>= 8 epochs), strictly training-only without inspecting validation.",
+  "locked_test_set_untouched": true
+}

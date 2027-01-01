@@ -1,0 +1,112 @@
+{
+  "schema_version": "7.1.0",
+  "generated_at_utc": "2026-12-19T03:23:25.198930+00:00",
+  "self_referential_checksum_excluded": true,
+  "file_count": 26,
+  "files": {
+    "PHASE_7_STEP_1_INDEPENDENT_DATASET_AUDIT_REPORT.md": {
+      "sha256": "7ece3a81549334ca7bba4ae3e602d279be7fc03f8705e9a34b3cd4f6bf665aa0",
+      "bytes": 7602
+    },
+    "AGRIFUSION_CONFIRMATORY_CANDIDATE_MANIFEST.parquet": {
+      "sha256": "3765fdcb270ccbaf336ecdec5142f4f478f56382e479a7e82ddcf2adb7404681",
+      "bytes": 460995
+    },
+    "AGRIFUSION_CONFIRMATORY_ELIGIBILITY_MANIFEST.parquet": {
+      "sha256": "d521b9ea663e0b9c782facdc66d25ba13945d6b1bb48025db8a39e11a2b13234",
+      "bytes": 146153
+    },
+    "AGRIFUSION_CONFIRMATORY_SPATIAL_ISOLATION_REPORT.md": {
+      "sha256": "ff09fcce7efdfde23205aa87738a64ec59ff3d6fc3e717d023990e7ec4aa5cca",
+      "bytes": 2914
+    },
+    "AGRIFUSION_CONFIRMATORY_LEAKAGE_AUDIT.md": {
+      "sha256": "73dc11b2949f0fc7c25d29d7c2785297c872e6afd64063009b815d3d65cdde0a",
+      "bytes": 2767
+    },
+    "AGRIFUSION_CONFIRMATORY_TEMPORAL_AUDIT.md": {
+      "sha256": "758224b383513c68b9cbdb654f8310604d7f696b056910a22747204c219eb9ed",
+      "bytes": 2061
+    },
+    "AGRIFUSION_CONFIRMATORY_TARGET_COMPATIBILITY_REPORT.md": {
+      "sha256": "295a6d7a1c107a99380ec75481a4a376d463e3ced32626ce39b5ebbbee5449ce",
+      "bytes": 1771
+    },
+    "AGRIFUSION_CONFIRMATORY_FEATURE_AVAILABILITY_REPORT.md": {
+      "sha256": "c2f6cad463d77ba37d250c748490d7b7903fde864602110d67740040bca86766",
+      "bytes": 2564
+    },
+    "AGRIFUSION_CONFIRMATORY_EXCLUSION_SUMMARY.csv": {
+      "sha256": "372724088c9cc1f673b39b1f96abbbf83afae62ac0c62f30cac3c5a2cd872290",
+      "bytes": 1537
+    },
+    "AGRIFUSION_CONFIRMATORY_GEOGRAPHIC_COVERAGE.csv": {
+      "sha256": "f4a18fb1b2d0771b49be5e697e05343e18244321485d92b141146a690f62fb88",
+      "bytes": 1574
+    },
+    "AGRIFUSION_CONFIRMATORY_MODEL_REGISTRY.json": {
+      "sha256": "b68c37bea311ecddf47149106bd77f6cd338251e929b1db7460b2d7ffeb2258e",
+      "bytes": 9406
+    },
+    "AGRIFUSION_CONFIRMATORY_EVALUATION_PROTOCOL.md": {
+      "sha256": "ea04be2016e6f57e35c40887018b447b4981d7488e4b942d764235a258524f79",
+      "bytes": 3103
+    },
+    "AGRIFUSION_CONFIRMATORY_EVALUATION_CONFIG.json": {
+      "sha256": "1c469379853f3bbc2b1d8b4b912311cebeed922be83a981b11d733f9d86e7e5f",
+      "bytes": 2859
+    },
+    "AGRIFUSION_CONFIRMATORY_STATISTICAL_ANALYSIS_PLAN.md": {
+      "sha256": "67f0c1391b8ea01b776512fc1523c50e9b0aa6cdfa80eeefebb3a4f71c8c015a",
+      "bytes": 2246
+    },
+    "PHASE_7_STEP_1_PROGRESS_HANDOVER.md": {
+      "sha256": "7f331d3a4deca3a924953aa2b6ce7a7bfc9f6143fa8dce5926ce55a3a8796ad9",
+      "bytes": 2155
+    },
+    "services/api/model_development/phase7_step1_output/protected/AGRIFUSION_CONFIRMATORY_PROTECTED_TARGETS.parquet": {
+      "sha256": "0c44a8bded99c8f8d770987befebf7f4652a6f6156c91153f49d9c251976a650",
+      "bytes": 46028
+    },
+    "services/api/model_development/phase7_step1_output/protected/AGRIFUSION_CONFIRMATORY_PROTECTED_TARGETS_ALL_5626.parquet": {
+      "sha256": "53fd9b9c52436a808b6f9d9b45e8aa145ab76902e19983d5b62a9839b8f391d5",
+      "bytes": 180074
+    },
+    "services/api/model_development/phase7_step1_output/charts/fig01_confirmatory_funnel_exclusions.png": {
+      "sha256": "5ebbb30ff6a2818ad015e59a1fa3250e647e7138f53d420357b5242411a890e3",
+      "bytes": 119125
+    },
+    "services/api/model_development/phase7_step1_output/charts/fig01_confirmatory_funnel_exclusions.svg": {
+      "sha256": "c782084064b9d3eb3e6ee948784360ab9736228a654c658213eed106343cdc62",
+      "bytes": 100186
+    },
+    "services/api/model_development/phase7_step1_output/charts/fig02_confirmatory_spatial_blocks_india.png": {
+      "sha256": "8dfee527bc5b778ce40daf6d4cf899b15b9287905a98ce902e6a2ee53b2f2bc1",
+      "bytes": 333649
+    },
+    "services/api/model_development/phase7_step1_output/charts/fig02_confirmatory_spatial_blocks_india.svg": {
+      "sha256": "a89ef7b0743469f41ca93ef1ea0836f1d8cd4c048d23667b3b31740e30c6f1f3",
+      "bytes": 247168
+    },
+    "services/api/model_development/phase7_step1_output/charts/fig03_confirmatory_distance_and_temporal.png": {
+      "sha256": "b322edc98e558a447339c94f7c41a7043932a5b29da4dbb33495450fcafda6e9",
+      "bytes": 104900
+    },
+    "services/api/model_development/phase7_step1_output/charts/fig03_confirmatory_distance_and_temporal.svg": {
+      "sha256": "1cf3436fc25e58a8c15988f00cada42d44f30c3833418537dcf8feaceb594afc",
+      "bytes": 84096
+    },
+    "services/api/model_development/phase7_step1_output/charts/fig04_confirmatory_state_and_model_eligibility.png": {
+      "sha256": "a663552ad4a57bf448d9c3077fa9badcab181e15e07ddb22fb4127141b5ed33a",
+      "bytes": 214542
+    },
+    "services/api/model_development/phase7_step1_output/charts/fig04_confirmatory_state_and_model_eligibility.svg": {
+      "sha256": "cd5c197733339cc92c30df36fdba1a67e0c7e9b1e84b67cb980f1f7d03924b26",
+      "bytes": 136714
+    },
+    "AGRIFUSION_CONFIRMATORY_ARTIFACT_MANIFEST.json": {
+      "sha256": "d2262d04fbbdd676c51c3c4c38d9b09070c6f1df02b26a7f919e455e07c13be1",
+      "bytes": 5415
+    }
+  }
+}

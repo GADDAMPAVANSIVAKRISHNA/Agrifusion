@@ -1,0 +1,40 @@
+{
+  "protocol_version": "8.4.0-v1",
+  "fixture_count": 128,
+  "fixture_split": "validation_only_target_free",
+  "batch_sizes_tested": [
+    1,
+    8,
+    32,
+    64,
+    128
+  ],
+  "cpu_threads_tested": [
+    1,
+    2
+  ],
+  "predeclared_tolerances": {
+    "pytorch_float32_vs_ref": {
+      "atol": 1e-05,
+      "rtol": 1e-05
+    },
+    "tabular_py311_vs_ref": {
+      "atol": 1e-06,
+      "rtol": 1e-06
+    },
+    "step8_val0_historical_reload": {
+      "atol": 1e-06,
+      "rtol": 1e-06
+    },
+    "same_process_repeat": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "bs1_vs_bs64": {
+      "atol": 1e-05,
+      "rtol": 1e-05
+    }
+  },
+  "target_metrics_computed": false,
+  "note": "Measures software execution reproducibility ONLY \u2014 NOT predictive accuracy."
+}

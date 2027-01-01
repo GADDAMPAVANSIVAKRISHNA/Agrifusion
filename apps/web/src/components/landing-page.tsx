@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 import {
     Leaf,
     ArrowRight,
@@ -16,6 +17,7 @@ import {
     TriangleAlert,
     Check,
     RefreshCw,
+    BarChart3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -24,6 +26,7 @@ import { SignInModal } from "@/components/sign-in-modal";
 import { FieldOutline, FieldRaster, IMAGERY, IMAGERY_FLAT } from "@/components/marketing/scene";
 import { BUILT_WITH } from "@/components/marketing/brand-marks";
 import { FAQ_IDS } from "@/lib/faq";
+import { getModelPerformanceUrl } from "@/lib/utils";
 
 const REPO = "https://github.com/superzero11/OpenFarm";
 const DISCORD = "https://discord.gg/KM9qxpEmsU";
@@ -168,14 +171,26 @@ export function LandingPage({ isAuthenticated = false }: { isAuthenticated?: boo
     const t = useTranslations("landing");
     const tf = useTranslations("faq");
     const tc = useTranslations("common");
+    const tNav = useTranslations("nav");
     const searchParams = useSearchParams();
     const [signInOpen, setSignInOpen] = useState(false);
+    const [modelPerfUrl, setModelPerfUrl] = useState(() => getModelPerformanceUrl());
+    useEffect(() => {
+        setModelPerfUrl(getModelPerformanceUrl(window.location.hostname));
+    }, []);
+    const shownAuthErrorRef = useRef<string | null>(null);
 
     useEffect(() => {
         if (searchParams.get("signin") === "true" && !isAuthenticated) {
             setSignInOpen(true);
         }
-    }, [searchParams, isAuthenticated]);
+        const authError = searchParams.get("error");
+        if (authError && !isAuthenticated && shownAuthErrorRef.current !== authError) {
+            shownAuthErrorRef.current = authError;
+            toast.error(tc("signInFailed"));
+            setSignInOpen(true);
+        }
+    }, [searchParams, isAuthenticated, tc]);
 
     const openApp = () => setSignInOpen(true);
 
@@ -201,7 +216,7 @@ export function LandingPage({ isAuthenticated = false }: { isAuthenticated?: boo
         { name: "NDVI", value: 0.703, label: t("ndviLabel"), min: -0.2, max: 0.9, scale: 1, ramp: "vegetation" },
         { name: "EVI", value: 0.541, label: t("eviLabel"), min: -0.2, max: 0.8, scale: 0.82, ramp: "vegetation" },
         { name: "SAVI", value: 0.488, label: t("saviLabel"), min: -0.2, max: 0.8, scale: 0.72, ramp: "vegetation" },
-        { name: "NDWI", value: 0.118, label: t("ndwiLabel"), min: -0.5, max: 0.5, scale: 1, ramp: "water" },
+        { name: "NDWI", value: 0.118, label: t("ndwiLabel"), min: -1.0, max: 1.0, scale: 1, ramp: "water" },
     ] as const;
 
     const SEASON = [
@@ -260,6 +275,15 @@ export function LandingPage({ isAuthenticated = false }: { isAuthenticated?: boo
                                 {item.label}
                             </a>
                         ))}
+                        <a
+                            href={modelPerfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hidden items-center gap-1.5 whitespace-nowrap text-[13px] transition-colors hover:text-primary sm:inline-flex"
+                        >
+                            <BarChart3 className="h-4 w-4" />
+                            {tNav("modelPerformance")}
+                        </a>
                         <a
                             href={REPO}
                             target="_blank"

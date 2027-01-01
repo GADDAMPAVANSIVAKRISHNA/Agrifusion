@@ -1,0 +1,62 @@
+{
+  "contract_version": "8.6.0-v1",
+  "api_prefix": "/v1",
+  "dedicated_redis_queue": "ai_soil_inference",
+  "authentication": "Bearer HS256 JWT + X-Org-Id membership header (existing OpenFarm Auth)",
+  "rbac": {
+    "read_endpoints": ["owner", "admin", "member", "viewer"],
+    "write_and_cancel_endpoints": ["owner", "admin", "member"]
+  },
+  "rate_limits": {
+    "POST /v1/fields/{field_id}/ai-soil-predictions": "10/minute"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/v1/ai-soil/models",
+      "status_codes": [200, 400, 401, 403],
+      "description": "List 8 allowlisted frozen model bundles, research-only status, worker heartbeat status, and Gate 10/15 BLOCKED status."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/fields/{field_id}/ai-soil-predictions",
+      "status_codes": [202, 400, 401, 403, 404, 409, 422, 429],
+      "description": "Enqueue idempotent asynchronous experimental AI soil prediction job on Redis queue `ai_soil_inference`. Rejects `live_gee_blocked` (403) and unknown fields/models (404/422)."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/fields/{field_id}/ai-soil-predictions",
+      "status_codes": [200, 400, 401, 403, 404],
+      "description": "List isolated AI soil prediction jobs and prediction records scoped strictly to authenticated org_id and field_id."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/fields/{field_id}/ai-soil-predictions/{prediction_id}",
+      "status_codes": [200, 400, 401, 403, 404],
+      "description": "Retrieve one isolated AI soil prediction record strictly scoped to org_id and field_id."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/fields/{field_id}/ai-soil-prediction-jobs/{job_id}",
+      "status_codes": [200, 400, 401, 403, 404],
+      "description": "Retrieve status, retry count, error code, and linked predictions for one async job."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/fields/{field_id}/ai-soil-prediction-jobs/{job_id}/cancel",
+      "status_codes": [200, 400, 401, 403, 404],
+      "description": "Request cooperative cancellation of a pending or running AI soil prediction job."
+    }
+  ],
+  "invariants": {
+    "production_serving_authorized": false,
+    "experimental_only": true,
+    "calibrated_prediction_interval_json": null,
+    "calibrated_confidence_pct": null,
+    "gate_10_status": "BLOCKED",
+    "gate_15_status": "BLOCKED",
+    "research_only_models_suppressed": ["S1_ridge_oc_pct_clean", "S5_A10_random_forest_oc_pct_clean"],
+    "oc_unit": "% OC (organic carbon percentage points; NOT carbon stock t/ha)",
+    "separation_from_soilgrids_wosis_shc": "Dedicated tables ai_soil_prediction_jobs and ai_soil_predictions (Alembic 0020)."
+  }
+}

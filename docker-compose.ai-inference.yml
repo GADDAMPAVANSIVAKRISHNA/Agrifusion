@@ -1,0 +1,75 @@
+# Isolated optional Compose override for dedicated CPU AI Soil Inference Worker (Option D).
+# Disabled by default via `profiles: ["ai-inference"]` so the 8 existing OpenFarm
+# services continue running normally when this worker is absent or stopped.
+#
+# Start with:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.ai-inference.yml --profile ai-inference up -d --build ai-soil-inference
+#
+# Security & isolation:
+# - Zero exposed public ports
+# - Non-root UID/GID 10001:10001
+# - Read-only root filesystem (+ /tmp tmpfs)
+# - cap_drop: [ALL], no-new-privileges: true
+# - 2 GiB memory limit, 1.0 CPU limit, concurrency=1
+# - Strictly minimal read-only mounts (NO .env, NO test parquet, NO confirmatory parquet, NO Phase 7 private labels!)
+
+services:
+  ai-soil-inference:
+    profiles: ["ai-inference"]
+    build:
+      context: ./services/ai_soil_inference
+      dockerfile: Dockerfile
+    environment:
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      DATABASE_URL_SYNC: ${DATABASE_URL_SYNC:-postgresql://openfarm:openfarm_dev@db:5432/openfarm}
+      AI_SOIL_QUEUE_NAME: ai_soil_inference
+      MAX_CACHED_MODELS: "1"
+      AGRIFUSION_WORKSPACE: /workspace
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 2g
+    cpus: 1.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      # Sealed manifests & schemas required by agrifusion_inference_engine / feature_adapter
+      - ./AGRIFUSION_FINAL_MODEL_ARTIFACT_MANIFEST.json:/workspace/AGRIFUSION_FINAL_MODEL_ARTIFACT_MANIFEST.json:ro
+      - ./AGRIFUSION_FINAL_MODEL_REGISTRY.json:/workspace/AGRIFUSION_FINAL_MODEL_REGISTRY.json:ro
+      - ./AGRIFUSION_FINAL_MODEL_CHECKSUMS.json:/workspace/AGRIFUSION_FINAL_MODEL_CHECKSUMS.json:ro
+      - ./AGRIFUSION_FINAL_PREDICTOR_SCHEMA.json:/workspace/AGRIFUSION_FINAL_PREDICTOR_SCHEMA.json:ro
+      - ./AGRIFUSION_MODALITY_FEATURE_MAPPING.json:/workspace/AGRIFUSION_MODALITY_FEATURE_MAPPING.json:ro
+      - ./AGRIFUSION_TEMPORAL_MODEL_INPUT_SCHEMA.json:/workspace/AGRIFUSION_TEMPORAL_MODEL_INPUT_SCHEMA.json:ro
+      # Reusable isolated packages (Steps 2-5)
+      - ./agrifusion_feature_adapter:/workspace/agrifusion_feature_adapter:ro
+      - ./agrifusion_spatial_validation:/workspace/agrifusion_spatial_validation:ro
+      - ./agrifusion_inference_engine:/workspace/agrifusion_inference_engine:ro
+      - ./agrifusion_reliability:/workspace/agrifusion_reliability:ro
+      # Minimal model-loader Python modules (NO data/test/confirmatory mounts!)
+      - ./services/api/model_development/__init__.py:/workspace/services/api/model_development/__init__.py:ro
+      - ./services/api/model_development/metrics.py:/workspace/services/api/model_development/metrics.py:ro
+      - ./services/api/model_development/temporal_audit.py:/workspace/services/api/model_development/temporal_audit.py:ro
+      - ./services/api/model_development/temporal_dataset.py:/workspace/services/api/model_development/temporal_dataset.py:ro
+      - ./services/api/model_development/temporal_models.py:/workspace/services/api/model_development/temporal_models.py:ro
+      - ./services/api/model_development/temporal_runner.py:/workspace/services/api/model_development/temporal_runner.py:ro
+      - ./services/api/model_development/multitask_dataset.py:/workspace/services/api/model_development/multitask_dataset.py:ro
+      - ./services/api/model_development/multitask_models.py:/workspace/services/api/model_development/multitask_models.py:ro
+      # Read-only frozen model weights & preprocessors (Phase 6 Steps 1,4,5,6,7)
+      - ./services/api/model_development/phase6_step1_output:/workspace/services/api/model_development/phase6_step1_output:ro
+      - ./services/api/model_development/phase6_step4_output:/workspace/services/api/model_development/phase6_step4_output:ro
+      - ./services/api/model_development/phase6_step5_output:/workspace/services/api/model_development/phase6_step5_output:ro
+      - ./services/api/model_development/phase6_step6_output:/workspace/services/api/model_development/phase6_step6_output:ro
+      - ./services/api/model_development/phase6_step7_output:/workspace/services/api/model_development/phase6_step7_output:ro
+      # Read-only contracts, dev-only fixture (n=128, zero targets), & train-only reference profiles
+      - ./services/api/model_development/phase8_step2_output:/workspace/services/api/model_development/phase8_step2_output:ro
+      - ./services/api/model_development/phase8_step4_output:/workspace/services/api/model_development/phase8_step4_output:ro
+      - ./services/api/model_development/phase8_step5_output:/workspace/services/api/model_development/phase8_step5_output:ro

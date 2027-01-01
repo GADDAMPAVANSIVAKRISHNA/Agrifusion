@@ -25,7 +25,8 @@ def _ndvi(bands: dict[str, np.ndarray], **_kw) -> np.ndarray:
 def _evi(bands: dict[str, np.ndarray], **_kw) -> np.ndarray:
     nir, red, blue = bands["B08"], bands["B04"], bands["B02"]
     with np.errstate(divide="ignore", invalid="ignore"):
-        result = 2.5 * (nir - red) / (nir + 6.0 * red - 7.5 * blue + 1.0)
+        denom = nir + 6.0 * red - 7.5 * blue + 1.0
+        result = np.where(np.abs(denom) > 1e-4, 2.5 * (nir - red) / denom, np.nan)
     return np.clip(result, -1.0, 1.0)
 
 
@@ -38,9 +39,18 @@ def _savi(bands: dict[str, np.ndarray], **_kw) -> np.ndarray:
 
 
 def _ndwi(bands: dict[str, np.ndarray], **_kw) -> np.ndarray:
+    """McFeeters (1996) surface-water NDWI: (Green - NIR) / (Green + NIR)."""
     green, nir = bands["B03"], bands["B08"]
     with np.errstate(divide="ignore", invalid="ignore"):
         result = (green - nir) / (green + nir)
+    return np.clip(result, -1.0, 1.0)
+
+
+def _ndmi(bands: dict[str, np.ndarray], **_kw) -> np.ndarray:
+    """Gao (1996) / Hardisky vegetation moisture NDMI: (NIR - SWIR1) / (NIR + SWIR1)."""
+    nir, swir1 = bands["B08"], bands["B11"]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        result = (nir - swir1) / (nir + swir1)
     return np.clip(result, -1.0, 1.0)
 
 
@@ -139,10 +149,26 @@ _register(
         formula=_ndwi,
         colormap="rdbu",
         rescale=(-1.0, 1.0),
-        alerts=AlertDefaults(threshold=0.0, threshold_high=-0.2, drop_pct=20),
+        alerts=AlertDefaults(threshold=-0.85, threshold_high=-0.92, drop_pct=25),
         stac_asset_map={
             "B03": ("green", "B03"),
             "B08": ("nir", "B08"),
+        },
+    )
+)
+
+_register(
+    IndexDef(
+        key="ndmi",
+        label="NDMI",
+        bands=("B08", "B11"),
+        formula=_ndmi,
+        colormap="rdbu",
+        rescale=(-0.6, 0.8),
+        alerts=AlertDefaults(threshold=-0.1, threshold_high=-0.3, drop_pct=20),
+        stac_asset_map={
+            "B08": ("nir", "B08"),
+            "B11": ("swir16", "B11"),
         },
     )
 )

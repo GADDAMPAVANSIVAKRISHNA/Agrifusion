@@ -1,0 +1,272 @@
+{
+  "schema_version": "7.4.0",
+  "generated_at_utc": "2026-12-19T05:24:11.680230+00:00",
+  "self_referential_checksum_excluded": true,
+  "file_count": 66,
+  "files": {
+    "PHASE_7_STEP_4_CONFIRMATORY_EVALUATION_REPORT.md": {
+      "sha256": "ce62bc6d735f37b45fa42fa699b39a7a13673e808f1d163224050ceb44340db3",
+      "bytes": 8818
+    },
+    "PHASE_7_STEP_4_PROGRESS_HANDOVER.md": {
+      "sha256": "dca0e693bd060da4871bf3e42c8f4991427dca0b9793d5bce698c6a56b0d0b09",
+      "bytes": 1390
+    },
+    "AGRIFUSION_CONFIRMATORY_EXECUTION_PROTOCOL.json": {
+      "sha256": "7727660b83bcc48c85b096ddee38ccd655b16d5bf3114f14de2ede236c46233a",
+      "bytes": 4605
+    },
+    "AGRIFUSION_CONFIRMATORY_EXECUTION_MANIFEST.json": {
+      "sha256": "5773703abdd681e5964c04d6d2bb096d2bb8407cd886e95c3957c3af46b695fa",
+      "bytes": 23608
+    },
+    "AGRIFUSION_CONFIRMATORY_PREDICTION_CHECKSUMS.json": {
+      "sha256": "44daff16fea18b11978f0532c6735e7ac4d8095158d32209437fee694d6186fd",
+      "bytes": 7502
+    },
+    "AGRIFUSION_CONFIRMATORY_LABEL_ACCESS_AUDIT.md": {
+      "sha256": "ec817d7a8cb78687988006a74b6a8974edd2be7b80a4edf997a8127f21d09aa9",
+      "bytes": 1757
+    },
+    "AGRIFUSION_CONFIRMATORY_PRIMARY_METRICS.csv": {
+      "sha256": "9c3968389d6c647749b9232e46692d41e5a6a60bedafe4172f5e009fd770de8c",
+      "bytes": 7729
+    },
+    "AGRIFUSION_CONFIRMATORY_ALL_COHORT_METRICS.csv": {
+      "sha256": "6c6496589c0c916685b68ba4cb2f7ed9ec6be3f4ed3b94ebfe53cfd358efa4b5",
+      "bytes": 154347
+    },
+    "AGRIFUSION_CONFIRMATORY_PH_RESULTS.csv": {
+      "sha256": "89d8fa816d7d818b7691333014997cc005e48306685fbee58b361b13f2a96959",
+      "bytes": 25866
+    },
+    "AGRIFUSION_CONFIRMATORY_OC_RESULTS.csv": {
+      "sha256": "06ce8ebdb64aa0755cb01f59b97a32e7e4866ff2045010e9ed120eb36499f264",
+      "bytes": 26712
+    },
+    "AGRIFUSION_CONFIRMATORY_MULTITASK_RESULTS.csv": {
+      "sha256": "735c2e4ea0871ab332f790148c35b415d414a5d88015e4d3a158c6da8d88fca3",
+      "bytes": 91410
+    },
+    "AGRIFUSION_CONFIRMATORY_MODEL_COMPARISON.md": {
+      "sha256": "3b0940636bfc30fc98e86b74b086e953d2664d94c94bda24540a55747eab04cc",
+      "bytes": 5372
+    },
+    "AGRIFUSION_CONFIRMATORY_RETROSPECTIVE_COMPARISON.md": {
+      "sha256": "b6377f7eb37c659cfa39f49274564b8a3484f71b87bb81a7f284fe83df701c92",
+      "bytes": 6100
+    },
+    "AGRIFUSION_CONFIRMATORY_TEMPORAL_SENSITIVITY_RESULTS.md": {
+      "sha256": "48462364a03c39ff6eb54990479d0779e195b19750a50b51981abc293c5cfbd0",
+      "bytes": 9134
+    },
+    "AGRIFUSION_CONFIRMATORY_GEOGRAPHIC_SENSITIVITY_RESULTS.md": {
+      "sha256": "77f564f5c3e53502ecc49a4ca20440fd7e8619ce9b9add51dfa945901e0b2b47",
+      "bytes": 10876
+    },
+    "AGRIFUSION_CONFIRMATORY_MISSING_MODALITY_RESULTS.md": {
+      "sha256": "740b7752058e3420be27b83d8aa9b6de89fa3bd04ac4bca31a3054a0e06592a2",
+      "bytes": 10159
+    },
+    "AGRIFUSION_CONFIRMATORY_BIAS_AND_RESIDUAL_REPORT.md": {
+      "sha256": "8c01f7654ac5db2dea40c9278f321ee876b3854d01bfdda0dfbc68995d976bfd",
+      "bytes": 7324
+    },
+    "AGRIFUSION_CONFIRMATORY_HIGH_OC_ANALYSIS.md": {
+      "sha256": "53765aec22d170207cfe250992500ade1a6f118223faf5296788d01cc4f48281",
+      "bytes": 4866
+    },
+    "AGRIFUSION_CONFIRMATORY_MODEL_RUNTIME_REPORT.md": {
+      "sha256": "ee50d662cfbf64169af3771040f4093d6dd220bfe9252440e9d811aa8d3693e1",
+      "bytes": 1555
+    },
+    "AGRIFUSION_CONFIRMATORY_WEATHER_SUPPLEMENT_AUDIT.md": {
+      "sha256": "34a277d3d6c8d5deccf33d5dfa04b55105dc4c4194b05781d41f9651adf8699a",
+      "bytes": 967
+    },
+    "services/api/model_development/phase7_step4_output/private/AGRIFUSION_CONFIRMATORY_PREDICTIONS.parquet": {
+      "sha256": "0befb94acfe9274319dd387307cf5d503ad3d156f517b7c10f7f619b5878ea02",
+      "bytes": 323223
+    },
+    "services/api/model_development/phase7_step4_output/private/confirmatory_evaluated_residuals_primary.parquet": {
+      "sha256": "fd3f702b10439e8d92d017e818282ecce2034b15f31996c8406cd46a1028f719",
+      "bytes": 413360
+    },
+    "services/api/model_development/phase7_step4_output/private/confirmatory_evaluated_residuals_all_scenarios.parquet": {
+      "sha256": "7f75d6eacb25f6f28468c467887bbf705a1956aedc4e35494d2b3f875071805b",
+      "bytes": 1271002
+    },
+    "services/api/model_development/phase7_step4_output/sensitivity/confirmatory_wx_90d_shifted.parquet": {
+      "sha256": "65f9dd304e6337088c71bdbfdfe3cd5e164f9d9797df6f8e235aa7e440fdb27a",
+      "bytes": 110482
+    },
+    "services/api/model_development/phase7_step4_output/sensitivity/confirmatory_wx_89d_truncated.parquet": {
+      "sha256": "0a39ce2d2d2ae72f57185f5e5c057fbd51cecd68f9517c5b3a94ca90387a8f16",
+      "bytes": 110243
+    },
+    "services/api/model_development/phase7_step4_output/sensitivity/weather_supplement_summary.json": {
+      "sha256": "6f1c0bcfd89ab13b0f091cf58e2775aa860a0f926c4da9bda73ddecd27ba3fbc",
+      "bytes": 3131
+    },
+    "services/api/model_development/phase7_step4_output/metrics/independent_metric_verification.json": {
+      "sha256": "3bdc75cd7ea84f40031ca6246cc6adc575b5d835b2960525ac90568d11034d78",
+      "bytes": 381
+    },
+    "services/api/model_development/phase7_step4_output/metrics/confirmatory_soil_category_subgroups.csv": {
+      "sha256": "d4c297fc50c24ddd57cc63300fbc2212be65e8823693176fde3571857e624153",
+      "bytes": 35086
+    },
+    "services/api/model_development/phase7_step4_output/metrics/runtime_summary.json": {
+      "sha256": "479d04978ffe0fa9f40bd5221d865dde1a1cf6cc1897c0cf6d34fabf01250da3",
+      "bytes": 16390
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig01_confirmatory_ph_mae_comparison.png": {
+      "sha256": "53aa2a8518244c2305ed243caabb5b6347245b86f3cdee6f2ef5c843d392d5f7",
+      "bytes": 95837
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig01_confirmatory_ph_mae_comparison.svg": {
+      "sha256": "e790731626bb25dffe191c892c9d7f00a3f40b39597406f2b114570f0eff1cd1",
+      "bytes": 43726
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig02_confirmatory_ph_rmse_comparison.png": {
+      "sha256": "7d6591eca4c4668108c5b28ecdc11fb23b330a3443c26f65f85ab59371d71e32",
+      "bytes": 90775
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig02_confirmatory_ph_rmse_comparison.svg": {
+      "sha256": "04d20ad61e77f41cc7f8b8883f59da16ee7a1199a32702a7d057bd7963d38bba",
+      "bytes": 40590
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig03_confirmatory_ph_r2_comparison.png": {
+      "sha256": "7ef572ec4fbb6dfd0c858ba0ee221b0e608fecf4fd85433437ae496b632a1182",
+      "bytes": 100507
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig03_confirmatory_ph_r2_comparison.svg": {
+      "sha256": "394e7e81780094f0644d67bb5d6bb69a6b0537ff8b3b7a86972e14dfabaee412",
+      "bytes": 45068
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig04_confirmatory_oc_mae_comparison.png": {
+      "sha256": "630bb747db2de408d26c45b19765fff7a4b948dc848c3bf777cf61af57268f61",
+      "bytes": 102029
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig04_confirmatory_oc_mae_comparison.svg": {
+      "sha256": "0d3d43565ed72a5ade4f18c9953fb46f8fa33c85e10d84e95be32dd253521b5e",
+      "bytes": 47298
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig05_confirmatory_oc_rmse_comparison.png": {
+      "sha256": "e0fbef48a36b82385eb5049997b44c48a0134f8d85c60034c375620af7418a43",
+      "bytes": 97536
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig05_confirmatory_oc_rmse_comparison.svg": {
+      "sha256": "af2709a92d613c58f215347f41929efcb9cba749784fba8e1b265c5e1aa31c8f",
+      "bytes": 44211
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig06_confirmatory_oc_r2_comparison.png": {
+      "sha256": "2978a661ae5351c8e40f0c327d8fd978f0406602c25d31ce42a7db1760496882",
+      "bytes": 99655
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig06_confirmatory_oc_r2_comparison.svg": {
+      "sha256": "80d1333a6caab4af9cf22a2e0588ec6a694c5543d83b54fa453c57195b3ebed1",
+      "bytes": 45175
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig07_predicted_vs_observed_ph.png": {
+      "sha256": "a91e373397e9ad61e225939750e06089b3db355b2f20d3ba7c6dc5fb2f055846",
+      "bytes": 910411
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig07_predicted_vs_observed_ph.svg": {
+      "sha256": "c5e7b5d89a3bb922e0a8b70e96189e0cddb5ea48f526fa4327e0165aeeb4fe49",
+      "bytes": 860859
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig08_predicted_vs_observed_oc.png": {
+      "sha256": "914537a3270b526e6b5d91d8f18272f6f711b84d6cf1cb40b955cdec47abf2a6",
+      "bytes": 606075
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig08_predicted_vs_observed_oc.svg": {
+      "sha256": "1bce66a31feedfda11f52306c4fd74d3f052507f06ca8ea564679f8a9e155518",
+      "bytes": 868551
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig09_m03_multitask_scatterplots.png": {
+      "sha256": "98f270ab002b6eda6351599eb939c2c003f088535e42df333a9efe5da48a1c8c",
+      "bytes": 989184
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig09_m03_multitask_scatterplots.svg": {
+      "sha256": "6558fadda97fe4c619e8ae98331cea7c8b41e2a6a5c7f4040c5965410b3c9dc6",
+      "bytes": 667296
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig10_confirmatory_residual_distributions.png": {
+      "sha256": "eda77a092f5a47d90dfd0859b7b55be1ecd85c704fa43767b56a07c2141c2b8c",
+      "bytes": 196285
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig10_confirmatory_residual_distributions.svg": {
+      "sha256": "b8eab312450031488cc1254bcb5e11bcdf9c91f0272643fbc5a82172665c6b2a",
+      "bytes": 95213
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig11_confirmatory_signed_bias_comparison.png": {
+      "sha256": "e041e4867984914dd5d389c3cfb705b16bdbdbbb20732b250d37f1e70306c029",
+      "bytes": 172488
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig11_confirmatory_signed_bias_comparison.svg": {
+      "sha256": "4980b141d01ab298c043e5d6e84641f66cb7975cad29232f66cedb2db6676905",
+      "bytes": 69309
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig12_confirmatory_absolute_error_distributions.png": {
+      "sha256": "9e21c15c09e86e547f1bcf4cba3fb33e587f239c4f74a490a10266aa61a8330a",
+      "bytes": 177152
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig12_confirmatory_absolute_error_distributions.svg": {
+      "sha256": "63bdb25e5c95bf1f39ced5089450469fb20e0487d9fb3f814a97632fabe553e3",
+      "bytes": 77207
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig13_confirmatory_cumulative_error_cdf.png": {
+      "sha256": "7282df266517503f4aca749f48b9fc41567b9c91051ea78be3cfc3b786068142",
+      "bytes": 320986
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig13_confirmatory_cumulative_error_cdf.svg": {
+      "sha256": "4a1854fbff38ee40639eee09d76eec066e79a372e86c953f13f128fab36a7b6d",
+      "bytes": 197707
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig14_dev_vs_retro_vs_confirmatory.png": {
+      "sha256": "921ef8d7ca302b3715d33c993bc971090fa12e162548631db64074e39f997ddf",
+      "bytes": 212384
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig14_dev_vs_retro_vs_confirmatory.svg": {
+      "sha256": "adc1c85175c9e9f3b677919ca2e6b26c7097c3439ce78e13b37e25ae8e8ddf73",
+      "bytes": 88870
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig15_complete_vs_partial_modality.png": {
+      "sha256": "6ac95b72a27a34a65338768b73ec4a8ae456b8a37050caf4fdca63cab2ef14b3",
+      "bytes": 185030
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig15_complete_vs_partial_modality.svg": {
+      "sha256": "09a8aac8a1639e544593bd74684b9c4898bad2836abf37c7d84fe4f4e0057068",
+      "bytes": 80435
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig16_cohort_a_all_vs_cohort_c_land.png": {
+      "sha256": "c26893053dc17626f6bd7e14e2ef6ff5e6cf7443c98bfeb923fefce8a13defe5",
+      "bytes": 211271
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig16_cohort_a_all_vs_cohort_c_land.svg": {
+      "sha256": "513aa3983e8e19a74636b677f4a75c194ea8b57924d719200eafe0acdf7541d1",
+      "bytes": 93240
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig17_same_day_temporal_sensitivity.png": {
+      "sha256": "5eac3a8c92934c3bf72374e7c89ff7310b3eb480834f91a14716ede80050c5ee",
+      "bytes": 258009
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig17_same_day_temporal_sensitivity.svg": {
+      "sha256": "23ec0c3b72571122718a180d799b1dc8279ed2ba1b20b59fcf5c9b840c7e552d",
+      "bytes": 100153
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig18_sample_weighted_vs_block_weighted.png": {
+      "sha256": "ade809d2d9736afa023a09086cfe343c30b3072a06b47adb2e2eb6a5f4f02580",
+      "bytes": 219289
+    },
+    "services/api/model_development/phase7_step4_output/charts/fig18_sample_weighted_vs_block_weighted.svg": {
+      "sha256": "c3574bc7c02dd1826a41d26993953a72e970ddd044634c99bc8e1aad2345710f",
+      "bytes": 84596
+    },
+    "AGRIFUSION_CONFIRMATORY_STEP4_ARTIFACT_MANIFEST.json": {
+      "sha256": "593c95006507f6f60156b127ed15b81aa0175e94026c6622197fc10d1854aa96",
+      "bytes": 14806
+    }
+  }
+}

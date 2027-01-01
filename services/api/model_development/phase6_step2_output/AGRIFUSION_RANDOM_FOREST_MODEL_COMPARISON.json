@@ -1,0 +1,112 @@
+[
+  {
+    "random_forest": {
+      "algorithm": "random_forest",
+      "mae": 0.5213463301890727,
+      "mean_bias_pred_minus_true": -0.13130054018140977,
+      "median_absolute_error": 0.4236170244996602,
+      "predictor_count": 126,
+      "r2": 0.4285094039665205,
+      "rmse": 0.6833603894166821,
+      "split": "validation",
+      "target": "ph_clean",
+      "train_records": 7000,
+      "training_seconds": 72.61867999999959,
+      "validation_records": 1500
+    },
+    "target": "ph_clean",
+    "unit": "pH scale",
+    "validation_algorithms": [
+      {
+        "algorithm": "mean",
+        "mae": 0.8048198187428574,
+        "mean_bias_pred_minus_true": -0.3557715047619054,
+        "r2": -0.1549001386897717,
+        "rmse": 0.9714433375825063
+      },
+      {
+        "algorithm": "median",
+        "mae": 0.7056246666666666,
+        "mean_bias_pred_minus_true": -0.07676733333333312,
+        "r2": -0.007212110877184097,
+        "rmse": 0.9072056095505583
+      },
+      {
+        "algorithm": "linear",
+        "mae": 0.5829619130877511,
+        "mean_bias_pred_minus_true": -0.1526156124721798,
+        "r2": 0.29760489602793605,
+        "rmse": 0.7575930732223571
+      },
+      {
+        "algorithm": "ridge",
+        "mae": 0.5816819325072013,
+        "mean_bias_pred_minus_true": -0.15443383584924686,
+        "r2": 0.30001726973061327,
+        "rmse": 0.7562909787765978
+      },
+      {
+        "algorithm": "random_forest",
+        "mae": 0.5213463301890727,
+        "mean_bias_pred_minus_true": -0.13130054018140977,
+        "r2": 0.4285094039665205,
+        "rmse": 0.6833603894166821
+      }
+    ]
+  },
+  {
+    "random_forest": {
+      "algorithm": "random_forest",
+      "mae": 0.2607368478950111,
+      "mean_bias_pred_minus_true": 0.015322514825355744,
+      "median_absolute_error": 0.18468389431968604,
+      "predictor_count": 126,
+      "r2": 0.13841888124498336,
+      "rmse": 0.4034539120455604,
+      "split": "validation",
+      "target": "oc_pct_clean",
+      "train_records": 7000,
+      "training_seconds": 95.65075269999943,
+      "validation_records": 1500
+    },
+    "target": "oc_pct_clean",
+    "unit": "percent organic carbon",
+    "validation_algorithms": [
+      {
+        "algorithm": "mean",
+        "mae": 0.30796589104761907,
+        "mean_bias_pred_minus_true": 0.06375643809523818,
+        "r2": -0.021515745744872472,
+        "rmse": 0.4393072565346197
+      },
+      {
+        "algorithm": "median",
+        "mae": 0.27101753333333334,
+        "mean_bias_pred_minus_true": -0.06030113333333338,
+        "r2": -0.019246832214753873,
+        "rmse": 0.43881910729441426
+      },
+      {
+        "algorithm": "linear",
+        "mae": 0.27520761324110665,
+        "mean_bias_pred_minus_true": 0.012061845471686155,
+        "r2": 0.11113490096030054,
+        "rmse": 0.4097922789898733
+      },
+      {
+        "algorithm": "ridge",
+        "mae": 0.27413469088192094,
+        "mean_bias_pred_minus_true": 0.011921336650787552,
+        "r2": 0.11215599615016814,
+        "rmse": 0.40955683428310946
+      },
+      {
+        "algorithm": "random_forest",
+        "mae": 0.2607368478950111,
+        "mean_bias_pred_minus_true": 0.015322514825355744,
+        "r2": 0.13841888124498336,
+        "rmse": 0.4034539120455604
+      }
+    ]
+  }
+]

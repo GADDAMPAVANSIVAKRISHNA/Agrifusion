@@ -433,15 +433,28 @@ async def proxy_share_tile(
     ):
         raise HTTPException(status_code=410, detail="Share link expired or revoked")
 
-    # Per-index colormap and rescale settings
-    _INDEX_TILE_PARAMS: dict[str, tuple[str, str]] = {
-        "NDVI": ("rdylgn", "-0.2,0.9"),
-        "EVI": ("rdylgn", "-0.2,0.8"),
-        "SAVI": ("rdylgn", "-0.2,0.8"),
-        "NDWI": ("rdbu", "-0.5,0.5"),
-    }
+    # Per-index colormap and rescale settings (single source of truth via INDEX_REGISTRY)
+    from app.tasks.indices import INDEX_REGISTRY
+
     idx_upper = index_type.upper()
-    colormap, rescale = _INDEX_TILE_PARAMS.get(idx_upper, ("rdylgn", "-0.2,0.9"))
+    idx_def = INDEX_REGISTRY.get(index_type.lower())
+    if idx_def:
+        colormap = idx_def.colormap
+        rescale = f"{idx_def.rescale[0]},{idx_def.rescale[1]}"
+    else:
+        from app.core.sar_processing import SAR_DISPLAY_CONFIG
+        from app.core.landsat_processing import LANDSAT_DISPLAY_CONFIG
+
+        sar_cfg = SAR_DISPLAY_CONFIG.get(index_type.lower())
+        ls_cfg = LANDSAT_DISPLAY_CONFIG.get(index_type.lower())
+        if sar_cfg:
+            colormap, (rmin, rmax) = sar_cfg
+            rescale = f"{rmin},{rmax}"
+        elif ls_cfg and ls_cfg[0] and ls_cfg[1]:
+            colormap, (rmin, rmax) = ls_cfg[0], ls_cfg[1]
+            rescale = f"{rmin},{rmax}"
+        else:
+            colormap, rescale = ("rdylgn", "-0.2,0.9")
 
     # Find latest layer for the requested index type
     layer_result = await db.execute(

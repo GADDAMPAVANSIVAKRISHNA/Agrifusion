@@ -1,0 +1,65 @@
+{
+  "Phase6_Step8": {
+    "manifest": "AGRIFUSION_FINAL_MODEL_CHECKSUMS.json",
+    "ok": 37,
+    "total": 37,
+    "bad": 0,
+    "miss": 0
+  },
+  "Phase7_Step1": {
+    "manifest": "AGRIFUSION_CONFIRMATORY_CHECKSUMS.json",
+    "ok": 26,
+    "total": 26,
+    "bad": 0,
+    "miss": 0
+  },
+  "Phase7_Step2": {
+    "manifest": "AGRIFUSION_CONFIRMATORY_EXTRACTION_CHECKSUMS.json",
+    "ok": 44,
+    "total": 44,
+    "bad": 0,
+    "miss": 0
+  },
+  "Phase7_Step3": {
+    "manifest": "AGRIFUSION_CONFIRMATORY_STEP3_CHECKSUMS.json",
+    "ok": 56,
+    "total": 56,
+    "bad": 0,
+    "miss": 0
+  },
+  "Phase7_Step4": {
+    "manifest": "AGRIFUSION_CONFIRMATORY_STEP4_CHECKSUMS.json",
+    "ok": 66,
+    "total": 66,
+    "bad": 0,
+    "miss": 0
+  },
+  "Phase7_Step5": {
+    "manifest": "AGRIFUSION_CONFIRMATORY_STEP5_CHECKSUMS.json",
+    "ok": 71,
+    "total": 71,
+    "bad": 0,
+    "miss": 0
+  },
+  "Phase7_Step6": {
+    "manifest": "AGRIFUSION_PHASE_7_FINAL_CHECKSUMS.json",
+    "ok": 70,
+    "total": 70,
+    "bad": 0,
+    "miss": 0
+  },
+  "Step4_Predictions": {
+    "manifest": "AGRIFUSION_CONFIRMATORY_PREDICTION_CHECKSUMS.json",
+    "ok": 28,
+    "total": 28,
+    "bad": 0,
+    "miss": 0
+  },
+  "Selected_Models_Preprocessors": {
+    "manifest": "AGRIFUSION_CONFIRMATORY_EXECUTION_MANIFEST.json",
+    "ok": 25,
+    "total": 25,
+    "bad": 0,
+    "miss": 0
+  }
+}

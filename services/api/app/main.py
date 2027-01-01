@@ -13,19 +13,24 @@ from app.core.config import settings
 from app.core.logging import setup_logging
 from app.core.rate_limit import limiter
 from app.routers import (
+    ai_soil,
     alerts,
     detection,
     farms,
     fields,
     jobs,
+    landsat,
     monitoring,
     orgs,
+    sar,
     scouting,
     share,
+    shc,
     soil,
     uploads,
     users,
     weather,
+    wosis,
 )
 
 
@@ -93,6 +98,11 @@ app.include_router(uploads.router, prefix=PREFIX, tags=["uploads"])
 app.include_router(detection.router, prefix=PREFIX, tags=["detection"])
 app.include_router(weather.router, prefix=PREFIX, tags=["weather"])
 app.include_router(soil.router, prefix=PREFIX, tags=["soil"])
+app.include_router(shc.router, prefix=PREFIX, tags=["shc"])
+app.include_router(sar.router, prefix=PREFIX, tags=["sar"])
+app.include_router(landsat.router, prefix=PREFIX, tags=["landsat"])
+app.include_router(wosis.router, prefix=PREFIX, tags=["wosis"])
+app.include_router(ai_soil.router, prefix=PREFIX, tags=["ai-soil"])
 
 
 # ── Health Check ─────────────────────────────────────────────────────

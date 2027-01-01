@@ -1,0 +1,3 @@
+target,records,random_forest_wins,xgboost_wins,ties,mean_absolute_error_difference_xgb_minus_rf,mean_squared_error_difference_xgb_minus_rf,paired_mae_difference_block_bootstrap_mean,paired_mae_difference_block_bootstrap_p05,paired_mae_difference_block_bootstrap_p95
+ph_clean,1500,780,720,0,0.008317931219415218,0.004335557224204346,0.0031144987788401827,-0.009239292921652615,0.015708224645569986
+oc_pct_clean,1500,789,711,0,0.004123812950220887,0.003064415160783412,0.002521304129532159,-0.005631621099348261,0.010438962981282785

@@ -1,0 +1,2252 @@
+{
+  "schema_version": "8.2.0-v1",
+  "count": 44,
+  "predictors": [
+    "ter_aspect_deg",
+    "ter_eastness",
+    "ter_elevation_m",
+    "ter_landform_class",
+    "ter_northness",
+    "ter_profile_curvature",
+    "ter_slope_deg",
+    "ter_tpi_150m",
+    "ter_tri_m",
+    "ter_twi_mean",
+    "wx_14d_et0_sum_mm",
+    "wx_14d_precip_sum_mm",
+    "wx_14d_temp_mean_c",
+    "wx_30d_et0_sum_mm",
+    "wx_30d_gdd_sum_c_days",
+    "wx_30d_precip_sum_mm",
+    "wx_30d_rh_mean_pct",
+    "wx_30d_soil_moisture_0_7cm",
+    "wx_30d_soil_temp_0_7cm_c",
+    "wx_30d_solar_rad_mean_mj_m2",
+    "wx_30d_temp_mean_c",
+    "wx_30d_vpd_mean_kpa",
+    "wx_30d_water_balance_mm",
+    "wx_30d_wind_max_mean_kmh",
+    "wx_60d_et0_sum_mm",
+    "wx_60d_precip_sum_mm",
+    "wx_60d_temp_mean_c",
+    "wx_60d_water_balance_mm",
+    "wx_7d_precip_sum_mm",
+    "wx_7d_temp_mean_c",
+    "wx_90d_et0_sum_mm",
+    "wx_90d_gdd_sum_c_days",
+    "wx_90d_heat_days_gt35c",
+    "wx_90d_precip_sum_mm",
+    "wx_90d_soil_moisture_28_100cm",
+    "wx_90d_soil_moisture_7_28cm",
+    "wx_90d_temp_mean_c",
+    "wx_90d_water_balance_mm",
+    "wx_et0_30d_minus_90d_mm",
+    "wx_precip_30d_minus_90d_mm",
+    "wx_precip_7d_minus_30d_mm",
+    "wx_temp_30d_minus_90d_c",
+    "wx_temp_7d_minus_30d_c",
+    "wx_water_balance_30d_minus_90d_mm"
+  ],
+  "features": [
+    {
+      "feature_name": "ter_aspect_deg",
+      "feature_order_0based": 82,
+      "feature_order_1based": 83,
+      "static_44_order_1based": 1,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees",
+      "physical_meaning": "Compass aspect orientation (0/360 N, 90 E, 180 S, 270 W)",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "Horn 3x3 aspect",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 360.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_eastness",
+      "feature_order_0based": 83,
+      "feature_order_1based": 84,
+      "static_44_order_1based": 2,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "dimensionless [-1, 1]",
+      "physical_meaning": "Circular sine transformation of aspect (sin(aspect))",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "sin(radians(aspect))",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -1.0,
+      "expected_valid_max": 1.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_elevation_m",
+      "feature_order_0based": 84,
+      "feature_order_1based": 85,
+      "static_44_order_1based": 3,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "m",
+      "physical_meaning": "Copernicus DEM GLO-30 surface elevation above EGM2008 datum",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "Horn/DEM value",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -10.0,
+      "expected_valid_max": 6500.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_landform_class",
+      "feature_order_0based": 85,
+      "feature_order_1based": 86,
+      "static_44_order_1based": 4,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "category/str",
+      "unit": "category",
+      "physical_meaning": "Categorical geomorphological landform classification (5 classes)",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "Slope/TPI/TRI threshold classification (trained OHE)",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "Valid landform enum {flat_plain_or_low_relief, gentle_undulation, ridge_or_upland_crest, valley_or_concavity, moderate_to_steep_slope}; unseen -> OHE all-zeros",
+      "missing_value_convention": "NaN -> '__missing__' (XGB OHE) | most_frequent imputer + handle_unknown='ignore' (RF/Ridge/PyTorch)",
+      "expected_valid_min": null,
+      "expected_valid_max": null,
+      "frozen_preprocessing_requirement": "Frozen OneHotEncoder (transform-only; exact category order)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_northness",
+      "feature_order_0based": 86,
+      "feature_order_1based": 87,
+      "static_44_order_1based": 5,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "dimensionless [-1, 1]",
+      "physical_meaning": "Circular cosine transformation of aspect (cos(aspect))",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "cos(radians(aspect))",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -1.0,
+      "expected_valid_max": 1.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_profile_curvature",
+      "feature_order_0based": 87,
+      "feature_order_1based": 88,
+      "static_44_order_1based": 6,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "1/m",
+      "physical_meaning": "Downslope profile curvature proxy across local DEM",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "Second derivative along slope line",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": null,
+      "expected_valid_max": null,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_slope_deg",
+      "feature_order_0based": 88,
+      "feature_order_1based": 89,
+      "static_44_order_1based": 7,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees",
+      "physical_meaning": "Terrain slope angle derived from 30 m projected DEM",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "Horn 3x3 gradient on projected DEM",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 90.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_tpi_150m",
+      "feature_order_0based": 89,
+      "feature_order_1based": 90,
+      "static_44_order_1based": 8,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "m",
+      "physical_meaning": "Weiss (2001) Topographic Position Index at 150 m radius",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "Center elevation minus 150 m annulus mean",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": null,
+      "expected_valid_max": null,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_tri_m",
+      "feature_order_0based": 90,
+      "feature_order_1based": 91,
+      "static_44_order_1based": 9,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "m",
+      "physical_meaning": "Riley et al. (1999) Terrain Ruggedness Index",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "RMS elevation difference across 3x3 window",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": null,
+      "expected_valid_max": null,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "ter_twi_mean",
+      "feature_order_0based": 91,
+      "feature_order_1based": 92,
+      "static_44_order_1based": 10,
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "data_type": "float64 (model input float32)",
+      "unit": "dimensionless",
+      "physical_meaning": "Topographic Wetness Index ln(a / tan(beta)) (hydrological proxy, NOT measured soil drainage)",
+      "source_dataset": "Copernicus DEM GLO-30 (2024_1) + MERIT Hydro v1.0.1",
+      "source_asset_id": "COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "mathematical_transformation": "MERIT Hydro / DEM flow accumulation + slope",
+      "scaling": "Horn slope/aspect; TRI=std(3x3)*2.8284; TPI=dem-focalMean(150m); TWI=ln((upa*1e6/90)/max(tan(slope),0.005))",
+      "lookback_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "date_boundaries": "static_time_invariant",
+      "spatial_extraction_method": "45 m circular point buffer mean at 30 m scale (MERIT upa native ~90 m)",
+      "aggregation_method": "static_terrain",
+      "quality_control": "DEM void/ocean mask check (WBM==1 ocean points warned); MERIT Hydro upa fallback noted",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 30.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_14d_et0_sum_mm",
+      "feature_order_0based": 92,
+      "feature_order_1based": 93,
+      "static_44_order_1based": 11,
+      "modality": "weather",
+      "sub_group": "weather_14d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 14d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "14d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_14d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 2000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_14d_precip_sum_mm",
+      "feature_order_0based": 93,
+      "feature_order_1based": 94,
+      "static_44_order_1based": 12,
+      "modality": "weather",
+      "sub_group": "weather_14d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 14d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "14d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_14d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_14d_temp_mean_c",
+      "feature_order_0based": 94,
+      "feature_order_1based": 95,
+      "static_44_order_1based": 13,
+      "modality": "weather",
+      "sub_group": "weather_14d",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees Celsius",
+      "physical_meaning": "ERA5-Land 14d mean soil/air temperature",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "14d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_14d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -40.0,
+      "expected_valid_max": 60.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_et0_sum_mm",
+      "feature_order_0based": 95,
+      "feature_order_1based": 96,
+      "static_44_order_1based": 14,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 30d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 2000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_gdd_sum_c_days",
+      "feature_order_0based": 96,
+      "feature_order_1based": 97,
+      "static_44_order_1based": 15,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "Celsius-days",
+      "physical_meaning": "ERA5-Land 30d cumulative Growing Degree Days (base 10 C)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 5000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_precip_sum_mm",
+      "feature_order_0based": 97,
+      "feature_order_1based": 98,
+      "static_44_order_1based": 16,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 30d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_rh_mean_pct",
+      "feature_order_0based": 98,
+      "feature_order_1based": 99,
+      "static_44_order_1based": 17,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "percent",
+      "physical_meaning": "ERA5-Land 30d mean 2m relative humidity",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 100.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_soil_moisture_0_7cm",
+      "feature_order_0based": 99,
+      "feature_order_1based": 100,
+      "static_44_order_1based": 18,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "m3/m3",
+      "physical_meaning": "ERA5-Land 30d modeled volumetric soil moisture proxy (0-7 cm, NOT lab measurement)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 1.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_soil_temp_0_7cm_c",
+      "feature_order_0based": 100,
+      "feature_order_1based": 101,
+      "static_44_order_1based": 19,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees Celsius",
+      "physical_meaning": "ERA5-Land 30d mean soil/air temperature",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -40.0,
+      "expected_valid_max": 60.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_solar_rad_mean_mj_m2",
+      "feature_order_0based": 101,
+      "feature_order_1based": 102,
+      "static_44_order_1based": 20,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "MJ/m2/day",
+      "physical_meaning": "ERA5-Land 30d mean daily downward shortwave solar radiation",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 45.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_temp_mean_c",
+      "feature_order_0based": 102,
+      "feature_order_1based": 103,
+      "static_44_order_1based": 21,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees Celsius",
+      "physical_meaning": "ERA5-Land 30d mean soil/air temperature",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -40.0,
+      "expected_valid_max": 60.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_vpd_mean_kpa",
+      "feature_order_0based": 103,
+      "feature_order_1based": 104,
+      "static_44_order_1based": 22,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "kPa",
+      "physical_meaning": "ERA5-Land 30d mean Vapor Pressure Deficit via Tetens equation",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 15.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_water_balance_mm",
+      "feature_order_0based": 104,
+      "feature_order_1based": 105,
+      "static_44_order_1based": 23,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 30d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -3000.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_30d_wind_max_mean_kmh",
+      "feature_order_0based": 105,
+      "feature_order_1based": 106,
+      "static_44_order_1based": 24,
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "data_type": "float64 (model input float32)",
+      "unit": "km/h",
+      "physical_meaning": "ERA5-Land 30d mean daily maximum 10m wind speed",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_30d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 200.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_60d_et0_sum_mm",
+      "feature_order_0based": 106,
+      "feature_order_1based": 107,
+      "static_44_order_1based": 25,
+      "modality": "weather",
+      "sub_group": "weather_60d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 60d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "60d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_60d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 2000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_60d_precip_sum_mm",
+      "feature_order_0based": 107,
+      "feature_order_1based": 108,
+      "static_44_order_1based": 26,
+      "modality": "weather",
+      "sub_group": "weather_60d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 60d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "60d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_60d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_60d_temp_mean_c",
+      "feature_order_0based": 108,
+      "feature_order_1based": 109,
+      "static_44_order_1based": 27,
+      "modality": "weather",
+      "sub_group": "weather_60d",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees Celsius",
+      "physical_meaning": "ERA5-Land 60d mean soil/air temperature",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "60d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_60d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -40.0,
+      "expected_valid_max": 60.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_60d_water_balance_mm",
+      "feature_order_0based": 109,
+      "feature_order_1based": 110,
+      "static_44_order_1based": 28,
+      "modality": "weather",
+      "sub_group": "weather_60d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 60d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "60d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_60d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -3000.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_7d_precip_sum_mm",
+      "feature_order_0based": 110,
+      "feature_order_1based": 111,
+      "static_44_order_1based": 29,
+      "modality": "weather",
+      "sub_group": "weather_7d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 7d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "7d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_7d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_7d_temp_mean_c",
+      "feature_order_0based": 111,
+      "feature_order_1based": 112,
+      "static_44_order_1based": 30,
+      "modality": "weather",
+      "sub_group": "weather_7d",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees Celsius",
+      "physical_meaning": "ERA5-Land 7d mean soil/air temperature",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "7d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_7d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -40.0,
+      "expected_valid_max": 60.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_90d_et0_sum_mm",
+      "feature_order_0based": 112,
+      "feature_order_1based": 113,
+      "static_44_order_1based": 31,
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 90d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "90d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_90d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 2000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_90d_gdd_sum_c_days",
+      "feature_order_0based": 113,
+      "feature_order_1based": 114,
+      "static_44_order_1based": 32,
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "data_type": "float64 (model input float32)",
+      "unit": "Celsius-days",
+      "physical_meaning": "ERA5-Land 90d cumulative Growing Degree Days (base 10 C)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "90d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_90d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 5000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_90d_heat_days_gt35c",
+      "feature_order_0based": 114,
+      "feature_order_1based": 115,
+      "static_44_order_1based": 33,
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "data_type": "float64 (nullable int count)",
+      "unit": "days",
+      "physical_meaning": "ERA5-Land 90d count of hot days exceeding Tmax > 35 C",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "90d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_90d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 120.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_90d_precip_sum_mm",
+      "feature_order_0based": 115,
+      "feature_order_1based": 116,
+      "static_44_order_1based": 34,
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 90d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "90d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_90d: sum",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_90d_soil_moisture_28_100cm",
+      "feature_order_0based": 116,
+      "feature_order_1based": 117,
+      "static_44_order_1based": 35,
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "data_type": "float64 (model input float32)",
+      "unit": "m3/m3",
+      "physical_meaning": "ERA5-Land 90d modeled volumetric soil moisture proxy (28-100 cm, NOT lab measurement)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "90d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_90d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 1.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_90d_soil_moisture_7_28cm",
+      "feature_order_0based": 117,
+      "feature_order_1based": 118,
+      "static_44_order_1based": 36,
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "data_type": "float64 (model input float32)",
+      "unit": "m3/m3",
+      "physical_meaning": "ERA5-Land 90d modeled volumetric soil moisture proxy (7-28 cm, NOT lab measurement)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "90d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_90d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": 0.0,
+      "expected_valid_max": 1.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_90d_temp_mean_c",
+      "feature_order_0based": 118,
+      "feature_order_1based": 119,
+      "static_44_order_1based": 37,
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees Celsius",
+      "physical_meaning": "ERA5-Land 90d mean soil/air temperature",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "90d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_90d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -40.0,
+      "expected_valid_max": 60.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_90d_water_balance_mm",
+      "feature_order_0based": 119,
+      "feature_order_1based": 120,
+      "static_44_order_1based": 38,
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "ERA5-Land 90d cumulative precipitation / ET0 / P-ET0 water balance",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "90d pre-sample (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_90d",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -3000.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_et0_30d_minus_90d_mm",
+      "feature_order_0based": 120,
+      "feature_order_1based": 121,
+      "static_44_order_1based": 39,
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "Medium-minus-seasonal FAO-56 ET0 contrast (30d sum minus 90d sum)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d vs 90d trailing windows (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_temporal_delta: deterministic_window_difference",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -2000.0,
+      "expected_valid_max": 2000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_precip_30d_minus_90d_mm",
+      "feature_order_0based": 121,
+      "feature_order_1based": 122,
+      "static_44_order_1based": 40,
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "Medium-minus-seasonal precipitation contrast (30d sum minus 90d sum)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d vs 90d trailing windows (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_temporal_delta: deterministic_window_difference",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -2500.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_precip_7d_minus_30d_mm",
+      "feature_order_0based": 122,
+      "feature_order_1based": 123,
+      "static_44_order_1based": 41,
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "Short-minus-medium precipitation contrast (7d sum minus 30d sum)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "7d vs 30d trailing windows (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_temporal_delta: deterministic_window_difference",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -2500.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_temp_30d_minus_90d_c",
+      "feature_order_0based": 123,
+      "feature_order_1based": 124,
+      "static_44_order_1based": 42,
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees Celsius",
+      "physical_meaning": "Medium-minus-seasonal air temperature shift (30d mean minus 90d mean)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d vs 90d trailing windows (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_temporal_delta: deterministic_window_difference",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -40.0,
+      "expected_valid_max": 60.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_temp_7d_minus_30d_c",
+      "feature_order_0based": 124,
+      "feature_order_1based": 125,
+      "static_44_order_1based": 43,
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "data_type": "float64 (model input float32)",
+      "unit": "degrees Celsius",
+      "physical_meaning": "Short-minus-medium air temperature anomaly (7d mean minus 30d mean)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "7d vs 30d trailing windows (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_temporal_delta: deterministic_window_difference",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -40.0,
+      "expected_valid_max": 60.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    },
+    {
+      "feature_name": "wx_water_balance_30d_minus_90d_mm",
+      "feature_order_0based": 125,
+      "feature_order_1based": 126,
+      "static_44_order_1based": 44,
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "data_type": "float64 (model input float32)",
+      "unit": "mm",
+      "physical_meaning": "Medium-minus-seasonal water balance shift (30d minus 90d P-ET0)",
+      "source_dataset": "ECMWF ERA5-Land Daily Aggregated (Google Earth Engine)",
+      "source_asset_id": "ECMWF/ERA5_LAND/DAILY_AGGR",
+      "mathematical_transformation": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "scaling": "T K->C (-273.15); precip m->mm (*1000); rad J->MJ (/1e6); wind m/s->km/h (*3.6); FAO-56 PM ET0",
+      "lookback_window": "30d vs 90d trailing windows (<= sampling_date)",
+      "date_boundaries": "legacy_research: [ref-(W-1), ref] inclusive; operational_strict: ref <= latest_archive_date (~5-7d lag)",
+      "spatial_extraction_method": "Point reducer at 11,132 m scale with 25 km coastal buffer mean fallback (~0.1 deg grid)",
+      "aggregation_method": "weather_temporal_delta: deterministic_window_difference",
+      "quality_control": "obs_date <= ref_date (strict archive reanalysis, zero forecasts); physical bounds & coverage check",
+      "missing_value_convention": "NaN (XGBoost native missing branch) | train-fold median + binary missingness indicator (RF/Ridge/PyTorch)",
+      "expected_valid_min": -3000.0,
+      "expected_valid_max": 4000.0,
+      "frozen_preprocessing_requirement": "XGB: float32 pass-through; Ridge/RF/PyTorch: frozen SimpleImputer + StandardScaler (no fit)",
+      "model_dependencies": [
+        "S6_D01_ph_clean",
+        "S6_D01_oc_pct_clean",
+        "S4_opt_xgboost_ph_clean",
+        "S7_M03",
+        "S7_M05",
+        "S6_D05_moddrop15_ph_clean",
+        "S5_A10_random_forest_oc_pct_clean",
+        "S1_ridge_oc_pct_clean"
+      ],
+      "engineering_tier_dependencies": {
+        "tier_1": [
+          "S6_D01_ph_clean",
+          "S6_D01_oc_pct_clean",
+          "S4_opt_xgboost_ph_clean"
+        ],
+        "tier_2": [
+          "S7_M03",
+          "S7_M05",
+          "S6_D05_moddrop15_ph_clean"
+        ],
+        "tier_3_research_comparison_only": [
+          "S5_A10_random_forest_oc_pct_clean",
+          "S1_ridge_oc_pct_clean"
+        ]
+      }
+    }
+  ]
+}

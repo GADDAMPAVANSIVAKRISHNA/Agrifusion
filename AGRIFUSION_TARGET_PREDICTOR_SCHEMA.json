@@ -1,0 +1,46 @@
+{
+  "schema_name": "agrifusion_target_predictor_schema",
+  "version": "1.0.0",
+  "row_grain": "One SHC sample with target separated from a 131-column leakage-checked predictor matrix.",
+  "predictor_count": 131,
+  "predictor_groups": {
+    "sentinel1": ["s1_vv_db_mean", "s1_vh_db_mean", "polarization ratios", "RVI", "same-orbit temporal differences", "45-day summaries"],
+    "sentinel2": ["10 harmonized bands", "NDVI", "EVI", "SAVI", "NDWI", "NDMI", "BSI", "red-edge indices", "valid/cloud-free availability", "45-day summaries"],
+    "landsat": ["6 optical bands", "6 validated indices", "LST", "ST_QA", "60-day availability", "temporal summaries", "usable thermal value"],
+    "weather": ["7/14/30/60/90-day summaries", "precipitation, temperature, ET0, water balance, VPD, GDD, RH, radiation, wind, soil temperature and moisture", "short-minus-long differences"],
+    "terrain": ["elevation", "slope", "northness", "eastness", "TRI", "TPI", "curvature", "TWI proxy", "landform"],
+    "derived_temporal": ["sensor temporal mean/median/min/max/std and observation count"]
+  },
+  "targets": {
+    "ph_clean": {
+      "eligible": 10000,
+      "complete": 9713,
+      "partial": 287,
+      "baseline_view": "services/api/data/features/stage_10000_fusion_v1.0.0/agrifusion_ph_clean_baseline_10000_v1.0.0.parquet",
+      "readiness": "Conditionally suitable"
+    },
+    "oc_pct_clean": {
+      "eligible": 10000,
+      "complete": 9713,
+      "partial": 287,
+      "baseline_view": "services/api/data/features/stage_10000_fusion_v1.0.0/agrifusion_oc_pct_clean_baseline_10000_v1.0.0.parquet",
+      "readiness": "Conditionally suitable"
+    },
+    "avail_n_kg_ha_clean": {
+      "eligible": 8422,
+      "complete": 8138,
+      "partial": 284,
+      "baseline_view": "services/api/data/features/stage_10000_fusion_v1.0.0/agrifusion_avail_n_kg_ha_clean_baseline_10000_v1.0.0.parquet",
+      "readiness": "Secondary conditional candidate"
+    },
+    "ec_ds_m_clean": {
+      "eligible": 9985,
+      "complete": 9700,
+      "partial": 285,
+      "baseline_view": "services/api/data/features/stage_10000_fusion_v1.0.0/agrifusion_ec_ds_m_clean_baseline_10000_v1.0.0.parquet",
+      "readiness": "Secondary conditional candidate"
+    }
+  },
+  "excluded_targets_for_default_baselines": ["avail_p_kg_ha_clean", "avail_k_kg_ha_clean", "crop_disease_risk"],
+  "metadata_not_predictors": ["sample_uid", "coordinates", "dates", "spatial_block_25km_id", "spatial_block_50km_id", "location_group_id", "scene identifiers", "status/reason JSON", "source provenance"]
+}

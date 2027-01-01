@@ -1,0 +1,28 @@
+{
+  "phase": "Phase 8 Step 6",
+  "algorithm": "SHA-256",
+  "self_excluded": "AGRIFUSION_PHASE_8_STEP_6_CHECKSUMS.json",
+  "private_excluded": true,
+  "file_count": 19,
+  "files": {
+    "AGRIFUSION_AI_API_SECURITY_REPORT.md": "b0d4ef3be20759bd3241daf8fdd990e547ce1956c889ef9b5c71cc2194c282e5",
+    "AGRIFUSION_AI_INFERENCE_API_CONTRACT.json": "11adc2f4abad843659fda317ac6b6378e0e40802961445b4f2a5cb09af67d8b8",
+    "AGRIFUSION_AI_INFERENCE_INTEGRATION_TEST_REPORT.md": "dec803bb643fb1de33d8171e9f25f68256a1054e148a7b3b9c51c0bd1d909cb9",
+    "AGRIFUSION_AI_PREDICTION_STORAGE_REPORT.md": "68ed550e586d1228ce626d95dbc16d7edcd16c1f74d0f014354999107136a466",
+    "AGRIFUSION_AI_WORKER_ARCHITECTURE.md": "684db905a2273bc5a673228bfaeabf23329ac8b3a32148ab889b66c303af7935",
+    "AGRIFUSION_AI_WORKER_RESOURCE_BENCHMARK.csv": "2e6afecf21afde57b5f4e0f8e2f7d785c0ac46543a1a767ec322cfd1ab5a9107",
+    "AGRIFUSION_PHASE_8_STEP_6_ARTIFACT_MANIFEST.json": "d31edbfd732cc8694914abdcde1fd34a7531e90fc406595c3362b3cf264d969a",
+    "AGRIFUSION_PHASE_8_STEP_6_UPDATED_GATES.csv": "9c11f147a62f8e79b9cab9fa0dc193f4624a15df18c4c10d6d510e9cae5acb4e",
+    "AGRIFUSION_PHASE_8_STEP_7_HANDOVER.md": "c7a42042a5504dc1dcf378b4d1f371d2ab7d6bc0bc6e203fe2bc29113fd62b50",
+    "PHASE_8_STEP_6_BACKEND_INTEGRATION_REPORT.md": "7a98cf962820a689d8d26ca8965572879f5486be95b9a56ee20e7ca88faae1e4",
+    "PHASE_8_STEP_6_PROGRESS_HANDOVER.md": "c13de8cd03722643127c0bae29d75a1cbd9371cac4d02e9872ccecf5e525b335",
+    "charts/chart_01_container_benchmarks.png": "9c055603d829863312ede101710563c0401a24d20a67c9aeae8418fee6df4533",
+    "charts/chart_01_container_benchmarks.svg": "abf1ab7a33d785db2273cb7694c1b942868f5575f4669a156fe43a5dc84f69f0",
+    "diagrams/diag_01_ai_worker_architecture.png": "2323c370341b6526cd2e5f9fe89fc43b9f9ba6b9f10a47b15d10ec4b9b35cd42",
+    "diagrams/diag_01_ai_worker_architecture.svg": "03a248344f840d84cb628a2235050de4b4c0dc4dd7d6f91fb53e82134bb700ab",
+    "diagrams/diag_02_api_async_workflow.png": "84d8bdfa364a5b272c1ccb115b9ba6947e64bfc721bd42735790946e528017d0",
+    "diagrams/diag_02_api_async_workflow.svg": "131cc3deeb345a6b83e93a66e663abb03082ef0f6e767635a82cbd492d513ff4",
+    "tests/e2e_live_verify.py": "ac6c192a1f6598bc59025d777f13ac5e3eb42c0e500d8d00edff2316a9562a4c",
+    "tests/test_phase8_step6_api_security.py": "0176bcfbd993872f63181e031b1ca83b022e56e3eb0b7516703e53ac484d86c6"
+  }
+}

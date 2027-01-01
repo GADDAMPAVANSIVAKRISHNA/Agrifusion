@@ -1,0 +1,13 @@
+{
+  "schema_version": "6.7.0",
+  "primary_loss_type": "huber",
+  "huber_delta": 1.0,
+  "target_normalization": "Z-scored independently per task using fit_idx training mean and standard deviation ONLY",
+  "task_availability_masking": "Per-sample binary masks (mask_ph, mask_oc) exclude missing labels from loss normalization without label imputation",
+  "task_weights": {
+    "ph_clean": 0.5,
+    "oc_pct_clean": 0.5
+  },
+  "formula": "L_total = 0.5 * masked_huber(pred_ph_z, y_ph_z, mask_ph) + 0.5 * masked_huber(pred_oc_z, y_oc_z, mask_oc)",
+  "secondary_cv_diagnostic": "Bounded spatial-CV comparison on M04 between Huber(delta=1.0) and MSE(L2) inside train=7,000 ONLY to quantify OC negative mean bias."
+}

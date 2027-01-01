@@ -1,0 +1,60 @@
+{
+  "python_version": "3.11.9",
+  "sklearn_version": "1.9.1",
+  "xgboost_version": "3.2.0",
+  "runtime_s": 0.896,
+  "rss_start_mb": 161.81,
+  "rss_end_mb": 176.59,
+  "rss_delta_mb": 14.77,
+  "all_passed": true,
+  "results": [
+    {
+      "model_id": "S4_opt_xgboost_ph_clean",
+      "tier": "tier_1",
+      "runtime": "python311_tabular",
+      "n_samples": 48,
+      "static_shape": "[48, 130]",
+      "seq_shapes": "{}",
+      "dtype": "float32",
+      "static_passed": true,
+      "static_max_abs_diff": 0.0,
+      "seq_passed": true,
+      "seq_max_abs_diff": 0.0,
+      "nan_preserved_count": 59,
+      "model_weights_loaded": false,
+      "checksums_verified_count": 1
+    },
+    {
+      "model_id": "S5_A10_random_forest_oc_pct_clean",
+      "tier": "tier_3_research_comparison_only",
+      "runtime": "python311_tabular",
+      "n_samples": 48,
+      "static_shape": "[48, 48]",
+      "seq_shapes": "{}",
+      "dtype": "float32",
+      "static_passed": true,
+      "static_max_abs_diff": 0.0,
+      "seq_passed": true,
+      "seq_max_abs_diff": 0.0,
+      "nan_preserved_count": 0,
+      "model_weights_loaded": false,
+      "checksums_verified_count": 1
+    },
+    {
+      "model_id": "S1_ridge_oc_pct_clean",
+      "tier": "tier_3_research_comparison_only",
+      "runtime": "python311_tabular",
+      "n_samples": 48,
+      "static_shape": "[48, 208]",
+      "seq_shapes": "{}",
+      "dtype": "float64",
+      "static_passed": true,
+      "static_max_abs_diff": 0.0,
+      "seq_passed": true,
+      "seq_max_abs_diff": 0.0,
+      "nan_preserved_count": 0,
+      "model_weights_loaded": false,
+      "checksums_verified_count": 1
+    }
+  ]
+}

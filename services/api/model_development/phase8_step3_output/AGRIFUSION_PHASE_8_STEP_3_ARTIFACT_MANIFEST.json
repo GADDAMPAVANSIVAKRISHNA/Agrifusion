@@ -1,0 +1,259 @@
+{
+  "phase": "Phase 8 Step 3",
+  "scope": "offline_point_to_polygon_geometry_sampling_date_shift_and_ood_addendum",
+  "cache_private_excluded": true,
+  "artifact_count": 50,
+  "total_bytes": 2364070,
+  "artifacts": [
+    {
+      "path": "AGRIFUSION_BUFFER_CONTAINMENT_ANALYSIS.csv",
+      "bytes": 15107,
+      "sha256": "b09704719a45d1500eefaa3e87e000e787e5bc61dea22cb7408af35a396070e3"
+    },
+    {
+      "path": "AGRIFUSION_FIELD_GEOMETRY_AUDIT.md",
+      "bytes": 2312,
+      "sha256": "3d71fc747c9c9d9f9bb5024150cfca809db938e82f316c157d331a37b4c47114"
+    },
+    {
+      "path": "AGRIFUSION_FIELD_GEOMETRY_METRICS.csv",
+      "bytes": 1673,
+      "sha256": "5a300e79422ec0c358b713c5fa8e929d3423e1b19ccd800eef906ac1a0fd9a69"
+    },
+    {
+      "path": "AGRIFUSION_INDEPENDENT_FIELD_VALIDATION_PLAN.md",
+      "bytes": 1840,
+      "sha256": "7a20c2d88b54dc8b7593f09771cafbc7592a7e32bb61fb1947d5bf09cea96280"
+    },
+    {
+      "path": "AGRIFUSION_NATIVE_PIXEL_SUPPORT.csv",
+      "bytes": 6280,
+      "sha256": "5eb2aa2b62802be264a8ea02b9b1377a8ca0d51355ba566da5e823a6febdfcea"
+    },
+    {
+      "path": "AGRIFUSION_OPERATIONAL_DATE_SENSITIVITY.csv",
+      "bytes": 10238,
+      "sha256": "6f39971cb80043332b3dd8b40c4fa5985335e7887db2d791ad00ceadf17f0d11"
+    },
+    {
+      "path": "AGRIFUSION_OPERATIONAL_DATE_SHIFT_REPORT.md",
+      "bytes": 3163,
+      "sha256": "e01cc19bca75f91b9b021efbe15479c01344863df0fdb1171b53c6183e330145"
+    },
+    {
+      "path": "AGRIFUSION_OPERATIONAL_FEATURE_ELIGIBILITY_POLICY.md",
+      "bytes": 1636,
+      "sha256": "113577f5eefab801babde2c7f8546edcba61efa89ce323128fab78815c7f0efd"
+    },
+    {
+      "path": "AGRIFUSION_PHASE_8_STEP_3_UPDATED_GATES.csv",
+      "bytes": 7026,
+      "sha256": "56d08d0b6789dc7bc2d1a2e131fcf662e297368623b2d8de1f8ec46874a028b7"
+    },
+    {
+      "path": "AGRIFUSION_PHASE_8_STEP_4_INFERENCE_HANDOVER.md",
+      "bytes": 1247,
+      "sha256": "38941aeb21dcae58b6bfbf632ca406a4475f83e0a9069ffea64360cf140228b9"
+    },
+    {
+      "path": "AGRIFUSION_POINT_TO_POLYGON_COMPATIBILITY.md",
+      "bytes": 1261,
+      "sha256": "2b4de1c539beca3943a253bda85f09df3948beb73f3c32554b2f0fd024f5f191"
+    },
+    {
+      "path": "AGRIFUSION_RECOMMENDED_FIELD_SAMPLING_STRATEGY.md",
+      "bytes": 1629,
+      "sha256": "a28430fb6bab7c0d7021ed4d2490ee43863f2d736e368607a4272b67abc30682"
+    },
+    {
+      "path": "AGRIFUSION_SAMPLING_STABILITY_REPORT.md",
+      "bytes": 1744,
+      "sha256": "5ed25ceeda5c5643c90f6846bef24d0ee2c71b5a179bd6e59756e4036f0c1661"
+    },
+    {
+      "path": "AGRIFUSION_SPATIAL_FEATURE_HETEROGENEITY.csv",
+      "bytes": 2687,
+      "sha256": "ca55a8eb4da8bab4f7676dfeff62f0e21db42819efc81d508ea05c49efd0b9dc"
+    },
+    {
+      "path": "AGRIFUSION_SPATIAL_OOD_DIAGNOSTICS.md",
+      "bytes": 917,
+      "sha256": "6c1e04d58fbf45faa3ae7255e4437524867ba5ba4f2d82e629cbdafb3a468e5e"
+    },
+    {
+      "path": "AGRIFUSION_SPATIAL_RELIABILITY_MATRIX.csv",
+      "bytes": 1497,
+      "sha256": "d27675b80360662d8a47dfa98ae343d4bfe4b44770c85d8688dec1815f167261"
+    },
+    {
+      "path": "AGRIFUSION_SPATIAL_SAMPLING_COMPARISON.csv",
+      "bytes": 2562,
+      "sha256": "a8f345e722cdfcaf816496086a000228dc53fbe368b352f063cc52867b74d215"
+    },
+    {
+      "path": "AGRIFUSION_SPATIAL_SAMPLING_CONTRACT.json",
+      "bytes": 1199,
+      "sha256": "bc54e5e99886422ab12ab3d8c539dde114d09b72f540ba32977ecbf015013da5"
+    },
+    {
+      "path": "AGRIFUSION_SPATIAL_SAMPLING_METHODS.md",
+      "bytes": 2510,
+      "sha256": "434a7d41154797f993de4afee37803340a59feddc916baa481e5035ea3d74cd2"
+    },
+    {
+      "path": "AGRIFUSION_SPATIAL_SUPPORT_ANALYSIS.md",
+      "bytes": 2172,
+      "sha256": "ea24e0695c325644f4eba0976765e1d8a1fdc81bb7f0959e0dd36b0471c4729d"
+    },
+    {
+      "path": "AGRIFUSION_STEP_2_OOD_CORRECTIVE_ADDENDUM.md",
+      "bytes": 4049,
+      "sha256": "6d36e0af70530db9845cb510abceb2af1b306c37eeaba12686b1fd9276ae0215"
+    },
+    {
+      "path": "PHASE_8_STEP_3_PROGRESS_HANDOVER.md",
+      "bytes": 2244,
+      "sha256": "43c3a1ba54a08e99f3749202a19724e6df8dfd315c5c4b71a5e4c4caea00a11d"
+    },
+    {
+      "path": "PHASE_8_STEP_3_SPATIAL_VALIDATION_REPORT.md",
+      "bytes": 3223,
+      "sha256": "5ee8c6ee72d2d90c03ff354cb3d37a90b8c46d16dacc7d264519a46940227a65"
+    },
+    {
+      "path": "charts/fig_01_field11_normalized_geometry.png",
+      "bytes": 123307,
+      "sha256": "69226d3b6c6e6d749f0a050f34c836f0113b5f644ee7dad1d9a63cb63d5b0a0e"
+    },
+    {
+      "path": "charts/fig_01_field11_normalized_geometry.svg",
+      "bytes": 74250,
+      "sha256": "788d2ce1640d2a1b00616dbef443564f768ffcefab5b8088fa05b0c8e1c90007"
+    },
+    {
+      "path": "charts/fig_02_field43_normalized_geometry.png",
+      "bytes": 126208,
+      "sha256": "92d6148dff346dc130b5d7230c81b677738f40542d40fb46fe308d2d01eca6cc"
+    },
+    {
+      "path": "charts/fig_02_field43_normalized_geometry.svg",
+      "bytes": 73618,
+      "sha256": "3400e9b4b1d9b0af126ef607b01619e07d8e8a3feb304561bd9baaa351e9ba5d"
+    },
+    {
+      "path": "charts/fig_03_distributed_and_hybrid_sampling.png",
+      "bytes": 173041,
+      "sha256": "04a44f12327c8e1e756eccef831cadde69e4364b672b98d26f989de32e3aea84"
+    },
+    {
+      "path": "charts/fig_03_distributed_and_hybrid_sampling.svg",
+      "bytes": 83131,
+      "sha256": "c57e3e35124ad03d55c8c87febbac6da92f0ce4bfc3579ca75f790a1716b221e"
+    },
+    {
+      "path": "charts/fig_04_research_buffer_containment_overlay.png",
+      "bytes": 225754,
+      "sha256": "31b1721236cd1ed92c7707c629b381f565d8e1afd6ae1fb9335a79d3bc5c113c"
+    },
+    {
+      "path": "charts/fig_04_research_buffer_containment_overlay.svg",
+      "bytes": 89503,
+      "sha256": "b61022473ecd1bc9f8a5dee6115f7897e9722041d46aae82eebbdae327c02e0e"
+    },
+    {
+      "path": "charts/fig_05_buffer_containment_and_leakage.png",
+      "bytes": 76681,
+      "sha256": "4cfa38e526d988b57be900d23bdc4614f44fd4bc17e3558e97582d1f83529799"
+    },
+    {
+      "path": "charts/fig_05_buffer_containment_and_leakage.svg",
+      "bytes": 79032,
+      "sha256": "e1effae6ff22f8272642a8712ad683e06b6550d75aeb5f34a25c43671903ce5a"
+    },
+    {
+      "path": "charts/fig_06_native_pixel_support.png",
+      "bytes": 69799,
+      "sha256": "e03734d34640244dd5ef1efa384aae41bbfaffeb548d444ac6baddc9c2a6af62"
+    },
+    {
+      "path": "charts/fig_06_native_pixel_support.svg",
+      "bytes": 78964,
+      "sha256": "cfbf9e8764481819a04e3014fe615d1a1a2f49d78d5a4e07acb4e1860573a681"
+    },
+    {
+      "path": "charts/fig_07_sampling_density_vs_clearance.png",
+      "bytes": 125219,
+      "sha256": "574a69abfaf2dcdf9c7380d82dd6357cd3f42320b9fc22190c8439e5c130f1c4"
+    },
+    {
+      "path": "charts/fig_07_sampling_density_vs_clearance.svg",
+      "bytes": 83234,
+      "sha256": "af7220d047f0aaaf697bc9b430fbda0241beebff2ba42e06d60d9778b6e0135b"
+    },
+    {
+      "path": "charts/fig_08_live_db_exploratory_heterogeneity.png",
+      "bytes": 74209,
+      "sha256": "cb622b45008e16bf197d3a3534414b7f26abf9b92de0bc8426acb69e039fb34c"
+    },
+    {
+      "path": "charts/fig_08_live_db_exploratory_heterogeneity.svg",
+      "bytes": 71682,
+      "sha256": "f0e8081c09bfa6a8fae4468e456e217506d6bed7e199242b384b84da295c0010"
+    },
+    {
+      "path": "charts/fig_09_operational_date_shift_sensitivity.png",
+      "bytes": 86367,
+      "sha256": "2e028eb55d69c88c6162d023ee92f6bc89ef84c6f932484ad5001702488f20bb"
+    },
+    {
+      "path": "charts/fig_09_operational_date_shift_sensitivity.svg",
+      "bytes": 79689,
+      "sha256": "d1db70a726a012ba027a9b5825d452b8b8bd627d5f0eed349c39600aeb45e0d0"
+    },
+    {
+      "path": "charts/fig_10_day0_incidence_and_corrected_ood.png",
+      "bytes": 93828,
+      "sha256": "84c03ec393a8f4b69ca32428604cd17bebd3e33b45b195b823e2cb103ff28e7c"
+    },
+    {
+      "path": "charts/fig_10_day0_incidence_and_corrected_ood.svg",
+      "bytes": 88607,
+      "sha256": "f92727be5e089b1be4e703faf98b9728cb34d26baf6b0e2bee78aa6cecc974c2"
+    },
+    {
+      "path": "diagrams/diag_01_recommended_spatial_extraction_arch.png",
+      "bytes": 140921,
+      "sha256": "e0b13b1ec3226a601d93e0e5cd2b303a642fc46d949c186b4554647212796e20"
+    },
+    {
+      "path": "diagrams/diag_01_recommended_spatial_extraction_arch.svg",
+      "bytes": 124205,
+      "sha256": "b6a70bf4122f447dc8e1e8d7c133b1ec5c6065e5d06560bdcc4e05c7bd162895"
+    },
+    {
+      "path": "logs/normalized_geoms_local.json",
+      "bytes": 18829,
+      "sha256": "bd04f218e4761eb259caf30554067beec028746338c59edfc587865c884b84ed"
+    },
+    {
+      "path": "logs/phase8_step3_summary.json",
+      "bytes": 4815,
+      "sha256": "341a83f15bfa65d7827d648875a730086292b46382809d9f797d45a90e08a56d"
+    },
+    {
+      "path": "logs/step2_ood_reaudit.json",
+      "bytes": 5191,
+      "sha256": "deeec14276e95cd812b7b28e90b8da4576db3cdd6c9eb59db5baf6021a9f9e1b"
+    },
+    {
+      "path": "logs/synthetic_geometry_robustness.csv",
+      "bytes": 1546,
+      "sha256": "1af2945e97165f1a3898b3bcf96a6fe6a880c93c7e300e44aff37dc7c7b965f5"
+    },
+    {
+      "path": "tests/test_phase8_step3_spatial.py",
+      "bytes": 14224,
+      "sha256": "c1a8fac8c589cbc2ab1aeabaa06a0819a1ed70454eff3bd4087b05992952d2b8"
+    }
+  ]
+}

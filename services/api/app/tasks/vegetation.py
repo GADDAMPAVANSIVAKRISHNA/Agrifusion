@@ -95,11 +95,17 @@ def _run_index_pipeline(self, job_id: str, index_key: str) -> dict:
             field_geom.bounds, field_geom
         )
 
-        # Historical means for alerts
+        # Historical means for alerts (scoped to this index type)
+        from app.models.tables import RasterLayer
+
         existing_stats = (
             session.execute(
                 select(FieldStat.mean)
-                .where(FieldStat.field_id == job.field_id)
+                .join(RasterLayer, FieldStat.layer_id == RasterLayer.id)
+                .where(
+                    FieldStat.field_id == job.field_id,
+                    RasterLayer.layer_type == index_def.label,
+                )
                 .order_by(FieldStat.date.asc())
             )
             .scalars()
@@ -226,3 +232,18 @@ def process_savi(self, job_id: str) -> dict:
 def process_ndwi(self, job_id: str) -> dict:
     """Process NDWI for a field."""
     return _run_index_pipeline(self, job_id, "ndwi")
+
+
+# ── NDMI ─────────────────────────────────────────────────────────────
+
+
+@celery_app.task(
+    name="app.tasks.vegetation.process_ndmi",
+    bind=True,
+    max_retries=3,
+    time_limit=1800,
+    soft_time_limit=1500,
+)
+def process_ndmi(self, job_id: str) -> dict:
+    """Process NDMI (vegetation moisture, NIR/SWIR1) for a field."""
+    return _run_index_pipeline(self, job_id, "ndmi")

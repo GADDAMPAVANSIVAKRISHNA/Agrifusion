@@ -1,0 +1,11 @@
+model_id,target,runtime_id,n,WITHHELD_UNRELIABLE,RESEARCH_ONLY_SUPPRESSED,EXPERIMENTAL_LOW_RELIABILITY,EXPERIMENTAL_CAUTION,EXPERIMENTAL_ELIGIBLE
+S4_opt_xgboost_ph_clean,ph_clean,python311_tabular,128,2,0,0,28,98
+S6_D01_oc_pct_clean,oc_pct_clean,python314_torch,128,0,0,1,2,125
+S5_A10_random_forest_oc_pct_clean,oc_pct_clean,python311_tabular,128,0,128,0,0,0
+S7_M03,ph_clean,python314_torch,128,0,0,1,51,76
+S7_M03,oc_pct_clean,python314_torch,128,0,0,1,51,76
+S6_D01_ph_clean,ph_clean,python314_torch,128,0,0,1,2,125
+S1_ridge_oc_pct_clean,oc_pct_clean,python311_tabular,128,2,126,0,0,0
+S7_M05,ph_clean,python314_torch,128,0,0,1,51,76
+S7_M05,oc_pct_clean,python314_torch,128,0,0,1,51,76
+S6_D05_moddrop15_ph_clean,ph_clean,python314_torch,128,0,0,1,51,76

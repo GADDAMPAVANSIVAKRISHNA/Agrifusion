@@ -1,0 +1,10 @@
+{
+  "count_total": 2,
+  "count_land": 1,
+  "count_offshore": 1,
+  "count_ood_z_gt5": 2,
+  "min_pred_oc_pct": -0.9624943951638282,
+  "max_pred_oc_pct": -0.8691010773064797,
+  "mean_obs_oc_pct": 0.9435,
+  "preserved_unclipped": true
+}

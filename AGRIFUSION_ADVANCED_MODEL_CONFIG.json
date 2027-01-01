@@ -1,0 +1,27 @@
+{
+  "schema_version": "6.6.0",
+  "framework": "PyTorch 2.15.0+cpu",
+  "target_mode": "single_target_independent",
+  "targets": ["ph_clean", "oc_pct_clean"],
+  "spatial_2d_patches": false,
+  "sequence_caps": {
+    "s1": 5,
+    "s2": 32,
+    "ls": 24
+  },
+  "ls_sequence_physical_lst_floor_c": -5.0,
+  "model_hyperparameters": {
+    "d_model": 32,
+    "conv_layers": 2,
+    "kernel_size": 3,
+    "nhead": 4,
+    "tf_layers": 1,
+    "dim_feedforward": 64,
+    "seq_dropout": 0.1,
+    "static_hidden": [64, 32],
+    "static_dropout": 0.15,
+    "fusion_hidden": [64, 32],
+    "fusion_dropout": 0.15
+  },
+  "pre_validation_benchmark_adjustment_note": "Adjusted tf_layers 2->1 and S2 max cap 48->32 (p99 coverage 99.3%) plus batch_size 64->128 (lr 1.5e-3) strictly BEFORE full CV/validation evaluation based on 8-epoch CPU benchmark (20.63s/ep reduced to ~7-11s/ep) and short sequence medians (S1=4, S2=7, LS=6)."
+}

@@ -1,0 +1,16 @@
+# AgriFusion AI Soil Prediction Dashboard — Architecture & Design Report (Phase 8 Step 7)
+
+## 1. Design Goals & Integration Strategy
+- **Zero disruption to existing OpenFarm dashboard:** Added a dynamically imported (`ssr: false`) **AI Soil** tab (`apps/web/src/components/field/ai-soil-tab.tsx`) directly beside the existing **Soil** tab inside the floating field detail drawer (`apps/web/src/app/[locale]/(authenticated)/farms/[id]/fields/[fieldId]/page.tsx`).
+- **Design System Reuse:** Reuses existing Tailwind semantic tokens (`bg-card`, `border-border`, `bg-success-subtle`, `text-success`, `bg-warning-subtle`, `text-warning`, `bg-danger-subtle`, `text-danger`, `bg-muted`), `Tabs`, `Button`, `Input`, `Label`, `Skeleton`, `lucide-react` icons, and `sonner` toasts.
+- **Minimal Bundle Impact:** Field detail page First Load JS moved only `382 kB → 384 kB` (+2 kB) due to lazy dynamic code-splitting.
+- **Full EN/ES Localization Support:** Added `fieldDetail.tabAiSoil` (`"AI Soil"` / `"Suelo IA"`) in `apps/web/messages/en.json` and `apps/web/messages/es.json`.
+
+## 2. Seven Structured Functional Sections
+1. **Scientific Transparency Banner:** Prominently displays `"Experimental AI estimate — not a substitute for laboratory soil testing."`, states Gate 10 & Gate 15 remain `BLOCKED`, and links directly to the existing **Model Performance** Streamlit dashboard (`MAE`, `RMSE`, `R²` — regression metrics, NOT classification accuracy).
+2. **Prediction Controls:** Field name/area, live worker online/offline badge, model bundle dropdown (`S4_opt_xgboost_ph_clean` default), optional reference date, spatial anchor (`max_interior` default / `centroid`), `Generate Prediction` (duplicate-locked via ref + unique `idempotency_key`), `Cancel` button during active jobs, `Refresh`, and last completed timestamp.
+3. **Soil Prediction Results:** Separate Soil pH (`1:2.5 soil:water`) and Organic Carbon (`% OC — NOT carbon stock t/ha`) cards. Numeric output is rendered **only** when `display_eligible === true && predicted_value != null`; otherwise displays `"Suppressed"`. Calibrated prediction interval explicitly reads **`Unavailable (Gate 10)`**.
+4. **Data Availability (5 Modalities):** Status chips (`Present %`, `Missing`, `Not required`, `Awaiting run`, `Unavailable`) for Sentinel-1, Sentinel-2, Landsat 8/9, Historical Weather (ERA5-Land), and Terrain (DEM + MERIT Hydro).
+5. **Reliability Assessment:** Color-coded badges for all 5 backend tiers (`EXPERIMENTAL_ELIGIBLE`, `EXPERIMENTAL_CAUTION`, `EXPERIMENTAL_LOW_RELIABILITY`, `WITHHELD_UNRELIABLE`, `RESEARCH_ONLY_SUPPRESSED`), plain-language explanations of every flag, OOD statistics (`max |z|`, Mahalanobis vs `p99`), spatial clearance/TIRS support, and explicit note that engineering reliability is **not** a calibrated probability.
+6. **Separate Soil Reference Sources:** Distinct non-merged cards for **AgriFusion AI Estimate**, **SoilGrids 250 m** (`topsoil_soc_stock_t_ha` in `t/ha`, explicitly noted `!= % OC`), **India SHC / SLUSI** nearby GPS summaries, and **ISRIC WoSIS India** regional profiles — never subtracted or conflated.
+7. **Prediction History & Plain-Language Guide:** Model/date filters, expandable provenance & checksum-prefix details, honest empty states, no synthetic trend charts (`>= 2` comparable display-eligible runs required), and a collapsible farmer-friendly FAQ.

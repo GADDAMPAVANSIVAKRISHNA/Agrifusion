@@ -1,0 +1,564 @@
+{
+  "matrix_version": "1.2.0",
+  "audit_date": "2026-12-10",
+  "policy": "Evidence-based readiness assessment updated after Phase 5 Step 3 large-scale extraction (1,000 -> 5,000 -> 10,000). No target is promoted to Ready for baseline model development until Phase 5 Step 4 spatial-block (EPSG:7755 50km) and temporal holdout evaluations complete.",
+  "targets": [
+    {
+      "target": "Soil pH",
+      "readiness_classification": "Conditionally suitable",
+      "priority_rank": 1,
+      "sources": {
+        "shc_slusi_gps": {
+          "stored_non_null_rows": 5160419,
+          "ml_base_eligible_rows": 4452391,
+          "strict_timedep_eligible_rows": 4450177,
+          "strict_timedep_unique_coords": 2579622,
+          "unit": "pH scale",
+          "laboratory_methods": "Not stored per row in SLUSI point table (protocol typically 1:2 or 1:2.5 soil:water/CaCl2 depending on state STL SOP).",
+          "sampling_depth": "Assumed 0-15 cm topsoil (not stored per row).",
+          "sampling_date_precision": "exact_day within valid cycle for 4,481,797 raw rows (2023-24 & 2024-25); 699,784 missing dates; 78 off-cycle; 1 future typo (2027-03-17).",
+          "valid_gps_coordinates": "3,285,643 exact coordinate pairs across 5.18M rows; at least 1 known transposition typo outside India west lon 68E (6_73_shc_2023-24.877 in Rohtak at 67.577 E); unverified horizontal accuracy.",
+          "phase5_step2_funnel": {
+            "original_rows": 5181660,
+            "valid_measurement": 5160419,
+            "valid_coord_and_district_qc": 5157169,
+            "valid_coord_and_cycle_date": 4464556,
+            "exact_clone_dropped": 51282,
+            "dedup_timedep_candidate": 4413274,
+            "strict_non_conflicting": 2303241,
+            "unusual_tail_preserved": 6608,
+            "metric_block_system": "EPSG:7755 (25/50/100 km)",
+            "location_group_system": "loc4 (~11 m radius)"
+          }
+        },
+        "wosis_india": {
+          "stored_non_null_rows": {
+            "ph_h2o": 896,
+            "ph_cacl2": 278,
+            "ph_kcl": 262
+          },
+          "spatially_eligible_circa_100m": {
+            "ph_h2o": 9,
+            "ph_h2o_method": "H2O; 1:1; electrode"
+          },
+          "unit": "pH scale (must keep reagent/ratio separate)",
+          "sampling_depth": "Measured horizon depths 0-305 cm.",
+          "sampling_date_precision": "All 9 circa-100m pH_h2o rows lack post-2013 exact-day satellite compatibility (0 horizons meet ml_spatial_eligible + exact_day + year>=2013)."
+        }
+      },
+      "satellite_temporal_compatibility": "High nominal temporal overlap for 2023-25 SHC exact-date points (4.45M time-dependent rows); 0 post-2013 exact-day+100m WoSIS horizons.",
+      "missing_features": "SHC lacks per-row assay method/reagent, per-row depth, numeric GPS accuracy, and point-pilot currently extracts S2 NDVI only (lacking 10/20m SWIR/red-edge at point level).",
+      "potential_target_leakage": "Exact coordinate duplicates across ~1.87M repeated SHC rows (42% overlap), SHC village/district High/Medium/Low pH class counts, SoilGrids 250m trained on WoSIS, and co-measured EC.",
+      "exact_reasons_preventing_baseline_ready": [
+        "No independent spatial/temporal holdout validation run yet.",
+        "SHC reagent method (H2O vs CaCl2/ratio) and per-row depth missing.",
+        "42% repeated exact-coordinate SHC records and unverified GPS accuracy (plus Rohtak 67.577E transposition anomaly).",
+        "Step 4 spatial-block (EPSG:7755) baseline cross-validation not yet executed (Step 3 10,000-row feature matrix now ready)."
+      ]
+    },
+    {
+      "target": "Soil Organic Carbon (SOC / OC)",
+      "readiness_classification": "Conditionally suitable",
+      "priority_rank": 1,
+      "sources": {
+        "shc_slusi_gps": {
+          "stored_non_null_rows": 5156937,
+          "ml_base_eligible_rows": 4452391,
+          "strict_timedep_eligible_rows": 4450177,
+          "strict_timedep_unique_coords": 2579622,
+          "unit": "% (mass percent)",
+          "laboratory_methods": "Not stored per row (typically Walkley-Black wet oxidation in Indian STLs without recovery-factor tagging).",
+          "sampling_depth": "Assumed 0-15 cm topsoil (not stored per row).",
+          "phase5_step2_funnel": {
+            "original_rows": 5181660,
+            "valid_measurement": 5156937,
+            "valid_coord_and_district_qc": 5154184,
+            "valid_coord_and_cycle_date": 4459706,
+            "exact_clone_dropped": 51219,
+            "dedup_timedep_candidate": 4408487,
+            "strict_non_conflicting": 2301562,
+            "unusual_tail_preserved": 13255,
+            "metric_block_system": "EPSG:7755 (25/50/100 km)",
+            "location_group_system": "loc4 (~11 m radius)"
+          }
+        },
+        "wosis_india": {
+          "stored_non_null_rows": 1102,
+          "unique_profiles": 201,
+          "spatially_eligible_circa_100m": 173,
+          "laboratory_methods": {
+            "Walkley_Black_1_3_recovery": 684,
+            "Wet_chemistry_lt2mm": 265,
+            "Lab_determination_unrecorded": 153
+          },
+          "unit": "g/kg (1% = 10 g/kg mathematically, but Walkley-Black vs dry combustion differ analytically)"
+        }
+      },
+      "satellite_temporal_compatibility": "High nominal overlap for 2023-25 SHC points; 0 WoSIS horizons meet spatial + post-2013 exact-day compatibility (usable only for static terrain/legacy baseline).",
+      "missing_features": "SHC lacks Walkley-Black vs dry combustion tagging, per-row depth, bulk density, and bare-soil/SWIR2 S2 point features.",
+      "potential_target_leakage": "Repeated SHC coordinates across 2.33M rows, SHC OC High/Medium/Low village aggregates, SoilGrids 250m SOC trained on WoSIS.",
+      "exact_reasons_preventing_baseline_ready": [
+        "Zero cross-validated spatial/temporal benchmark evaluated yet (Step 3 10,000-row S2/SWIR2/Landsat/S1/ERA5/DEM matrix now prepared for Step 4).",
+        "SHC Walkley-Black vs combustion method heterogeneity unrecorded per point."
+      ]
+    },
+    {
+      "target": "Nitrogen",
+      "readiness_classification": "Conditionally suitable (SHC available-N standalone only; WoSIS total-N insufficient)",
+      "priority_rank": 3,
+      "sources": {
+        "shc_slusi_gps": {
+          "stored_non_null_rows": 4301363,
+          "ml_base_eligible_rows": 3776286,
+          "strict_timedep_eligible_rows": 3774074,
+          "strict_timedep_unique_coords": 2174487,
+          "unit": "kg/ha (Available Nitrogen; ~736,746 raw 0-placeholders/outliers masked)",
+          "laboratory_methods": "Unrecorded per row (typically Alkaline KMnO4 / Subbiah & Asija available N in Indian STLs).",
+          "phase5_step2_funnel": {
+            "original_rows": 5181660,
+            "valid_measurement": 4301363,
+            "valid_coord_and_district_qc": 4298315,
+            "valid_coord_and_cycle_date": 3796302,
+            "exact_clone_dropped": 49534,
+            "dedup_timedep_candidate": 3746768,
+            "strict_non_conflicting": 1962414,
+            "unusual_tail_preserved": 16941,
+            "metric_block_system": "EPSG:7755 (25/50/100 km)",
+            "location_group_system": "loc4 (~11 m radius)"
+          }
+        },
+        "wosis_india": {
+          "stored_non_null_rows": 231,
+          "unique_profiles": 47,
+          "spatially_eligible_circa_100m": 96,
+          "unit": "g/kg (Total Kjeldahl N \u2014 chemically distinct from plant-available N kg/ha)",
+          "laboratory_methods": {
+            "Kjeldahl_wet_chemistry": 96,
+            "Total_nitrogen_lt2mm": 135
+          }
+        }
+      },
+      "satellite_temporal_compatibility": "SHC available N aligns temporally for 3.77M rows; WoSIS total N has 0 post-2013 spatial+exact-day horizons.",
+      "missing_features": "Fertilizer application dates/rates, crop rotation/legume history, and high-rate zero-placeholder origin.",
+      "potential_target_leakage": "Must NOT pool SHC available N (kg/ha) with WoSIS total N (g/kg); co-measured OC/P/K from same SHC card must be denied.",
+      "exact_reasons_preventing_baseline_ready": [
+        "~14% raw N zeros/outliers (736,746 cells) indicate noisy portal reporting.",
+        "Available N fluctuates strongly with urea fertilization and crop uptake within weeks.",
+        "Zero spatial/temporal benchmark run yet."
+      ]
+    },
+    {
+      "target": "Electrical Conductivity (EC)",
+      "readiness_classification": "Conditionally suitable",
+      "priority_rank": 4,
+      "sources": {
+        "shc_slusi_gps": {
+          "stored_non_null_rows": 5159186,
+          "ml_base_eligible_rows": 4450058,
+          "strict_timedep_eligible_rows": 4447844,
+          "unit": "dS/m",
+          "laboratory_methods": "Not stored per row (1:2 vs 1:2.5 vs saturated paste ratios differ by factor >2x).",
+          "phase5_step2_funnel": {
+            "original_rows": 5181660,
+            "valid_measurement": 5159186,
+            "valid_coord_and_district_qc": 5155909,
+            "valid_coord_and_cycle_date": 4476942,
+            "exact_clone_dropped": 51634,
+            "dedup_timedep_candidate": 4425308,
+            "strict_non_conflicting": 2309296,
+            "unusual_tail_preserved": 5238,
+            "metric_block_system": "EPSG:7755 (25/50/100 km)",
+            "location_group_system": "loc4 (~11 m radius)"
+          }
+        },
+        "wosis_india": {
+          "stored_non_null_rows": {
+            "ec_1_2": 137,
+            "ec_1_2_5": 311,
+            "ec_sat_paste": 296
+          },
+          "unit": "dS/m (must never pool across extraction ratios)"
+        }
+      },
+      "satellite_temporal_compatibility": "High nominal overlap for SHC; 0 compatible modern spatial WoSIS EC horizons.",
+      "missing_features": "SHC dilution ratio, irrigation/water-table salinity metadata, and bare-soil SWIR salinity indices in S2 point extractor.",
+      "potential_target_leakage": "Repeated site coordinates and co-measured pH.",
+      "exact_reasons_preventing_baseline_ready": [
+        "SHC dilution ratio (1:2 vs 1:2.5 vs paste) missing per row.",
+        "Strong skew toward non-saline (<1 dS/m) with sparse saline tail.",
+        "No independent spatial validation completed.",
+        "Step 4 spatial-block (EPSG:7755) baseline cross-validation not yet executed (Step 3 10,000-row feature matrix now ready)."
+      ]
+    },
+    {
+      "target": "Phosphorus",
+      "readiness_classification": "Requires additional data",
+      "priority_rank": 5,
+      "sources": {
+        "shc_slusi_gps": {
+          "stored_non_null_rows": 5147729,
+          "ml_base_eligible_rows": 4428088,
+          "strict_timedep_eligible_rows": 4425876,
+          "unit": "kg/ha (Available P)",
+          "laboratory_methods": "Not stored per row (Olsen NaHCO3 for alkaline/neutral vs Bray P-1 for acidic soils).",
+          "phase5_step2_funnel": {
+            "original_rows": 5181660,
+            "valid_measurement": 5147729,
+            "valid_coord_and_district_qc": 5144454,
+            "valid_coord_and_cycle_date": 4450097,
+            "exact_clone_dropped": 50829,
+            "dedup_timedep_candidate": 4399268,
+            "strict_non_conflicting": 2297420,
+            "unusual_tail_preserved": 35922,
+            "metric_block_system": "EPSG:7755 (25/50/100 km)",
+            "location_group_system": "loc4 (~11 m radius)"
+          }
+        },
+        "wosis_india": {
+          "stored_non_null_rows": 62,
+          "unique_profiles": 7,
+          "property_measured": "Phosphorus retention (%) \u2014 NOT plant-available Olsen/Bray P (0 comparable rows)."
+        }
+      },
+      "satellite_temporal_compatibility": "No direct physical spectral absorption feature for extractable phosphate in optical/SAR bands.",
+      "missing_features": "Extractant method (Olsen vs Bray), fertilizer/DAP application history, and controlled agronomic trials.",
+      "potential_target_leakage": "SHC village nutrient aggregates and co-measured N/K.",
+      "exact_reasons_preventing_baseline_ready": [
+        "Audited AP SHC subset shows high within-village CV (median 0.542 across 3,805 villages).",
+        "Olsen vs Bray extractant unknown per point.",
+        "Fertilizer management dominates variance rather than canopy/soil reflectance."
+      ]
+    },
+    {
+      "target": "Potassium",
+      "readiness_classification": "Requires additional data",
+      "priority_rank": 5,
+      "sources": {
+        "shc_slusi_gps": {
+          "stored_non_null_rows": 5157125,
+          "ml_base_eligible_rows": 4434313,
+          "strict_timedep_eligible_rows": 4432099,
+          "unit": "kg/ha (Available K)",
+          "phase5_step2_funnel": {
+            "original_rows": 5181660,
+            "valid_measurement": 5157125,
+            "valid_coord_and_district_qc": 5153852,
+            "valid_coord_and_cycle_date": 4456799,
+            "exact_clone_dropped": 50852,
+            "dedup_timedep_candidate": 4405947,
+            "strict_non_conflicting": 2300461,
+            "unusual_tail_preserved": 30341,
+            "metric_block_system": "EPSG:7755 (25/50/100 km)",
+            "location_group_system": "loc4 (~11 m radius)"
+          }
+        },
+        "wosis_india": {
+          "stored_non_null_rows": 0,
+          "note": "Zero exchangeable-K rows imported."
+        }
+      },
+      "satellite_temporal_compatibility": "No direct spectral feature for exchangeable K in optical/SAR bands.",
+      "missing_features": "Clay mineralogy (illite/smectite), MOP/potash fertilization records, extractant verification, and independent non-SHC validation data.",
+      "potential_target_leakage": "SHC village aggregates and co-measured P/N.",
+      "exact_reasons_preventing_baseline_ready": [
+        "Audited AP SHC subset shows median within-village CV of 0.384.",
+        "Zero WoSIS exchangeable-K cross-validation observations.",
+        "Management heterogeneity and absence of direct satellite physics."
+      ]
+    },
+    {
+      "target": "Secondary & Micronutrients (S, Zn, Fe, Cu, Mn, B)",
+      "readiness_classification": "Requires additional data",
+      "priority_rank": 6,
+      "sources": {
+        "shc_slusi_gps": {
+          "strict_timedep_eligible_rows": {
+            "s_ppm": 4276133,
+            "zn_ppm": 4399208,
+            "fe_ppm": 4402458,
+            "cu_ppm": 4357220,
+            "mn_ppm": 4401524,
+            "b_ppm": 3768141
+          },
+          "unit": "ppm (mg/kg)",
+          "raw_zero_outlier_counts": {
+            "s_ppm": 223375,
+            "zn_ppm": 98366,
+            "fe_ppm": 105212,
+            "cu_ppm": 143868,
+            "mn_ppm": 106261,
+            "b_ppm": 737664
+          }
+        },
+        "wosis_india": {
+          "stored_non_null_rows": 0,
+          "note": "Zero DTPA/hot-water micronutrient equivalents imported."
+        }
+      },
+      "satellite_temporal_compatibility": "DTPA/hot-water extractable trace nutrients lack validated optical/SAR retrieval physics.",
+      "missing_features": "Extractant verification (DTPA vs Mehlich vs hot-water B), trace-fertilizer history, and independent lab validation.",
+      "potential_target_leakage": "Soil parent-material proxies and co-measured pH/OC on same SHC card.",
+      "exact_reasons_preventing_baseline_ready": [
+        "Very high portal placeholder/outlier noise (e.g., 737,664 raw Boron zeros/outliers).",
+        "No WoSIS or reference lab cross-validation.",
+        "Weak or non-causal satellite spectral sensitivity."
+      ]
+    },
+    {
+      "target": "WoSIS Physical & Exchange Properties (Texture, CEC, BD, Water Retention)",
+      "readiness_classification": "Requires additional data (static soil baseline / exploratory only)",
+      "priority_rank": 6,
+      "sources": {
+        "wosis_india": {
+          "clay_pct": 894,
+          "sand_pct": 1002,
+          "silt_pct": 1002,
+          "cec_cmol_kg": 969,
+          "bd_fine_kg_dm3": 304,
+          "wc_33kpa_vol_pct": 260,
+          "wc_1500kpa_vol_pct": 269
+        }
+      },
+      "satellite_temporal_compatibility": "0 horizons pass both circa-100m positional uncertainty AND >=2013 exact-day dates.",
+      "missing_features": "Modern exact-day georeferenced soil physical profiles in India; sparse depth homogeneity.",
+      "potential_target_leakage": "SoilGrids 250m texture/CEC/BD surfaces were trained on WoSIS profiles (direct training overlap risk!).",
+      "exact_reasons_preventing_baseline_ready": [
+        "Only 43 circa-100m profiles across all of India, none with post-2013 exact dates.",
+        "Cannot safely combine with SoilGrids due to WoSIS training provenance overlap."
+      ]
+    },
+    {
+      "target": "Crop Disease Risk",
+      "readiness_classification": "Currently unsuitable",
+      "priority_rank": 99,
+      "sources": {
+        "satellite_aligned_field_disease": {
+          "stored_non_null_rows": 0,
+          "note": "Zero georeferenced, dated, crop-specific, severity-labeled field disease events exist in the database or open public India portals with farm GPS."
+        },
+        "leaf_image_cv_candidates": {
+          "PlantVillage": "54,306 leaf images (14 crops, 26 disease classes); no GPS/dates/satellite link.",
+          "PlantDoc": "2,598 field-scraped images (CC-BY-4.0 repo notice, verify per-image rights); no GPS/dates/satellite link."
+        }
+      },
+      "satellite_temporal_compatibility": "Not applicable until field survey GPS+date+diagnosis ground truth exists.",
+      "missing_features": "Verified crop disease diagnosis, severity rubric, observation date, farm GPS, healthy negative controls, and open redistribution rights.",
+      "potential_target_leakage": "Synthetic NDVI/NDMI/SAR thresholds treated as disease ground truth would create 100% circular label fabrication.",
+      "exact_reasons_preventing_baseline_ready": [
+        "0 verified georeferenced field disease observations integrated.",
+        "India NPSS/CROPSAP portals lack open farm-GPS downloadable raw datasets.",
+        "Leaf-image CV datasets (PlantVillage/PlantDoc) cannot validate satellite crop pathology."
+      ]
+    }
+  ],
+  "phase5_step2_standardization_applied": {
+    "updated_at_utc": "2026-12-10T14:02:49.924593+00:00",
+    "canonical_rows_retained_after_clone_removal": 5124657,
+    "exact_clones_dropped": 57003,
+    "unique_location_groups_timedep": 2071450,
+    "unique_50km_metric_blocks_epsg7755": 1231,
+    "policy_note": "Cleaning/standardization completed for SHC & WoSIS; prediction targets remain Conditionally suitable / Requires additional data / Currently unsuitable until Phase 5 Step 3 metric spatial/temporal splits and baseline cross-validation complete."
+  },
+  "phase5_step3_feature_extraction_applied": {
+    "updated_at_utc": "2026-12-10T18:01:05.149967+00:00",
+    "stages_completed": [
+      1000,
+      5000,
+      10000
+    ],
+    "stage_10000_complete_all_5": 9713,
+    "stage_10000_partial": 287,
+    "stage_10000_failed_all": 0,
+    "stage_10000_target_counts": {
+      "ph_clean": 10000,
+      "oc_pct_clean": 10000,
+      "soc_g_kg_standardized": 10000,
+      "avail_n_kg_ha_clean": 8422,
+      "ec_ds_m_clean": 9985,
+      "avail_p_kg_ha_clean": 9919,
+      "avail_k_kg_ha_clean": 9924
+    },
+    "swir_rededge_resolution_note": "Resolved via batch_extractor.py STEP3_S2_EXTENDED_PREDICTORS (B2..B12 + NDVI, EVI, SAVI, NDWI, NDMI, BSI, NDRE1, NDRE2, CI_rededge + 45d stats/sequences).",
+    "zero_temporal_violations": true,
+    "policy_note": "Features extracted cleanly for 10,000 spatially diverse SHC candidates (30 states, 1,156 EPSG:7755 50km blocks); target status remains Conditionally suitable / Requires additional data until Step 4 modeling benchmark passes."
+  },
+  "phase5_step4_multimodal_fusion_applied": {
+    "updated_at_utc": "2026-12-10T18:18:46.793855+00:00",
+    "dataset_version": "1.0.0",
+    "rows": 10000,
+    "fused_columns": 209,
+    "predictor_columns": 131,
+    "complete": 9713,
+    "partial": 287,
+    "lst_quarantined": 10,
+    "spatial_image_patches_available": 0,
+    "target_counts": {
+      "ph_clean": {
+        "eligible": 10000,
+        "complete": 9713,
+        "partial": 287,
+        "min": 2.5,
+        "median": 7.24,
+        "max": 9.847,
+        "unique_states": 30,
+        "unique_50km_blocks": 1156
+      },
+      "oc_pct_clean": {
+        "eligible": 10000,
+        "complete": 9713,
+        "partial": 287,
+        "min": 0.0035,
+        "median": 0.5,
+        "max": 12.6,
+        "unique_states": 30,
+        "unique_50km_blocks": 1156
+      },
+      "avail_n_kg_ha_clean": {
+        "eligible": 8422,
+        "complete": 8138,
+        "partial": 284,
+        "min": 0.26,
+        "median": 222.0,
+        "max": 1794.0,
+        "unique_states": 30,
+        "unique_50km_blocks": 1010
+      },
+      "ec_ds_m_clean": {
+        "eligible": 9985,
+        "complete": 9700,
+        "partial": 285,
+        "min": 0.0,
+        "median": 0.3,
+        "max": 99.76,
+        "unique_states": 30,
+        "unique_50km_blocks": 1156
+      },
+      "avail_p_kg_ha_clean": {
+        "eligible": 9919,
+        "complete": 9632,
+        "partial": 287,
+        "min": 0.001,
+        "median": 21.0,
+        "max": 483.4,
+        "unique_states": 29,
+        "unique_50km_blocks": 1151
+      },
+      "avail_k_kg_ha_clean": {
+        "eligible": 9924,
+        "complete": 9637,
+        "partial": 287,
+        "min": 0.05,
+        "median": 239.0,
+        "max": 2356.0,
+        "unique_states": 29,
+        "unique_50km_blocks": 1151
+      }
+    },
+    "no_models_trained": true,
+    "preprocessing_fit_scope": "training folds only",
+    "baseline_views": {
+      "ph_clean": "agrifusion_ph_clean_baseline_10000_v1.0.0.parquet",
+      "oc_pct_clean": "agrifusion_oc_pct_clean_baseline_10000_v1.0.0.parquet",
+      "avail_n_kg_ha_clean": "agrifusion_avail_n_kg_ha_clean_baseline_10000_v1.0.0.parquet",
+      "ec_ds_m_clean": "agrifusion_ec_ds_m_clean_baseline_10000_v1.0.0.parquet"
+    }
+  },
+  "phase5_step5_dataset_preparation_applied": {
+    "updated_at_utc": "2026-12-10T18:40:26.561439+00:00",
+    "dataset_version": "1.0.0",
+    "primary_split": {
+      "train": 7000,
+      "validation": 1500,
+      "test": 1500
+    },
+    "selected_spatial_block": "EPSG:7755 50km",
+    "seed": 42,
+    "target_primary_split_counts": {
+      "avail_k_kg_ha_clean": {
+        "blocks50": 1151,
+        "complete": 9637,
+        "eligible": 9924,
+        "label": "available potassium",
+        "partial": 287,
+        "primary_split_counts": {
+          "test": 1497,
+          "train": 6930,
+          "validation": 1497
+        },
+        "states": 29
+      },
+      "avail_n_kg_ha_clean": {
+        "blocks50": 1010,
+        "complete": 8138,
+        "eligible": 8422,
+        "label": "available nitrogen",
+        "partial": 284,
+        "primary_split_counts": {
+          "test": 1262,
+          "train": 5849,
+          "validation": 1311
+        },
+        "states": 30
+      },
+      "avail_p_kg_ha_clean": {
+        "blocks50": 1151,
+        "complete": 9632,
+        "eligible": 9919,
+        "label": "available phosphorus",
+        "partial": 287,
+        "primary_split_counts": {
+          "test": 1495,
+          "train": 6927,
+          "validation": 1497
+        },
+        "states": 29
+      },
+      "ec_ds_m_clean": {
+        "blocks50": 1156,
+        "complete": 9700,
+        "eligible": 9985,
+        "label": "electrical conductivity",
+        "partial": 285,
+        "primary_split_counts": {
+          "test": 1498,
+          "train": 6989,
+          "validation": 1498
+        },
+        "states": 30
+      },
+      "oc_pct_clean": {
+        "blocks50": 1156,
+        "complete": 9713,
+        "eligible": 10000,
+        "label": "soil organic carbon",
+        "partial": 287,
+        "primary_split_counts": {
+          "test": 1500,
+          "train": 7000,
+          "validation": 1500
+        },
+        "states": 30
+      },
+      "ph_clean": {
+        "blocks50": 1156,
+        "complete": 9713,
+        "eligible": 10000,
+        "label": "soil pH",
+        "partial": 287,
+        "primary_split_counts": {
+          "test": 1500,
+          "train": 7000,
+          "validation": 1500
+        },
+        "states": 30
+      }
+    },
+    "cross_validation_folds": 5,
+    "temporal_holdout_records": 2422,
+    "combined_spatial_temporal_records": 417,
+    "regional_holdout_records": 570,
+    "spatial_image_patches_available": 0,
+    "no_models_trained": true,
+    "unconditional_training_readiness": "Not established"
+  }
+}

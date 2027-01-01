@@ -7,11 +7,12 @@ import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.core.config import to_sync_db_url
+
 # Celery workers need sync DB; read DATABASE_URL_SYNC or convert asyncpg URL.
-_sync_url = os.environ.get("DATABASE_URL_SYNC", "")
-if not _sync_url:
-    _async_url = os.environ.get("DATABASE_URL", "")
-    _sync_url = _async_url.replace("postgresql+asyncpg://", "postgresql://")
+_sync_url = to_sync_db_url(
+    os.environ.get("DATABASE_URL_SYNC") or os.environ.get("DATABASE_URL", "")
+)
 
 sync_engine = create_engine(_sync_url, echo=False, pool_pre_ping=True)
 SyncSession = sessionmaker(sync_engine, class_=Session, expire_on_commit=False)

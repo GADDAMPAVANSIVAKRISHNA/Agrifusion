@@ -1,0 +1,164 @@
+{
+  "runtime_s": 14.416,
+  "rss_start_mb": 104.62,
+  "rss_end_mb": 254.77,
+  "rss_delta_mb": 150.15,
+  "external_rpcs_performed": 0,
+  "field_fresh_extraction_status": "WAITING_FOR_AUTHORIZATION",
+  "ood_reaudit_summary": {
+    "train_rows": 7000,
+    "val_rows": 1500,
+    "flagged_any": 151,
+    "flagged_pct": 10.07,
+    "multi_flag_rows": 10,
+    "json_matches": true,
+    "md_matches": true
+  },
+  "fields_audited": [
+    {
+      "alias": "Field_11_populated",
+      "area_ha_utm": 0.977875,
+      "area_ha_postgis": 0.977821,
+      "perim_m_utm": 541.662,
+      "compactness": 0.4188,
+      "holes": 2,
+      "centroid_inside": true,
+      "pole_clearance_m": 29.336,
+      "eff_width_m": 36.106
+    },
+    {
+      "alias": "Field_11_empty_dup",
+      "area_ha_utm": 0.440647,
+      "area_ha_postgis": 0.440624,
+      "perim_m_utm": 257.79,
+      "compactness": 0.8332,
+      "holes": 0,
+      "centroid_inside": true,
+      "pole_clearance_m": 31.474,
+      "eff_width_m": 34.187
+    },
+    {
+      "alias": "Field_43_populated",
+      "area_ha_utm": 4.47293,
+      "area_ha_postgis": 4.472711,
+      "perim_m_utm": 1817.39,
+      "compactness": 0.1702,
+      "holes": 5,
+      "centroid_inside": true,
+      "pole_clearance_m": 53.978,
+      "eff_width_m": 49.224
+    }
+  ],
+  "eligibility": {
+    "Field_11_populated": {
+      "requested_ref_date": "2026-12-19",
+      "latest_eligible_wx_date": null,
+      "latest_eligible_sat_date": "2026-12-03",
+      "estimated_era5_archive_cutoff": "2026-12-12",
+      "statuses": [
+        "INSUFFICIENT_NATIVE_PIXEL_SUPPORT",
+        "SPATIAL_SUPPORT_PARTIAL",
+        "WEATHER_PUBLICATION_PENDING",
+        "INCOMPLETE_HISTORICAL_WINDOW",
+        "OPERATIONAL_DATE_UNVERIFIED",
+        "FIELD_VALIDATION_REQUIRED"
+      ],
+      "reasons": [
+        "landsat_native_100m_tirs_equiv_0.98px_lt_1.5",
+        "ref_date_gt_estimated_era5_archive_cutoff_2026-12-12",
+        "weather_90d_days_0_lt_90",
+        "as_of_publication_timestamps_unavailable_in_archive_metadata"
+      ],
+      "ready_for_feature_validation": false,
+      "ready_for_operational_prediction": false,
+      "status_type": "engineering_eligibility_only_not_confidence"
+    },
+    "Field_43_populated": {
+      "requested_ref_date": "2026-12-19",
+      "latest_eligible_wx_date": null,
+      "latest_eligible_sat_date": "2026-12-03",
+      "estimated_era5_archive_cutoff": "2026-12-12",
+      "statuses": [
+        "SPATIAL_SUPPORT_ACCEPTABLE",
+        "WEATHER_PUBLICATION_PENDING",
+        "INCOMPLETE_HISTORICAL_WINDOW",
+        "OPERATIONAL_DATE_UNVERIFIED",
+        "FIELD_VALIDATION_REQUIRED"
+      ],
+      "reasons": [
+        "ref_date_gt_estimated_era5_archive_cutoff_2026-12-12",
+        "weather_90d_days_0_lt_90",
+        "as_of_publication_timestamps_unavailable_in_archive_metadata"
+      ],
+      "ready_for_feature_validation": false,
+      "ready_for_operational_prediction": false,
+      "status_type": "engineering_eligibility_only_not_confidence"
+    }
+  },
+  "date_shift": {
+    "matched_dev_fixtures_n": 160,
+    "full_dev_audited_for_sat_day0_n": 8500,
+    "weather_90d_coverage_days_mean": {
+      "A": 90.0,
+      "B": 89.0,
+      "C": 89.24
+    },
+    "weather_90d_coverage_days_min": {
+      "A": 90,
+      "B": 89,
+      "C": 89
+    },
+    "weather_90d_full_count": {
+      "A": 160,
+      "B": 0,
+      "C": 39
+    },
+    "ood_flagged_rows_in_160": {
+      "A": 13,
+      "B": 13,
+      "C": 13
+    },
+    "sat_day0_in_160_fixtures": {
+      "rows_with_day0": {
+        "s1": 24,
+        "s2": 25,
+        "ls": 19
+      },
+      "total_day0_items": {
+        "s1": 24,
+        "s2": 33,
+        "ls": 23
+      },
+      "rows_losing_entire_modality": {
+        "s1": 0,
+        "s2": 0,
+        "ls": 0
+      }
+    },
+    "sat_day0_in_full_8500_dev": {
+      "rows_with_day0": {
+        "s1": 1110,
+        "s2": 1044,
+        "ls": 756
+      },
+      "total_day0_items": {
+        "s1": 1110,
+        "s2": 1326,
+        "ls": 901
+      },
+      "rows_losing_entire_modality": {
+        "s1": 18,
+        "s2": 2,
+        "ls": 3
+      }
+    },
+    "scenario_c_satellite_limitation": "Cached sequence JSONs cover [ref-45d, ref] / [ref-60d, ref]; day -(lookback+1) is NOT in cache, so Scenario C satellite shifting requires fresh GEE extraction (never fabricated).",
+    "as_of_publication_timestamp_available": false,
+    "note": "Separates observation-date sensitivity from proven as-of provider publication availability."
+  },
+  "synthetic_fixtures_count": 10,
+  "synthetic_repairs_count": 1,
+  "synthetic_centroid_outside_count": 5,
+  "model_weights_loaded": false,
+  "contains_raw_gps": false
+}

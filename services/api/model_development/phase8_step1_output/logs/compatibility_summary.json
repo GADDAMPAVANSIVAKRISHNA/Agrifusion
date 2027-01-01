@@ -1,0 +1,32 @@
+{
+  "total_126": 126,
+  "total_44_static": 44,
+  "by_modality": {
+    "landsat": 25,
+    "sentinel1": 24,
+    "sentinel2": 33,
+    "terrain": 10,
+    "weather": 34
+  },
+  "status_counts_126": {
+    "PARTIAL_MATCH": 35,
+    "SPATIAL_MISMATCH": 15,
+    "MISSING": 60,
+    "TRANSFORM_REQUIRED": 4,
+    "SOURCE_MISMATCH": 12
+  },
+  "status_counts_44_static": {
+    "SPATIAL_MISMATCH": 9,
+    "SOURCE_MISMATCH": 6,
+    "PARTIAL_MATCH": 26,
+    "TRANSFORM_REQUIRED": 3
+  },
+  "models_count": 8,
+  "gates_count": 15,
+  "gate_status_counts": {
+    "PASS": 1,
+    "BLOCKED": 5,
+    "PARTIAL": 5,
+    "NOT_TESTED": 4
+  }
+}

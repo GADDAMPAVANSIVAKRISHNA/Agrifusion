@@ -1,0 +1,2570 @@
+{
+  "schema_version": "6.5.0",
+  "approved_predictor_count": 126,
+  "counts_by_modality": {
+    "sentinel1": 24,
+    "sentinel2": 33,
+    "landsat": 25,
+    "weather": 34,
+    "terrain": 10
+  },
+  "modality_specs": {
+    "sentinel1": {
+      "display_name": "Sentinel-1 SAR",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "spatial_resolution": "10 m GRD IW (20 m point buffer)",
+      "default_missing_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)"
+    },
+    "sentinel2": {
+      "display_name": "Sentinel-2 Optical",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "spatial_resolution": "10 m / 20 m optical (20 m point buffer)",
+      "default_missing_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)"
+    },
+    "landsat": {
+      "display_name": "Landsat 8/9 C2 L2 Optical & Thermal",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "spatial_resolution": "30 m optical; ~100 m native TIRS thermal distributed on 30 m grid (30 m point buffer)",
+      "default_missing_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)"
+    },
+    "weather": {
+      "display_name": "Historical Weather (ERA5-Land)",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "spatial_resolution": "0.1 deg (~11.1 km) regional grid reanalysis",
+      "default_missing_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard"
+    },
+    "terrain": {
+      "display_name": "Terrain (DEM + MERIT Hydro)",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "spatial_resolution": "30 m DEM / ~90 m MERIT Hydro context",
+      "default_missing_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore'"
+    }
+  },
+  "cross_modality_audit_notes": {
+    "ls_lst_c_usable": "Retained under Landsat because its physical value is USGS Landsat C2 L2 ST_B10 LST (deg C) and AGRIFUSION_MODALITY_ABLATION_PLAN.md explicitly includes usable LST inside Landsat-only (A03) and Optical (A06). Its only external contact is a deterministic Stage-4 offline negative-LST outlier mask against wx_30d_temp_mean_c (|LST - air| > 25 C & LST < 0 C), affecting 10 of 10,000 rows in the fused dataset.",
+    "missingness_indicators": "Zero standalone missingness indicator columns exist in the 126 schema; Random Forest fits SimpleImputer(strategy='median', add_indicator=True) inside each training fold only on active modality predictors, and count predictors (s1_scene_count_45d, s2_clear_scene_count_45d, ls_clear_scene_count_60d, ls_lst_observation_count) are excluded whenever their source modality is excluded."
+  },
+  "predictors": {
+    "ls_blue_mean": {
+      "feature_name": "ls_blue_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat Surface Reflectance Blue band mean",
+      "units": "reflectance",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_bsi_mean": {
+      "feature_name": "ls_bsi_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat Bare Soil Index mean",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_clear_scene_count_60d": {
+      "feature_name": "ls_clear_scene_count_60d",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Count of clear Landsat scenes in 60d lookback (0 when unavailable)",
+      "units": "count",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": true,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_days_before_ref": {
+      "feature_name": "ls_days_before_ref",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Days elapsed between latest valid Landsat scene and sampling date",
+      "units": "days",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_evi_mean": {
+      "feature_name": "ls_evi_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat EVI mean",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_green_mean": {
+      "feature_name": "ls_green_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat Surface Reflectance Green band mean",
+      "units": "reflectance",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_lst_c_usable": {
+      "feature_name": "ls_lst_c_usable",
+      "modality": "landsat",
+      "sub_group": "landsat_thermal_qa_screened",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat ST_B10 radiometric Land Surface Temperature (~100 m native, 30 m grid) with 10 warm-season negative outliers masked",
+      "units": "degrees Celsius",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; offline Phase 5 Step 4 physical screen sets NaN where LST < 0 C and |LST - wx_30d_temp_mean_c| > 25 C",
+      "modality_dependencies": [
+        "landsat",
+        "weather (offline 10-row QA mask gate)"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": true,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_lst_observation_count": {
+      "feature_name": "ls_lst_observation_count",
+      "modality": "landsat",
+      "sub_group": "landsat_sequence_summary",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Count of Landsat sequence items contributing LST statistics (0 when unavailable)",
+      "units": "count",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; sequence count (feature_fusion.py)",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": true,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_lst_temporal_max_c": {
+      "feature_name": "ls_lst_temporal_max_c",
+      "modality": "landsat",
+      "sub_group": "landsat_sequence_summary",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Temporal max of Landsat ST_B10 Land Surface Temperature across 60d sequence",
+      "units": "degrees Celsius",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; deterministic sequence max from ls_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_lst_temporal_mean_c": {
+      "feature_name": "ls_lst_temporal_mean_c",
+      "modality": "landsat",
+      "sub_group": "landsat_sequence_summary",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Temporal mean of Landsat ST_B10 Land Surface Temperature across 60d sequence",
+      "units": "degrees Celsius",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; deterministic sequence mean from ls_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_lst_temporal_median_c": {
+      "feature_name": "ls_lst_temporal_median_c",
+      "modality": "landsat",
+      "sub_group": "landsat_sequence_summary",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Temporal median of Landsat ST_B10 Land Surface Temperature across 60d sequence",
+      "units": "degrees Celsius",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; deterministic sequence median from ls_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_lst_temporal_min_c": {
+      "feature_name": "ls_lst_temporal_min_c",
+      "modality": "landsat",
+      "sub_group": "landsat_sequence_summary",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Temporal min of Landsat ST_B10 Land Surface Temperature across 60d sequence",
+      "units": "degrees Celsius",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; deterministic sequence min from ls_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_lst_temporal_std_c": {
+      "feature_name": "ls_lst_temporal_std_c",
+      "modality": "landsat",
+      "sub_group": "landsat_sequence_summary",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Temporal std of Landsat ST_B10 Land Surface Temperature across 60d sequence",
+      "units": "degrees Celsius",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; deterministic sequence std from ls_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_ndmi_mean": {
+      "feature_name": "ls_ndmi_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat NDMI (NIR, SWIR1) mean",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_ndvi_mean": {
+      "feature_name": "ls_ndvi_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat NDVI (NIR, Red) mean",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_ndvi_temporal_mean": {
+      "feature_name": "ls_ndvi_temporal_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_sequence_summary",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Temporal mean of Landsat NDVI across 60d sequence",
+      "units": "dimensionless",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; deterministic sequence mean from ls_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_ndvi_temporal_std": {
+      "feature_name": "ls_ndvi_temporal_std",
+      "modality": "landsat",
+      "sub_group": "landsat_sequence_summary",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Temporal std of Landsat NDVI across 60d sequence",
+      "units": "dimensionless",
+      "temporal_window": "60 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked; deterministic sequence std from ls_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_ndwi_mean": {
+      "feature_name": "ls_ndwi_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat McFeeters NDWI (Green, NIR) mean",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_nir_mean": {
+      "feature_name": "ls_nir_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat Surface Reflectance NIR (SR_B5) mean",
+      "units": "reflectance",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_red_mean": {
+      "feature_name": "ls_red_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat Surface Reflectance Red band mean",
+      "units": "reflectance",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_savi_mean": {
+      "feature_name": "ls_savi_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat SAVI (L=0.5) mean",
+      "units": "dimensionless [-1.5, 1.5]",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_st_qa_k_mean": {
+      "feature_name": "ls_st_qa_k_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat ST_QA surface temperature uncertainty mean (not temperature itself)",
+      "units": "Kelvin",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_swir1_mean": {
+      "feature_name": "ls_swir1_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat Surface Reflectance SWIR-1 (SR_B6) mean",
+      "units": "reflectance",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_swir2_mean": {
+      "feature_name": "ls_swir2_mean",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Landsat Surface Reflectance SWIR-2 (SR_B7) mean",
+      "units": "reflectance",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ls_valid_pixel_pct": {
+      "feature_name": "ls_valid_pixel_pct",
+      "modality": "landsat",
+      "sub_group": "landsat_latest_scene",
+      "source_dataset": "Google Earth Engine LANDSAT/LC08/C02/T1_L2 & LC09/C02/T1_L2",
+      "physical_meaning": "Share of QA_PIXEL/QA_RADSAT valid pixels in 30m buffer",
+      "units": "percent",
+      "temporal_window": "latest scene in 60d",
+      "engineering_method": "GEE LC08/LC09 C2 L2; SR=0.0000275*DN-0.2, LST=0.00341802*DN+149-273.15; QA_PIXEL+QA_RADSAT masked",
+      "modality_dependencies": [
+        "landsat"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (counts=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_days_before_ref": {
+      "feature_name": "s1_days_before_ref",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Days elapsed between latest S1 acquisition and sampling date",
+      "units": "days",
+      "temporal_window": "latest scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; sampling_date - s1_acquisition_date",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_delta_vh_db": {
+      "feature_name": "s1_delta_vh_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Backscatter VH change between latest two same-orbit acquisitions",
+      "units": "dB",
+      "temporal_window": "latest two scenes in 45d",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; VH_db(latest) - VH_db(prior)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_delta_vv_db": {
+      "feature_name": "s1_delta_vv_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Backscatter VV change between latest two same-orbit acquisitions",
+      "units": "dB",
+      "temporal_window": "latest two scenes in 45d",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; VV_db(latest) - VV_db(prior)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_rvi_mean": {
+      "feature_name": "s1_rvi_mean",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Dual-polarization Radar Vegetation Index",
+      "units": "dimensionless [0, 2]",
+      "temporal_window": "latest scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; 4*VH_lin / (VV_lin + VH_lin)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_rvi_mean_45d": {
+      "feature_name": "s1_rvi_mean_45d",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "45-day same-orbit mean dual-pol RVI",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; Mean 45d linear-power dual-pol RVI",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_rvi_temporal_mean": {
+      "feature_name": "s1_rvi_temporal_mean",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal mean of Sentinel-1 RVI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence mean from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_rvi_temporal_std": {
+      "feature_name": "s1_rvi_temporal_std",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal std of Sentinel-1 RVI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence std from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_scene_count_45d": {
+      "feature_name": "s1_scene_count_45d",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Count of same-orbit valid S1 acquisitions in 45d lookback (0 when unavailable)",
+      "units": "count",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; Count of valid same-orbit scenes",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": true,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vh_db_mean": {
+      "feature_name": "s1_vh_db_mean",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Latest Sentinel-1 VH backscatter in decibels",
+      "units": "dB",
+      "temporal_window": "latest scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; 10*log10(VH_linear)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vh_db_std_45d": {
+      "feature_name": "s1_vh_db_std_45d",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "45-day same-orbit standard deviation of VH backscatter",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; GEE temporal stdDev of linear->dB stack",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vh_temporal_max_db": {
+      "feature_name": "s1_vh_temporal_max_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal max of Sentinel-1 VH across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence max from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vh_temporal_mean_db": {
+      "feature_name": "s1_vh_temporal_mean_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal mean of Sentinel-1 VH across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence mean from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vh_temporal_median_db": {
+      "feature_name": "s1_vh_temporal_median_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal median of Sentinel-1 VH across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence median from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vh_temporal_min_db": {
+      "feature_name": "s1_vh_temporal_min_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal min of Sentinel-1 VH across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence min from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vh_temporal_std_db": {
+      "feature_name": "s1_vh_temporal_std_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal std of Sentinel-1 VH across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence std from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vh_vv_ratio_linear": {
+      "feature_name": "s1_vh_vv_ratio_linear",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Linear VH/VV depolarization power ratio",
+      "units": "dimensionless ratio",
+      "temporal_window": "latest scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; VH_lin / VV_lin",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vv_db_mean": {
+      "feature_name": "s1_vv_db_mean",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Latest Sentinel-1 VV backscatter in decibels",
+      "units": "dB",
+      "temporal_window": "latest scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; 10*log10(VV_linear)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vv_db_std_45d": {
+      "feature_name": "s1_vv_db_std_45d",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "45-day same-orbit standard deviation of VV backscatter",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; GEE temporal stdDev of linear->dB stack",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vv_temporal_max_db": {
+      "feature_name": "s1_vv_temporal_max_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal max of Sentinel-1 VV across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence max from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vv_temporal_mean_db": {
+      "feature_name": "s1_vv_temporal_mean_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal mean of Sentinel-1 VV across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence mean from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vv_temporal_median_db": {
+      "feature_name": "s1_vv_temporal_median_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal median of Sentinel-1 VV across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence median from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vv_temporal_min_db": {
+      "feature_name": "s1_vv_temporal_min_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal min of Sentinel-1 VV across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence min from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vv_temporal_std_db": {
+      "feature_name": "s1_vv_temporal_std_db",
+      "modality": "sentinel1",
+      "sub_group": "sar_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Temporal std of Sentinel-1 VV across pre-sampling sequence",
+      "units": "dB",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence std from s1_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s1_vv_vh_ratio_linear": {
+      "feature_name": "s1_vv_vh_ratio_linear",
+      "modality": "sentinel1",
+      "sub_group": "sar_scene_or_45d",
+      "source_dataset": "Google Earth Engine COPERNICUS/S1_GRD_FLOAT (sigma0 linear power -> dB)",
+      "physical_meaning": "Linear VV/VH polarization power ratio",
+      "units": "dimensionless ratio",
+      "temporal_window": "latest scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S1_GRD_FLOAT sigma0 linear power, dominant orbit+relative_orbit filtered, 20m point buffer; VV_lin / VH_lin",
+      "modality_dependencies": [
+        "sentinel1"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s1_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b11_swir1": {
+      "feature_name": "s2_b11_swir1",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "SWIR-1 (B11, 1610 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b12_swir2": {
+      "feature_name": "s2_b12_swir2",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "SWIR-2 (B12, 2190 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b2_blue": {
+      "feature_name": "s2_b2_blue",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Blue (B2, 490 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b3_green": {
+      "feature_name": "s2_b3_green",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Green (B3, 560 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b4_red": {
+      "feature_name": "s2_b4_red",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Red (B4, 665 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b5_re1": {
+      "feature_name": "s2_b5_re1",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Red-Edge 1 (B5, 705 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b6_re2": {
+      "feature_name": "s2_b6_re2",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Red-Edge 2 (B6, 740 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b7_re3": {
+      "feature_name": "s2_b7_re3",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Red-Edge 3 (B7, 783 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b8_nir": {
+      "feature_name": "s2_b8_nir",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "NIR (B8, 842 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_b8a_nir_narrow": {
+      "feature_name": "s2_b8a_nir_narrow",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Narrow NIR (B8A, 865 nm) surface reflectance",
+      "units": "reflectance",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_bsi": {
+      "feature_name": "s2_bsi",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Bare Soil Index ((B11+B4)-(B8+B2))/((B11+B4)+(B8+B2))",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_bsi_mean_45d": {
+      "feature_name": "s2_bsi_mean_45d",
+      "modality": "sentinel2",
+      "sub_group": "s2_45d_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "45-day S2 summary (BSI_MEAN) across clear pre-sampling scenes",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_bsi_temporal_mean": {
+      "feature_name": "s2_bsi_temporal_mean",
+      "modality": "sentinel2",
+      "sub_group": "s2_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Temporal mean of Sentinel-2 BSI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence mean from s2_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ci_rededge": {
+      "feature_name": "s2_ci_rededge",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Red-Edge Chlorophyll Index (B8A/B5 - 1)",
+      "units": "dimensionless [-1, 20]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_clear_scene_count_45d": {
+      "feature_name": "s2_clear_scene_count_45d",
+      "modality": "sentinel2",
+      "sub_group": "s2_45d_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Count of clear S2 scenes within 45d window (0 when unavailable)",
+      "units": "count",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": true,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_days_before_ref": {
+      "feature_name": "s2_days_before_ref",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Days elapsed between latest valid S2 scene and sampling date",
+      "units": "days",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_evi": {
+      "feature_name": "s2_evi",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Enhanced Vegetation Index (B8, B4, B2)",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndmi": {
+      "feature_name": "s2_ndmi",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Normalized Difference Moisture Index (B8, B11)",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndmi_mean_45d": {
+      "feature_name": "s2_ndmi_mean_45d",
+      "modality": "sentinel2",
+      "sub_group": "s2_45d_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "45-day S2 summary (NDMI_MEAN) across clear pre-sampling scenes",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndmi_temporal_mean": {
+      "feature_name": "s2_ndmi_temporal_mean",
+      "modality": "sentinel2",
+      "sub_group": "s2_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Temporal mean of Sentinel-2 NDMI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence mean from s2_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndre1": {
+      "feature_name": "s2_ndre1",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Normalized Difference Red-Edge Index 1 (B8A, B5)",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndre2": {
+      "feature_name": "s2_ndre2",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Normalized Difference Red-Edge Index 2 (B8A, B6)",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndvi": {
+      "feature_name": "s2_ndvi",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Normalized Difference Vegetation Index (B8, B4)",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndvi_mean_45d": {
+      "feature_name": "s2_ndvi_mean_45d",
+      "modality": "sentinel2",
+      "sub_group": "s2_45d_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "45-day S2 summary (NDVI_MEAN) across clear pre-sampling scenes",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndvi_std_45d": {
+      "feature_name": "s2_ndvi_std_45d",
+      "modality": "sentinel2",
+      "sub_group": "s2_45d_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "45-day S2 summary (NDVI_STD) across clear pre-sampling scenes",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndvi_temporal_max": {
+      "feature_name": "s2_ndvi_temporal_max",
+      "modality": "sentinel2",
+      "sub_group": "s2_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Temporal max of Sentinel-2 NDVI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence max from s2_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndvi_temporal_mean": {
+      "feature_name": "s2_ndvi_temporal_mean",
+      "modality": "sentinel2",
+      "sub_group": "s2_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Temporal mean of Sentinel-2 NDVI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence mean from s2_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndvi_temporal_median": {
+      "feature_name": "s2_ndvi_temporal_median",
+      "modality": "sentinel2",
+      "sub_group": "s2_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Temporal median of Sentinel-2 NDVI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence median from s2_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndvi_temporal_min": {
+      "feature_name": "s2_ndvi_temporal_min",
+      "modality": "sentinel2",
+      "sub_group": "s2_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Temporal min of Sentinel-2 NDVI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence min from s2_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndvi_temporal_std": {
+      "feature_name": "s2_ndvi_temporal_std",
+      "modality": "sentinel2",
+      "sub_group": "s2_sequence_summary",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Temporal std of Sentinel-2 NDVI across pre-sampling sequence",
+      "units": "dimensionless",
+      "temporal_window": "45 days pre-sample (<= sampling_date)",
+      "engineering_method": "Deterministic sequence std from s2_temporal_seq_json (feature_fusion.py)",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_ndwi": {
+      "feature_name": "s2_ndwi",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "McFeeters Normalized Difference Water Index (B3, B8)",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_savi": {
+      "feature_name": "s2_savi",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Soil-Adjusted Vegetation Index (L=0.5, B8, B4)",
+      "units": "dimensionless [-1.5, 1.5]",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "s2_valid_pixel_pct": {
+      "feature_name": "s2_valid_pixel_pct",
+      "modality": "sentinel2",
+      "sub_group": "s2_latest_scene",
+      "source_dataset": "Google Earth Engine COPERNICUS/S2_SR_HARMONIZED (SCL cloud-masked)",
+      "physical_meaning": "Share of cloud/shadow-free SCL valid pixels in 20m buffer",
+      "units": "percent",
+      "temporal_window": "latest clear scene within 45d",
+      "engineering_method": "GEE COPERNICUS/S2_SR_HARMONIZED, 0.0001 reflectance scale, SCL cloud-masked, 20m buffer",
+      "modality_dependencies": [
+        "sentinel2"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "RF: train-fold median imputation + binary missingness indicator; XGBoost: native NaN branch (s2_clear_scene_count_45d=0 when missing)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_aspect_deg": {
+      "feature_name": "ter_aspect_deg",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Compass aspect orientation (0/360 N, 90 E, 180 S, 270 W)",
+      "units": "degrees",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "Horn 3x3 aspect",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_eastness": {
+      "feature_name": "ter_eastness",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Circular sine transformation of aspect (sin(aspect))",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "sin(radians(aspect))",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_elevation_m": {
+      "feature_name": "ter_elevation_m",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Copernicus DEM GLO-30 surface elevation above EGM2008 datum",
+      "units": "m",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "Horn/DEM value",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_landform_class": {
+      "feature_name": "ter_landform_class",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Categorical geomorphological landform classification (5 classes)",
+      "units": "category",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "Slope/TPI/TRI threshold classification (trained OHE)",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (categorical (OneHotEncoder handle_unknown='ignore'))",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_northness": {
+      "feature_name": "ter_northness",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Circular cosine transformation of aspect (cos(aspect))",
+      "units": "dimensionless [-1, 1]",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "cos(radians(aspect))",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_profile_curvature": {
+      "feature_name": "ter_profile_curvature",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Downslope profile curvature proxy across local DEM",
+      "units": "1/m",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "Second derivative along slope line",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_slope_deg": {
+      "feature_name": "ter_slope_deg",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Terrain slope angle derived from 30 m projected DEM",
+      "units": "degrees",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "Horn 3x3 gradient on projected DEM",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_tpi_150m": {
+      "feature_name": "ter_tpi_150m",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Weiss (2001) Topographic Position Index at 150 m radius",
+      "units": "m",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "Center elevation minus 150 m annulus mean",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_tri_m": {
+      "feature_name": "ter_tri_m",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Riley et al. (1999) Terrain Ruggedness Index",
+      "units": "m",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "RMS elevation difference across 3x3 window",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "ter_twi_mean": {
+      "feature_name": "ter_twi_mean",
+      "modality": "terrain",
+      "sub_group": "static_terrain",
+      "source_dataset": "Google Earth Engine COPERNICUS/DEM/GLO30_2024_1 + MERIT/Hydro/v1_0_1",
+      "physical_meaning": "Topographic Wetness Index ln(a / tan(beta)) (hydrological proxy, NOT measured soil drainage)",
+      "units": "dimensionless",
+      "temporal_window": "static (~2011-2015 TanDEM-X epoch / MERIT Hydro)",
+      "engineering_method": "MERIT Hydro / DEM flow accumulation + slope",
+      "modality_dependencies": [
+        "terrain"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused cohort; ter_landform_class OHE with handle_unknown='ignore' (continuous float)",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_14d_et0_sum_mm": {
+      "feature_name": "wx_14d_et0_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_14d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 14d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "14d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_14d_precip_sum_mm": {
+      "feature_name": "wx_14d_precip_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_14d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 14d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "14d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_14d_temp_mean_c": {
+      "feature_name": "wx_14d_temp_mean_c",
+      "modality": "weather",
+      "sub_group": "weather_14d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 14d mean soil/air temperature",
+      "units": "degrees Celsius",
+      "temporal_window": "14d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_et0_sum_mm": {
+      "feature_name": "wx_30d_et0_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_gdd_sum_c_days": {
+      "feature_name": "wx_30d_gdd_sum_c_days",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d cumulative Growing Degree Days (base 10 C)",
+      "units": "Celsius-days",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_precip_sum_mm": {
+      "feature_name": "wx_30d_precip_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_rh_mean_pct": {
+      "feature_name": "wx_30d_rh_mean_pct",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d mean 2m relative humidity",
+      "units": "percent",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_soil_moisture_0_7cm": {
+      "feature_name": "wx_30d_soil_moisture_0_7cm",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d modeled volumetric soil moisture proxy (0-7 cm, NOT lab measurement)",
+      "units": "m3/m3",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_soil_temp_0_7cm_c": {
+      "feature_name": "wx_30d_soil_temp_0_7cm_c",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d mean soil/air temperature",
+      "units": "degrees Celsius",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_solar_rad_mean_mj_m2": {
+      "feature_name": "wx_30d_solar_rad_mean_mj_m2",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d mean daily downward shortwave solar radiation",
+      "units": "MJ/m2/day",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_temp_mean_c": {
+      "feature_name": "wx_30d_temp_mean_c",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d mean soil/air temperature",
+      "units": "degrees Celsius",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_vpd_mean_kpa": {
+      "feature_name": "wx_30d_vpd_mean_kpa",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d mean Vapor Pressure Deficit via Tetens equation",
+      "units": "kPa",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_water_balance_mm": {
+      "feature_name": "wx_30d_water_balance_mm",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_30d_wind_max_mean_kmh": {
+      "feature_name": "wx_30d_wind_max_mean_kmh",
+      "modality": "weather",
+      "sub_group": "weather_30d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 30d mean daily maximum 10m wind speed",
+      "units": "km/h",
+      "temporal_window": "30d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_60d_et0_sum_mm": {
+      "feature_name": "wx_60d_et0_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_60d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 60d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "60d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_60d_precip_sum_mm": {
+      "feature_name": "wx_60d_precip_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_60d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 60d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "60d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_60d_temp_mean_c": {
+      "feature_name": "wx_60d_temp_mean_c",
+      "modality": "weather",
+      "sub_group": "weather_60d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 60d mean soil/air temperature",
+      "units": "degrees Celsius",
+      "temporal_window": "60d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_60d_water_balance_mm": {
+      "feature_name": "wx_60d_water_balance_mm",
+      "modality": "weather",
+      "sub_group": "weather_60d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 60d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "60d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_7d_precip_sum_mm": {
+      "feature_name": "wx_7d_precip_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_7d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 7d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "7d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_7d_temp_mean_c": {
+      "feature_name": "wx_7d_temp_mean_c",
+      "modality": "weather",
+      "sub_group": "weather_7d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 7d mean soil/air temperature",
+      "units": "degrees Celsius",
+      "temporal_window": "7d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_90d_et0_sum_mm": {
+      "feature_name": "wx_90d_et0_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 90d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "90d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_90d_gdd_sum_c_days": {
+      "feature_name": "wx_90d_gdd_sum_c_days",
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 90d cumulative Growing Degree Days (base 10 C)",
+      "units": "Celsius-days",
+      "temporal_window": "90d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_90d_heat_days_gt35c": {
+      "feature_name": "wx_90d_heat_days_gt35c",
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 90d count of hot days exceeding Tmax > 35 C",
+      "units": "days",
+      "temporal_window": "90d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_90d_precip_sum_mm": {
+      "feature_name": "wx_90d_precip_sum_mm",
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 90d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "90d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_90d_soil_moisture_28_100cm": {
+      "feature_name": "wx_90d_soil_moisture_28_100cm",
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 90d modeled volumetric soil moisture proxy (28-100 cm, NOT lab measurement)",
+      "units": "m3/m3",
+      "temporal_window": "90d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_90d_soil_moisture_7_28cm": {
+      "feature_name": "wx_90d_soil_moisture_7_28cm",
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 90d modeled volumetric soil moisture proxy (7-28 cm, NOT lab measurement)",
+      "units": "m3/m3",
+      "temporal_window": "90d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_90d_temp_mean_c": {
+      "feature_name": "wx_90d_temp_mean_c",
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 90d mean soil/air temperature",
+      "units": "degrees Celsius",
+      "temporal_window": "90d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_90d_water_balance_mm": {
+      "feature_name": "wx_90d_water_balance_mm",
+      "modality": "weather",
+      "sub_group": "weather_90d",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "ERA5-Land 90d cumulative precipitation / ET0 / P-ET0 water balance",
+      "units": "mm",
+      "temporal_window": "90d pre-sample (<= sampling_date)",
+      "engineering_method": "Daily ERA5-Land reanalysis aggregated strictly on or before sampling_date (0 forecasts)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_et0_30d_minus_90d_mm": {
+      "feature_name": "wx_et0_30d_minus_90d_mm",
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "Medium-minus-seasonal FAO-56 ET0 contrast (30d sum minus 90d sum)",
+      "units": "mm",
+      "temporal_window": "30d vs 90d trailing windows (<= sampling_date)",
+      "engineering_method": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_precip_30d_minus_90d_mm": {
+      "feature_name": "wx_precip_30d_minus_90d_mm",
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "Medium-minus-seasonal precipitation contrast (30d sum minus 90d sum)",
+      "units": "mm",
+      "temporal_window": "30d vs 90d trailing windows (<= sampling_date)",
+      "engineering_method": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_precip_7d_minus_30d_mm": {
+      "feature_name": "wx_precip_7d_minus_30d_mm",
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "Short-minus-medium precipitation contrast (7d sum minus 30d sum)",
+      "units": "mm",
+      "temporal_window": "7d vs 30d trailing windows (<= sampling_date)",
+      "engineering_method": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_temp_30d_minus_90d_c": {
+      "feature_name": "wx_temp_30d_minus_90d_c",
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "Medium-minus-seasonal air temperature shift (30d mean minus 90d mean)",
+      "units": "degrees Celsius",
+      "temporal_window": "30d vs 90d trailing windows (<= sampling_date)",
+      "engineering_method": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_temp_7d_minus_30d_c": {
+      "feature_name": "wx_temp_7d_minus_30d_c",
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "Short-minus-medium air temperature anomaly (7d mean minus 30d mean)",
+      "units": "degrees Celsius",
+      "temporal_window": "7d vs 30d trailing windows (<= sampling_date)",
+      "engineering_method": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    },
+    "wx_water_balance_30d_minus_90d_mm": {
+      "feature_name": "wx_water_balance_30d_minus_90d_mm",
+      "modality": "weather",
+      "sub_group": "weather_temporal_delta",
+      "source_dataset": "Google Earth Engine ECMWF/ERA5_LAND/DAILY_AGGR",
+      "physical_meaning": "Medium-minus-seasonal water balance shift (30d minus 90d P-ET0)",
+      "units": "mm",
+      "temporal_window": "30d vs 90d trailing windows (<= sampling_date)",
+      "engineering_method": "Within-weather deterministic difference (engineer_weather_differences in feature_fusion.py)",
+      "modality_dependencies": [
+        "weather"
+      ],
+      "is_observation_count_indicator": false,
+      "has_cross_modality_dependency": false,
+      "missing_value_handling": "0% missing in 10,000-row fused dev/test cohort; RF median imputer fitted on train fold as safeguard",
+      "target_eligibility": [
+        "ph_clean",
+        "oc_pct_clean"
+      ]
+    }
+  }
+}

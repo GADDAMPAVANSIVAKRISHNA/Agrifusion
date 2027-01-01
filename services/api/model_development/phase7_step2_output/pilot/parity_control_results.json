@@ -1,0 +1,112 @@
+{
+  "n_controls": 10,
+  "elapsed_seconds": 22.85,
+  "predictors_checked": 126,
+  "predictors_within_tolerance": 126,
+  "divergent_columns": [],
+  "top_max_diffs": [
+    {
+      "column": "ls_blue_mean",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_bsi_mean",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_clear_scene_count_60d",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_days_before_ref",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_evi_mean",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_green_mean",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_lst_c_usable",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_lst_observation_count",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_lst_temporal_max_c",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_lst_temporal_mean_c",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_lst_temporal_median_c",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_lst_temporal_min_c",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_lst_temporal_std_c",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_ndmi_mean",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    },
+    {
+      "column": "ls_ndvi_mean",
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0,
+      "within_tol": true
+    }
+  ],
+  "completeness_match": true,
+  "control_sample_uids": [
+    "shc_slusi_gps:10_188_shc_2023-24.1398",
+    "shc_slusi_gps:11_225_shc_2023-24.1081",
+    "shc_slusi_gps:12_229_shc_2023-24.11",
+    "shc_slusi_gps:13_244_shc_2023-24.111",
+    "shc_slusi_gps:15_261_shc_2023-24.101",
+    "shc_slusi_gps:16_269_shc_2023-24.1018",
+    "shc_slusi_gps:17_273_shc_2023-24.107",
+    "shc_slusi_gps:18_280_shc_2023-24.12318",
+    "shc_slusi_gps:19_303_shc_2023-24.11035",
+    "shc_slusi_gps:1_10_shc_2023-24.1180"
+  ]
+}

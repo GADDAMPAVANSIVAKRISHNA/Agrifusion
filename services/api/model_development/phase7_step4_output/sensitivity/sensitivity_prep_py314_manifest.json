@@ -1,0 +1,161 @@
+{
+  "strict_shifted90_wx_pre_day0_sat": {
+    "S6_D01_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S6_D01_oc_pct_clean.npz",
+      "sha256": "69fae0cf70ef2a3f6db665b941d842a4d3db9aabac2b9cac6a511e674a47b405",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": []
+    },
+    "S7_M03": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S7_M03.npz",
+      "sha256": "0fc7a61d58e5571dc069bd71de43dd7a1b549c49ebbb43880082dacc3d50df08",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    },
+    "S6_D01_ph_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S6_D01_ph_clean.npz",
+      "sha256": "69fae0cf70ef2a3f6db665b941d842a4d3db9aabac2b9cac6a511e674a47b405",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": []
+    },
+    "S7_M05": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S7_M05.npz",
+      "sha256": "0fc7a61d58e5571dc069bd71de43dd7a1b549c49ebbb43880082dacc3d50df08",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    },
+    "S6_D05_moddrop15_ph_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_shifted90_wx_pre_day0_sat__S6_D05_moddrop15_ph_clean.npz",
+      "sha256": "0fc7a61d58e5571dc069bd71de43dd7a1b549c49ebbb43880082dacc3d50df08",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    }
+  },
+  "strict_truncated89_wx_pre_day0_sat": {
+    "S6_D01_oc_pct_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S6_D01_oc_pct_clean.npz",
+      "sha256": "0b700962381d3bc852a0e49bb453c0945859e46d18fcaeea222df50d5a866158",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": []
+    },
+    "S7_M03": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S7_M03.npz",
+      "sha256": "194b9e2daeccfca367f58eb9f39d82ca2c1e091cd7094c971c92854f59b862d5",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    },
+    "S6_D01_ph_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S6_D01_ph_clean.npz",
+      "sha256": "0b700962381d3bc852a0e49bb453c0945859e46d18fcaeea222df50d5a866158",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": []
+    },
+    "S7_M05": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S7_M05.npz",
+      "sha256": "194b9e2daeccfca367f58eb9f39d82ca2c1e091cd7094c971c92854f59b862d5",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    },
+    "S6_D05_moddrop15_ph_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/strict_truncated89_wx_pre_day0_sat__S6_D05_moddrop15_ph_clean.npz",
+      "sha256": "194b9e2daeccfca367f58eb9f39d82ca2c1e091cd7094c971c92854f59b862d5",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    }
+  },
+  "sat_only_day0_excluded_inclusive_wx": {
+    "S7_M03": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/sat_only_day0_excluded_inclusive_wx__S7_M03.npz",
+      "sha256": "deb224c40eec8a800d9e671d2f6dc983c37096d19bb7f97b001992bc3129e857",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    },
+    "S7_M05": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/sat_only_day0_excluded_inclusive_wx__S7_M05.npz",
+      "sha256": "deb224c40eec8a800d9e671d2f6dc983c37096d19bb7f97b001992bc3129e857",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    },
+    "S6_D05_moddrop15_ph_clean": {
+      "path": "services/api/model_development/phase7_step4_output/sensitivity/prepared_inputs/sat_only_day0_excluded_inclusive_wx__S6_D05_moddrop15_ph_clean.npz",
+      "sha256": "deb224c40eec8a800d9e671d2f6dc983c37096d19bb7f97b001992bc3129e857",
+      "static_shape": [
+        948,
+        48
+      ],
+      "seq_sensors": [
+        "s1",
+        "s2",
+        "ls"
+      ]
+    }
+  }
+}

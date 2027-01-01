@@ -1,0 +1,32 @@
+{
+  "folds": {
+    "0": {
+      "blocks": 137,
+      "records": 1400
+    },
+    "1": {
+      "blocks": 138,
+      "records": 1400
+    },
+    "2": {
+      "blocks": 138,
+      "records": 1400
+    },
+    "3": {
+      "blocks": 138,
+      "records": 1400
+    },
+    "4": {
+      "blocks": 139,
+      "records": 1400
+    }
+  },
+  "group_column": "spatial_block_50km_id",
+  "heldout_validation_and_test_not_used": true,
+  "n_splits": 5,
+  "partition": "train split only",
+  "preprocessing": "fit independently inside every fold training partition",
+  "secondary_group_column": "location_group_id",
+  "seed": 42,
+  "version": "1.0.0"
+}

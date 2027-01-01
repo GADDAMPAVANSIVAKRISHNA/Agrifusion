@@ -1,0 +1,40 @@
+{
+  "mapping_version": "8.7.0-v1",
+  "disclaimer": "Experimental AI estimate — not a substitute for laboratory soil testing.",
+  "calibrated_confidence_pct_displayed": false,
+  "calibrated_prediction_intervals_displayed": false,
+  "gate_10_status": "BLOCKED",
+  "gate_15_status": "BLOCKED",
+  "tiers": {
+    "EXPERIMENTAL_ELIGIBLE": {
+      "label": "Experimental Eligible",
+      "tone": "success",
+      "shows_numeric_value": true,
+      "user_explanation": "Input requirements and baseline checks passed for offline experimental review. Not a laboratory measurement or calibrated confidence."
+    },
+    "EXPERIMENTAL_CAUTION": {
+      "label": "Experimental Caution",
+      "tone": "warning",
+      "shows_numeric_value": true,
+      "user_explanation": "One or more provisional warning flags (e.g., OOD, sparse sequence, or spatial clearance limit) were triggered. Treat estimate with extra caution."
+    },
+    "EXPERIMENTAL_LOW_RELIABILITY": {
+      "label": "Low Reliability",
+      "tone": "danger",
+      "shows_numeric_value": true,
+      "user_explanation": "Multiple severe reliability warnings occurred (e.g., extreme covariate shift, unsuitable spatial support, or future observation flag)."
+    },
+    "WITHHELD_UNRELIABLE": {
+      "label": "Withheld (Unreliable)",
+      "tone": "danger",
+      "shows_numeric_value": false,
+      "user_explanation": "Numeric output suppressed by backend safety policy due to missing required data, excessive missingness, invalid input, or physically implausible output."
+    },
+    "RESEARCH_ONLY_SUPPRESSED": {
+      "label": "Research-Only (Suppressed)",
+      "tone": "muted",
+      "shows_numeric_value": false,
+      "user_explanation": "Tier-3 research comparison model (e.g., Ridge or RF OC baseline). Numeric predictions are intentionally suppressed in the user interface."
+    }
+  }
+}

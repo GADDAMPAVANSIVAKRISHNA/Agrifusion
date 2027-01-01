@@ -1,0 +1,66 @@
+{
+  "assignment": "whole-block seeded greedy record/state balance with deterministic swaps",
+  "block_evaluation": {
+    "100": {
+      "test": {
+        "blocks": 71,
+        "records": 1500
+      },
+      "train": {
+        "blocks": 202,
+        "records": 7000
+      },
+      "validation": {
+        "blocks": 72,
+        "records": 1500
+      }
+    },
+    "25": {
+      "test": {
+        "blocks": 809,
+        "records": 1500
+      },
+      "train": {
+        "blocks": 1809,
+        "records": 7000
+      },
+      "validation": {
+        "blocks": 809,
+        "records": 1500
+      }
+    },
+    "50": {
+      "test": {
+        "blocks": 233,
+        "records": 1500
+      },
+      "train": {
+        "blocks": 690,
+        "records": 7000
+      },
+      "validation": {
+        "blocks": 233,
+        "records": 1500
+      }
+    }
+  },
+  "block_sizes_km": [
+    25,
+    50,
+    100
+  ],
+  "boundary_policy": {
+    "minimum_exclusion_buffer_km": 0.0,
+    "reason": "No record exclusions were applied in the primary partition. 50 km block isolation and all-neighbourhood distances are reported separately."
+  },
+  "no_row_random_split": true,
+  "primary_seed": 42,
+  "projected_crs": "EPSG:7755",
+  "ratios": {
+    "test": 0.15,
+    "train": 0.7,
+    "validation": 0.15
+  },
+  "selected_block_size_km": 50,
+  "version": "1.0.0"
+}

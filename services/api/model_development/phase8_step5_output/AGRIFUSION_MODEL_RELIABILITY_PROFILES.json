@@ -1,0 +1,108 @@
+{
+  "contract_version": "8.5.0-v1",
+  "model_count": 8,
+  "models": {
+    "S4_opt_xgboost_ph_clean": {
+      "tier": "tier_1_primary",
+      "runtime_id": "python311_tabular",
+      "targets": [
+        "ph_clean"
+      ],
+      "required_feature_count": 126,
+      "required_temporal_sequences": [],
+      "research_only": false,
+      "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED"
+    },
+    "S6_D01_oc_pct_clean": {
+      "tier": "tier_1_primary",
+      "runtime_id": "python314_torch",
+      "targets": [
+        "oc_pct_clean"
+      ],
+      "required_feature_count": 44,
+      "required_temporal_sequences": [],
+      "research_only": false,
+      "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED"
+    },
+    "S5_A10_random_forest_oc_pct_clean": {
+      "tier": "tier_3_research_comparison_only",
+      "runtime_id": "python311_tabular",
+      "targets": [
+        "oc_pct_clean"
+      ],
+      "required_feature_count": 44,
+      "required_temporal_sequences": [],
+      "research_only": true,
+      "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED"
+    },
+    "S7_M03": {
+      "tier": "tier_2_advanced_multimodal",
+      "runtime_id": "python314_torch",
+      "targets": [
+        "ph_clean",
+        "oc_pct_clean"
+      ],
+      "required_feature_count": 44,
+      "required_temporal_sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "research_only": false,
+      "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED"
+    },
+    "S6_D01_ph_clean": {
+      "tier": "tier_1_primary",
+      "runtime_id": "python314_torch",
+      "targets": [
+        "ph_clean"
+      ],
+      "required_feature_count": 44,
+      "required_temporal_sequences": [],
+      "research_only": false,
+      "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED"
+    },
+    "S1_ridge_oc_pct_clean": {
+      "tier": "tier_3_research_comparison_only",
+      "runtime_id": "python311_tabular",
+      "targets": [
+        "oc_pct_clean"
+      ],
+      "required_feature_count": 126,
+      "required_temporal_sequences": [],
+      "research_only": true,
+      "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED"
+    },
+    "S7_M05": {
+      "tier": "tier_2_advanced_multimodal",
+      "runtime_id": "python314_torch",
+      "targets": [
+        "ph_clean",
+        "oc_pct_clean"
+      ],
+      "required_feature_count": 44,
+      "required_temporal_sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "research_only": false,
+      "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED"
+    },
+    "S6_D05_moddrop15_ph_clean": {
+      "tier": "tier_2_advanced_multimodal",
+      "runtime_id": "python314_torch",
+      "targets": [
+        "ph_clean"
+      ],
+      "required_feature_count": 44,
+      "required_temporal_sequences": [
+        "s1",
+        "s2",
+        "ls"
+      ],
+      "research_only": false,
+      "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED"
+    }
+  }
+}

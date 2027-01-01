@@ -1,0 +1,173 @@
+{
+  "phase": "Phase 8 Step 1",
+  "scope": "read_only_deployment_readiness_audit_and_integration_planning",
+  "artifact_count": 33,
+  "total_bytes": 1811258,
+  "artifacts": [
+    {
+      "path": "AGRIFUSION_DISEASE_AND_NUTRIENT_FUTURE_ROADMAP.md",
+      "bytes": 973,
+      "sha256": "ac2d15d86091956d18333127059951002b707aa0342907e07a22a627e66b61db"
+    },
+    {
+      "path": "AGRIFUSION_EXISTING_APPLICATION_ARCHITECTURE.md",
+      "bytes": 2807,
+      "sha256": "3191445eeba2ed76e3c3cc6428d4e2f0fe22153e39e944aa643c309e22d54eac"
+    },
+    {
+      "path": "AGRIFUSION_EXISTING_APPLICATION_DATA_FLOW.md",
+      "bytes": 1933,
+      "sha256": "215321f802977b54b9840ac312973078f53f9a96346753aa157b77e3b3d3a1aa"
+    },
+    {
+      "path": "AGRIFUSION_LANDSAT_DEPLOYMENT_AUDIT.md",
+      "bytes": 826,
+      "sha256": "3aaaebe71d8880799a67e847399fc8a98aef7525bc66bb8513d5093062f5bf44"
+    },
+    {
+      "path": "AGRIFUSION_LIVE_126_FEATURE_COMPATIBILITY_MATRIX.csv",
+      "bytes": 141387,
+      "sha256": "64d2e7e757d531d98083f356d21cd61f00352a196d0604b0206b9f2acafd7d60"
+    },
+    {
+      "path": "AGRIFUSION_LIVE_44_STATIC_FEATURE_COMPATIBILITY_MATRIX.csv",
+      "bytes": 50586,
+      "sha256": "517dc6f54e00d70801ad9d574816451082e7a9811f49f7ac72ec355428feae6c"
+    },
+    {
+      "path": "AGRIFUSION_MODEL_SERVING_ARCHITECTURE_RECOMMENDATION.md",
+      "bytes": 1450,
+      "sha256": "d23813b9a8af3d7083026b0191488457cc5db6f4382fe7d79402996993d0da85"
+    },
+    {
+      "path": "AGRIFUSION_MODEL_SERVING_COMPATIBILITY_MATRIX.csv",
+      "bytes": 9294,
+      "sha256": "a7e0bfabed5f5c1953dfedc09fdc89fa9b90a7c57d335dd737736e91e88b00d3"
+    },
+    {
+      "path": "AGRIFUSION_ORIGINAL_OBJECTIVES_GAP_ANALYSIS.md",
+      "bytes": 2364,
+      "sha256": "6a9bdf51d1348d6549ed88c981f7c8f1cbe38ce13f05c62e54a5987241f09375"
+    },
+    {
+      "path": "AGRIFUSION_PHASE_8_DEPLOYMENT_GATES.csv",
+      "bytes": 6089,
+      "sha256": "7db5d1c020c31522efdb3bfd4dbf6e97a526325234b156cd31750f9bf3071b56"
+    },
+    {
+      "path": "AGRIFUSION_PHASE_8_DETAILED_IMPLEMENTATION_PLAN.md",
+      "bytes": 1382,
+      "sha256": "467640821070ace8160ac41503b83731867996190edb67cd2abd9b64482afa66"
+    },
+    {
+      "path": "AGRIFUSION_POINT_TO_POLYGON_VALIDATION_PLAN.md",
+      "bytes": 1988,
+      "sha256": "e362bb1213c50295658c2289f9f2c2d807fcb61f8a1f774d1c87db62387ca165"
+    },
+    {
+      "path": "AGRIFUSION_PREDICTION_UNCERTAINTY_READINESS.md",
+      "bytes": 1176,
+      "sha256": "3232ea066a23d0d093ed72f1f65e803f05ecd0a3f82e27c5a2ea2b824a4a89ab"
+    },
+    {
+      "path": "AGRIFUSION_PROPOSED_FRONTEND_INTEGRATION_PLAN.md",
+      "bytes": 1177,
+      "sha256": "a07dbf63ac164e40fc6b654bb71cbf603119c7b2930c56fa4eaaff428d7a42cc"
+    },
+    {
+      "path": "AGRIFUSION_PROPOSED_INFERENCE_API_CONTRACT.md",
+      "bytes": 1503,
+      "sha256": "b30c742c81f4e8bbc5a177ed81cf4004339f2ef59c8d58197c7790495072d79d"
+    },
+    {
+      "path": "AGRIFUSION_SENTINEL1_DEPLOYMENT_AUDIT.md",
+      "bytes": 1270,
+      "sha256": "e2cbe3d820b1b3d10fe0b777ec627222a46f24991a604ff1409a7ca98b98053d"
+    },
+    {
+      "path": "AGRIFUSION_SENTINEL2_DEPLOYMENT_AUDIT.md",
+      "bytes": 960,
+      "sha256": "85bc1a7fd63ca5684858501d48fbd02bdc9d137e3875b5570c74c1cef250897c"
+    },
+    {
+      "path": "AGRIFUSION_TEMPORAL_SEQUENCE_COMPATIBILITY_REPORT.md",
+      "bytes": 1134,
+      "sha256": "92d9b3aa62e49df58903fbe5bc006598800b76b182729cbd439bf417e70a9015"
+    },
+    {
+      "path": "AGRIFUSION_TERRAIN_DEPLOYMENT_AUDIT.md",
+      "bytes": 751,
+      "sha256": "f41be2f37f52a9e83c9d95514b22b423ae0368849e72f69c1ff4a061f4fb1c36"
+    },
+    {
+      "path": "AGRIFUSION_WEATHER_DEPLOYMENT_AUDIT.md",
+      "bytes": 1170,
+      "sha256": "e47eeac1a92a164b0a0e7e439c68053cfda924150804e26097deda01a41e8b88"
+    },
+    {
+      "path": "PHASE_8_STEP_1_DEPLOYMENT_READINESS_AUDIT.md",
+      "bytes": 8605,
+      "sha256": "1ec3fe2f61257d3739f5532e5646765f7bc159b34ba7ef003c1f04ba1b09d8eb"
+    },
+    {
+      "path": "PHASE_8_STEP_1_PROGRESS_HANDOVER.md",
+      "bytes": 7243,
+      "sha256": "f8f57536fb3194d39e026b595d0a9d89329e121c78dad0070eb91e2e4207d4b6"
+    },
+    {
+      "path": "diagrams/existing_01_application_architecture.png",
+      "bytes": 408183,
+      "sha256": "8674ab42e39c16454c593fea8094c57531676c7ed9c2454557d02f8108f11a8e"
+    },
+    {
+      "path": "diagrams/existing_01_application_architecture.svg",
+      "bytes": 229812,
+      "sha256": "2dadd5eebbfbde4acc44c62895cb1b1498f1a1ce8aa00c14244f758f6763a3cd"
+    },
+    {
+      "path": "diagrams/proposed_01_future_integration_architecture.png",
+      "bytes": 454931,
+      "sha256": "ffd6d265b24a27ce7c4e3549340251d3715da1626f8b4ee9dcd7e9b1bd4d84ca"
+    },
+    {
+      "path": "diagrams/proposed_01_future_integration_architecture.svg",
+      "bytes": 252906,
+      "sha256": "548f3473a0fe098ca8de9530c08ea401468de9a4816a52ee5f3d836252059400"
+    },
+    {
+      "path": "logs/compatibility_summary.json",
+      "bytes": 645,
+      "sha256": "23fa443c784d240e890475a772eb6128f54fc9feeab280f6b4b02d62ccfac67a"
+    },
+    {
+      "path": "logs/historical_checksum_audit.json",
+      "bytes": 1417,
+      "sha256": "45a5c1529edc7ac1e30f359a995a77f12172ea0d562a0c8c888cdf7a2f48acc4"
+    },
+    {
+      "path": "matrices/AGRIFUSION_LIVE_126_FEATURE_COMPATIBILITY_MATRIX.csv",
+      "bytes": 141387,
+      "sha256": "64d2e7e757d531d98083f356d21cd61f00352a196d0604b0206b9f2acafd7d60"
+    },
+    {
+      "path": "matrices/AGRIFUSION_LIVE_44_STATIC_FEATURE_COMPATIBILITY_MATRIX.csv",
+      "bytes": 50586,
+      "sha256": "517dc6f54e00d70801ad9d574816451082e7a9811f49f7ac72ec355428feae6c"
+    },
+    {
+      "path": "matrices/AGRIFUSION_MODEL_SERVING_COMPATIBILITY_MATRIX.csv",
+      "bytes": 9294,
+      "sha256": "a7e0bfabed5f5c1953dfedc09fdc89fa9b90a7c57d335dd737736e91e88b00d3"
+    },
+    {
+      "path": "matrices/AGRIFUSION_PHASE_8_DEPLOYMENT_GATES.csv",
+      "bytes": 6089,
+      "sha256": "7db5d1c020c31522efdb3bfd4dbf6e97a526325234b156cd31750f9bf3071b56"
+    },
+    {
+      "path": "tests/test_phase8_step1_audit.py",
+      "bytes": 9940,
+      "sha256": "a70b4efcf5d930fc0e4ff7e4c39a1b02549ab346c8715349c968b50d84deb068"
+    }
+  ]
+}

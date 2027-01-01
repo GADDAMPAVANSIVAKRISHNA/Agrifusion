@@ -1,0 +1,110 @@
+[
+  {
+    "model_id": "S4_opt_xgboost_ph_clean",
+    "target_name": "ph_clean",
+    "input_scenario": "primary_inclusive",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.8834842999931425,
+    "inference_batch_seconds": 0.006319300009636208,
+    "inference_per_record_us": 6.665928280206971,
+    "artifact_bytes": 8121554,
+    "reload_dev0_abs_diff": 0.0,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S4_opt_xgboost_ph_clean__primary_inclusive.parquet"
+  },
+  {
+    "model_id": "S4_opt_xgboost_ph_clean",
+    "target_name": "ph_clean",
+    "input_scenario": "strict_shifted90_wx_pre_day0_sat",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.8834842999931425,
+    "inference_batch_seconds": 0.009613599992007948,
+    "inference_per_record_us": 10.14092826161176,
+    "artifact_bytes": 8121554,
+    "reload_dev0_abs_diff": 0.0,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S4_opt_xgboost_ph_clean__strict_shifted90_wx_pre_day0_sat.parquet"
+  },
+  {
+    "model_id": "S4_opt_xgboost_ph_clean",
+    "target_name": "ph_clean",
+    "input_scenario": "strict_truncated89_wx_pre_day0_sat",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.8834842999931425,
+    "inference_batch_seconds": 0.011626600011368282,
+    "inference_per_record_us": 12.26434600355304,
+    "artifact_bytes": 8121554,
+    "reload_dev0_abs_diff": 0.0,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S4_opt_xgboost_ph_clean__strict_truncated89_wx_pre_day0_sat.parquet"
+  },
+  {
+    "model_id": "S5_A10_random_forest_oc_pct_clean",
+    "target_name": "oc_pct_clean",
+    "input_scenario": "primary_inclusive",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.2509198000043398,
+    "inference_batch_seconds": 0.07261149999976624,
+    "inference_per_record_us": 76.59440928245384,
+    "artifact_bytes": 761057,
+    "reload_dev0_abs_diff": 0.0,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S5_A10_random_forest_oc_pct_clean__primary_inclusive.parquet"
+  },
+  {
+    "model_id": "S5_A10_random_forest_oc_pct_clean",
+    "target_name": "oc_pct_clean",
+    "input_scenario": "strict_shifted90_wx_pre_day0_sat",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.2509198000043398,
+    "inference_batch_seconds": 0.06240609999804292,
+    "inference_per_record_us": 65.82921940721828,
+    "artifact_bytes": 761057,
+    "reload_dev0_abs_diff": 0.0,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S5_A10_random_forest_oc_pct_clean__strict_shifted90_wx_pre_day0_sat.parquet"
+  },
+  {
+    "model_id": "S5_A10_random_forest_oc_pct_clean",
+    "target_name": "oc_pct_clean",
+    "input_scenario": "strict_truncated89_wx_pre_day0_sat",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.2509198000043398,
+    "inference_batch_seconds": 0.061833300002035685,
+    "inference_per_record_us": 65.22500000214735,
+    "artifact_bytes": 761057,
+    "reload_dev0_abs_diff": 0.0,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S5_A10_random_forest_oc_pct_clean__strict_truncated89_wx_pre_day0_sat.parquet"
+  },
+  {
+    "model_id": "S1_ridge_oc_pct_clean",
+    "target_name": "oc_pct_clean",
+    "input_scenario": "primary_inclusive",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.057673600007547066,
+    "inference_batch_seconds": 0.0012703000102192163,
+    "inference_per_record_us": 1.3399789137333507,
+    "artifact_bytes": 19960,
+    "reload_dev0_abs_diff": 3.987547281258941e-08,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S1_ridge_oc_pct_clean__primary_inclusive.parquet"
+  },
+  {
+    "model_id": "S1_ridge_oc_pct_clean",
+    "target_name": "oc_pct_clean",
+    "input_scenario": "strict_shifted90_wx_pre_day0_sat",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.057673600007547066,
+    "inference_batch_seconds": 0.0012806000013370067,
+    "inference_per_record_us": 1.3508438832668848,
+    "artifact_bytes": 19960,
+    "reload_dev0_abs_diff": 3.987547281258941e-08,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S1_ridge_oc_pct_clean__strict_shifted90_wx_pre_day0_sat.parquet"
+  },
+  {
+    "model_id": "S1_ridge_oc_pct_clean",
+    "target_name": "oc_pct_clean",
+    "input_scenario": "strict_truncated89_wx_pre_day0_sat",
+    "runtime_env": "python311_tabular",
+    "load_seconds": 0.057673600007547066,
+    "inference_batch_seconds": 0.0012362999987090006,
+    "inference_per_record_us": 1.3041139226888192,
+    "artifact_bytes": 19960,
+    "reload_dev0_abs_diff": 3.987547281258941e-08,
+    "checkpoint_path": "services/api/model_development/phase7_step4_output/checkpoints/pred_S1_ridge_oc_pct_clean__strict_truncated89_wx_pre_day0_sat.parquet"
+  }
+]

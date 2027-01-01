@@ -1,0 +1,21 @@
+{
+  "elapsed_seconds": 12.58,
+  "pilot_16_seconds": 34.3,
+  "initial_run_all_seconds": 407.5,
+  "resume_assembly_seconds": 12.58,
+  "cumulative_confirmatory_seconds": 454.38,
+  "parity_10_seconds": 22.85,
+  "sat_cache_hits": 948,
+  "sat_pending_attempted": 0,
+  "sat_rpc_calls_total": 64,
+  "sat_rpc_errors": 0,
+  "era5_total_cells": 124,
+  "era5_cached_cells": 122,
+  "era5_pending_span_requests": 2,
+  "era5_rpc_calls_total": 15,
+  "total_confirmatory_gee_rpcs": 79,
+  "parity_control_gee_rpcs": 2,
+  "era5_req_errors": 0,
+  "era5_ocean_masked_spans": 2,
+  "rpc_failed_uids": []
+}

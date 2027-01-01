@@ -1,0 +1,70 @@
+{
+  "categorical": {
+    "ter_landform_class": {
+      "fit_scope": "training only",
+      "method": "one_hot",
+      "unknown_category": "ignore"
+    }
+  },
+  "constant_features": {
+    "fit_scope": "training only",
+    "method": "remove_training_zero_variance"
+  },
+  "cross_validation_fit_scope": "training rows within each CV fold only",
+  "feature_selection": {
+    "allowed": true,
+    "complete_dataset_fitting": false,
+    "method": "training-fold-only"
+  },
+  "fit_scope": "primary train split only",
+  "held_out_data_never_used": true,
+  "missing_values": {
+    "median_imputation": {
+      "enabled": true,
+      "fit_scope": "training only"
+    },
+    "missingness_indicators": {
+      "enabled": true
+    },
+    "preserve_null": true
+  },
+  "model_configs": {
+    "cnn_or_transformer_cnn": {
+      "ready": false,
+      "reason": "No genuine spatial image patches are available"
+    },
+    "random_forest": {
+      "imputation": true,
+      "missingness_indicators": true,
+      "scaling": "not required"
+    },
+    "temporal_transformer": {
+      "padding_mask": true,
+      "scaling": "training-only",
+      "sensor_availability_mask": true,
+      "time_offsets": true
+    },
+    "xgboost": {
+      "native_missing_support": true,
+      "optional_median_imputation": true,
+      "scaling": "not required"
+    }
+  },
+  "scaling": {
+    "robust": {
+      "enabled": true,
+      "fit_scope": "training only",
+      "use_for": "outlier-sensitive continuous features"
+    },
+    "standard": {
+      "enabled": true,
+      "fit_scope": "training only"
+    }
+  },
+  "seed": 42,
+  "target_transform": {
+    "method": "model-specific and training-target-only",
+    "no_test_statistics": true
+  },
+  "version": "1.0.0"
+}

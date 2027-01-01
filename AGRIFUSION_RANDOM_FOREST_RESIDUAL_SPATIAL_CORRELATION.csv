@@ -1,0 +1,3 @@
+target,algorithm,validation_records,k_nearest_residual_mean_correlation,method,interpretation
+ph_clean,random_forest,1500,0.45092142510917466,Pearson correlation with mean of up to 10 nearest validation residuals,Descriptive residual dependence not a formal Moran I statistic
+oc_pct_clean,random_forest,1500,0.46266925575015705,Pearson correlation with mean of up to 10 nearest validation residuals,Descriptive residual dependence not a formal Moran I statistic

@@ -1,0 +1,20 @@
+{
+  "schema_version": "6.6.0",
+  "execution_device": "cpu",
+  "torch_num_threads": 4,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0015,
+  "weight_decay": 0.0001,
+  "batch_size": 128,
+  "max_epochs": 60,
+  "early_stopping_patience": 10,
+  "grad_clip_norm": 1.0,
+  "loss": "HuberLoss(delta=1.0 on training-fold z-scored target)",
+  "lr_scheduler": "ReduceLROnPlateau(mode='min', factor=0.5, patience=4)",
+  "primary_metric": "mae",
+  "random_seed": 42,
+  "extra_stability_seeds": [101, 202],
+  "inner_early_stopping_policy": "Spatially disjoint inner sub-fold (cv_fold == (fold_id + 1) % 5, ~1,400 rows / ~138 blocks) used strictly for checkpoint selection; outer fold eval (cv_fold == fold_id) and external validation (1,500 rows) remain untouched.",
+  "full_dev_epoch_policy": "Median best_epoch across the 5 spatial CV folds (strictly training-only; >= 8 epochs) without touching external validation.",
+  "locked_test_set_untouched": true
+}

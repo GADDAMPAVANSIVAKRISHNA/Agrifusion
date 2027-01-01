@@ -8,16 +8,18 @@ from sqlalchemy import engine_from_config, pool
 # Ensure the project root is on sys.path so 'app' is importable
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+from app.core.config import to_sync_db_url  # noqa: E402
+
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Override URL from environment
-db_url = os.environ.get("DATABASE_URL_SYNC") or os.environ.get("DATABASE_URL", "")
-# Convert asyncpg URL to sync for Alembic
-if "+asyncpg" in db_url:
-    db_url = db_url.replace("+asyncpg", "")
+# Override URL from environment (SQLAlchemy 2.1 defaults postgresql:// to psycopg3,
+# while this service bundles psycopg2-binary).
+db_url = to_sync_db_url(
+    os.environ.get("DATABASE_URL_SYNC") or os.environ.get("DATABASE_URL", "")
+)
 config.set_main_option("sqlalchemy.url", db_url)
 
 from app.models.tables import Base  # noqa: E402

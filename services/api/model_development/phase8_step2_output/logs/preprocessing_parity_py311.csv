@@ -1,0 +1,4 @@
+model_id,tier,runtime,n_samples,static_shape,seq_shapes,dtype,static_passed,static_max_abs_diff,seq_passed,seq_max_abs_diff,nan_preserved_count,model_weights_loaded,checksums_verified_count
+S4_opt_xgboost_ph_clean,tier_1,python311_tabular,48,"[48, 130]",{},float32,True,0.0,True,0.0,59,False,1
+S5_A10_random_forest_oc_pct_clean,tier_3_research_comparison_only,python311_tabular,48,"[48, 48]",{},float32,True,0.0,True,0.0,0,False,1
+S1_ridge_oc_pct_clean,tier_3_research_comparison_only,python311_tabular,48,"[48, 208]",{},float64,True,0.0,True,0.0,0,False,1

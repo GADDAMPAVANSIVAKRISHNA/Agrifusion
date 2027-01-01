@@ -1,0 +1,16 @@
+{
+  "aligned_rows": 10000,
+  "future_sequence_items": 0,
+  "mismatched_rows": 0,
+  "primary_split_counts": {
+    "test": 1500,
+    "train": 7000,
+    "validation": 1500
+  },
+  "rows": 10000,
+  "sequence_source": "C:\\OpenFarm\\OpenFarm\\services\\api\\data\\features\\stage_10000_fusion_v1.0.0\\agrifusion_transformer_sequences_10000_v1.0.0.parquet",
+  "spatial_image_patches_available": 0,
+  "temporal_cutoff": "2024-06-06",
+  "version": "1.0.0",
+  "versioned_sequence_with_splits": "C:\\OpenFarm\\OpenFarm\\services\\api\\data\\features\\stage_10000_splits_v1.0.0\\agrifusion_sequences_with_splits_10000_v1.0.0.parquet"
+}

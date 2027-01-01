@@ -5,8 +5,31 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 from typing import Any
+from zoneinfo import available_timezones
 
-from pydantic import BaseModel, field_validator, Field as PydanticField
+from pydantic import BaseModel, field_validator, model_validator, Field as PydanticField
+
+
+_VALID_TIMEZONES = available_timezones()
+
+
+def normalize_farm_timezone(tz: str | None, country: str | None) -> str | None:
+    """Validate an IANA timezone and default/repair Indian farms to Asia/Kolkata."""
+    raw_tz = tz.strip() if isinstance(tz, str) else None
+    raw_country = country.strip().lower() if isinstance(country, str) else ""
+    is_india = raw_country in {"india", "in", "ind"}
+
+    if not raw_tz:
+        return "Asia/Kolkata" if is_india else None
+
+    if raw_tz in _VALID_TIMEZONES:
+        return raw_tz
+
+    # Handle common shorthand or truncated prefix for Indian farms
+    if is_india and raw_tz.lower() in {"asia", "ist", "india", "kolkata", "calcutta"}:
+        return "Asia/Kolkata"
+
+    raise ValueError(f"Invalid IANA timezone '{raw_tz}' (e.g. 'Asia/Kolkata')")
 
 
 # ── Farm ─────────────────────────────────────────────────────────────
@@ -18,12 +41,29 @@ class FarmCreate(BaseModel):
     region: str | None = None
     timezone: str | None = None
 
+    @model_validator(mode="after")
+    def validate_timezone(self) -> "FarmCreate":
+        self.timezone = normalize_farm_timezone(self.timezone, self.country)
+        return self
+
 
 class FarmUpdate(BaseModel):
     name: str | None = None
     country: str | None = None
     region: str | None = None
     timezone: str | None = None
+
+    @field_validator("timezone")
+    @classmethod
+    def validate_timezone(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        raw = v.strip()
+        if not raw:
+            return None
+        if raw not in _VALID_TIMEZONES:
+            raise ValueError(f"Invalid IANA timezone '{raw}' (e.g. 'Asia/Kolkata')")
+        return raw
 
 
 class FarmOut(BaseModel):

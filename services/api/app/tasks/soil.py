@@ -9,6 +9,7 @@ import io
 import math
 import uuid
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 
 import httpx
@@ -125,6 +126,8 @@ def _get_db_session():
 def _fetch_soilgrids_wcs(lat: float, lon: float, buffer_m: int = 500) -> dict:
     """Fetch soil properties from SoilGrids via WCS for all depths.
 
+    Uses a pooled HTTP client and bounded thread pool so all properties and
+    uncertainty quantiles complete well within Celery's soft time limit.
     Returns dict keyed by (property_name, depth_label) with values being
     dicts of {"mean": float, "Q0.05": float, "Q0.95": float}.
     """
@@ -138,15 +141,20 @@ def _fetch_soilgrids_wcs(lat: float, lon: float, buffer_m: int = 500) -> dict:
     y_min = y_center - buffer_m
     y_max = y_center + buffer_m
 
-    results: dict = {}
-    timeout = settings.soil_fetch_timeout_seconds
+    # Only fetch quantiles for properties whose Q0.05/Q0.95 columns are stored
+    quantile_props = {"sand", "clay", "phh2o", "soc"}
+    mapped_props = [
+        (prop_key, map_name)
+        for prop_key, map_name in SOILGRIDS_PROPERTIES
+        if prop_key in _SOILGRIDS_FIELD_MAP
+    ]
 
-    for prop_key, map_name in SOILGRIDS_PROPERTIES:
+    tasks: list[tuple[str, str, str, dict]] = []
+    for prop_key, map_name in mapped_props:
+        quantiles = ("mean", "Q0.05", "Q0.95") if prop_key in quantile_props else ("mean",)
         for depth_label in _DEPTH_LABELS:
-            for quantile in ["mean", "Q0.05", "Q0.95"]:
+            for quantile in quantiles:
                 coverage_id = f"{prop_key}_{depth_label}_{quantile}"
-                wcs_url = settings.soilgrids_wcs_base_url
-
                 params = {
                     "map": f"/map/{map_name}.map",
                     "SERVICE": "WCS",
@@ -158,8 +166,28 @@ def _fetch_soilgrids_wcs(lat: float, lon: float, buffer_m: int = 500) -> dict:
                     "SUBSETY": f"Y({y_min},{y_max})",
                     "SUBSETTINGCRS": "http://www.opengis.net/def/crs/EPSG/0/152160",
                 }
+                tasks.append((prop_key, depth_label, quantile, params))
 
-                value = _fetch_wcs_pixel(wcs_url, params, timeout)
+    results: dict = {}
+    timeout = min(settings.soil_fetch_timeout_seconds, 25)
+    wcs_url = settings.soilgrids_wcs_base_url
+
+    with httpx.Client(timeout=timeout, follow_redirects=True) as client:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            future_map = {
+                pool.submit(_fetch_wcs_pixel, wcs_url, params, timeout, client=client): (
+                    prop_key,
+                    depth_label,
+                    quantile,
+                )
+                for prop_key, depth_label, quantile, params in tasks
+            }
+            for fut in as_completed(future_map):
+                prop_key, depth_label, quantile = future_map[fut]
+                try:
+                    value = fut.result()
+                except Exception:
+                    value = None
                 if value is not None:
                     key = (prop_key, depth_label)
                     if key not in results:
@@ -170,12 +198,20 @@ def _fetch_soilgrids_wcs(lat: float, lon: float, buffer_m: int = 500) -> dict:
 
 
 def _fetch_wcs_pixel(
-    url: str, params: dict, timeout: int, max_retries: int = 3
+    url: str,
+    params: dict,
+    timeout: int,
+    max_retries: int = 3,
+    client: httpx.Client | None = None,
 ) -> float | None:
     """Fetch a single WCS coverage and extract centroid pixel value."""
+    getter = client.get if client is not None else httpx.get
     for attempt in range(max_retries):
         try:
-            resp = httpx.get(url, params=params, timeout=timeout, follow_redirects=True)
+            if client is not None:
+                resp = getter(url, params=params)
+            else:
+                resp = getter(url, params=params, timeout=timeout, follow_redirects=True)
             if resp.status_code != 200:
                 logger.warning(
                     "soilgrids_wcs_error",
@@ -527,12 +563,13 @@ def _apply_rosetta_to_layers(layers: list[dict], source: str) -> list[dict]:
         if layer.get("wp_vol_pct") is None:
             layer["wp_vol_pct"] = ptf["wp_vol_pct"]
 
-        # Recompute AWC with new FC/WP
+        # Recompute coarse-fragment-corrected AWC with new FC/WP
         layer["awc_mm"] = _compute_layer_awc_mm(
             layer.get("fc_vol_pct"),
             layer.get("wp_vol_pct"),
             layer["depth_top_cm"],
             layer["depth_bottom_cm"],
+            cfvo_pct=layer.get("cfvo_pct"),
         )
 
     return layers
@@ -554,14 +591,18 @@ def _compute_layer_awc_mm(
     wp_vol_pct: float | None,
     depth_top: int,
     depth_bottom: int,
+    cfvo_pct: float | None = None,
 ) -> float | None:
-    """Compute AWC in mm for a specific layer thickness."""
+    """Compute coarse-fragment-corrected AWC (mm) for a specific layer thickness."""
     awc_per_cm = _compute_awc(fc_vol_pct, wp_vol_pct)
     if awc_per_cm is None:
         return None
     thickness_cm = depth_bottom - depth_top
-    # AWC per cm of depth × thickness; vol fraction × 10 mm/cm
-    return awc_per_cm * thickness_cm * 0.1
+    # Coarse fragments (>2 mm) displace fine-earth water storage volume
+    cfvo = max(0.0, min(100.0, float(cfvo_pct))) if cfvo_pct is not None else 0.0
+    fine_earth_fraction = 1.0 - (cfvo / 100.0)
+    # (vol % / 100) × thickness_cm × 10 mm/cm = awc_per_cm × thickness_cm × 0.1
+    return round(awc_per_cm * thickness_cm * 0.1 * fine_earth_fraction, 3)
 
 
 # ── Field Summary Computation ────────────────────────────────────────
@@ -569,18 +610,18 @@ def _compute_layer_awc_mm(
 
 def _compute_field_summary(layers: list[dict]) -> dict:
     """Compute depth-weighted summary from layer data."""
-    textures = []
+    texture_weights: dict[str, float] = {}
     ph_values = []
     ph_weights = []
     awc_total = 0.0
-    ksat_values = []
 
     for layer in layers:
         thickness = layer["depth_bottom_cm"] - layer["depth_top_cm"]
         weight = thickness / 200.0  # Normalize to total profile depth
 
-        if layer.get("texture_class"):
-            textures.append(layer["texture_class"])
+        tex = layer.get("texture_class")
+        if tex:
+            texture_weights[tex] = texture_weights.get(tex, 0.0) + thickness
 
         if layer.get("ph") is not None:
             ph_values.append(layer["ph"])
@@ -599,14 +640,12 @@ def _compute_field_summary(layers: list[dict]) -> dict:
                 )
                 awc_total += layer["awc_mm"] * ratio
 
-        if layer.get("ksat_cm_day") is not None:
-            ksat_values.append(layer["ksat_cm_day"])
-
-    # Dominant texture
-    dominant_texture = None
-    if textures:
-        counter = Counter(textures)
-        dominant_texture = counter.most_common(1)[0][0]
+    # Thickness-weighted dominant texture
+    dominant_texture = (
+        max(texture_weights.items(), key=lambda kv: kv[1])[0]
+        if texture_weights
+        else None
+    )
 
     # Weighted average pH
     avg_ph = None
@@ -619,8 +658,8 @@ def _compute_field_summary(layers: list[dict]) -> dict:
     total_soc = _compute_soc_stock(layers, max_depth=200)
     topsoil_soc = _compute_soc_stock(layers, max_depth=30)
 
-    # Drainage class from Ksat
-    drainage_class = _classify_drainage(ksat_values)
+    # Drainage class from thickness-weighted harmonic mean Ksat
+    drainage_class = _classify_drainage(layers)
 
     # Refined risk scores - all layer-based
     acidification = _acidification_risk(layers)
@@ -644,11 +683,32 @@ def _compute_field_summary(layers: list[dict]) -> dict:
     }
 
 
-def _classify_drainage(ksat_values: list[float]) -> str | None:
-    """Classify drainage using 7 USDA drainage classes from depth-weighted Ksat."""
-    if not ksat_values:
+def _classify_drainage(layers_or_ksat: list[dict] | list[float]) -> str | None:
+    """Classify drainage using 7 USDA classes from thickness-weighted harmonic mean Ksat.
+
+    For vertical flow across stratified soil horizons, effective hydraulic
+    conductivity is the thickness-weighted harmonic mean ``sum(dz) / sum(dz / ksat)``.
+    """
+    if not layers_or_ksat:
         return None
-    avg_ksat = sum(ksat_values) / len(ksat_values)
+    if isinstance(layers_or_ksat[0], dict):
+        num = 0.0
+        den = 0.0
+        for lyr in layers_or_ksat:
+            ksat = lyr.get("ksat_cm_day")
+            if ksat is None or ksat <= 0:
+                continue
+            dz = max(1.0, float(lyr["depth_bottom_cm"] - lyr["depth_top_cm"]))
+            num += dz
+            den += dz / float(ksat)
+        if den <= 0:
+            return None
+        avg_ksat = num / den
+    else:
+        vals = [float(k) for k in layers_or_ksat if k is not None and float(k) > 0]
+        if not vals:
+            return None
+        avg_ksat = len(vals) / sum(1.0 / k for k in vals)
     if avg_ksat > 100:
         return "excessively drained"
     if avg_ksat > 36:
@@ -665,28 +725,34 @@ def _classify_drainage(ksat_values: list[float]) -> str | None:
 
 
 def _acidification_risk(layers: list[dict]) -> float | None:
-    """Refined acidification risk: f(pH, CEC, depth_pattern).
+    """Refined acidification risk: f(pH, CEC, depth_pattern) with thickness weighting.
 
     Multi-factor:
     - Low pH + low CEC = high risk (poor buffering)
     - Increasing acidity with depth = higher risk
     - Subsoil pH < 4.5 = aluminum toxicity proxy
     """
-    ph_values = [lyr.get("ph") for lyr in layers if lyr.get("ph") is not None]
-    if not ph_values:
+    ph_pairs = [
+        (float(lyr["ph"]), max(1.0, float(lyr["depth_bottom_cm"] - lyr["depth_top_cm"])))
+        for lyr in layers
+        if lyr.get("ph") is not None
+    ]
+    if not ph_pairs:
         return None
 
-    avg_ph = sum(ph_values) / len(ph_values)
+    avg_ph = sum(v * w for v, w in ph_pairs) / sum(w for _, w in ph_pairs)
 
     # pH component: risk increases below 6.5, strong risk below 5.0
     ph_risk = max(0.0, min(1.0, (6.5 - avg_ph) / 3.0))
 
-    # CEC component: low CEC = poor buffering capacity
-    cec_values = [
-        lyr.get("cec_cmol_kg") for lyr in layers if lyr.get("cec_cmol_kg") is not None
+    # CEC component: low CEC = poor buffering capacity (thickness-weighted)
+    cec_pairs = [
+        (float(lyr["cec_cmol_kg"]), max(1.0, float(lyr["depth_bottom_cm"] - lyr["depth_top_cm"])))
+        for lyr in layers
+        if lyr.get("cec_cmol_kg") is not None
     ]
-    if cec_values:
-        avg_cec = sum(cec_values) / len(cec_values)
+    if cec_pairs:
+        avg_cec = sum(v * w for v, w in cec_pairs) / sum(w for _, w in cec_pairs)
         cec_risk = max(0.0, min(1.0, (20.0 - avg_cec) / 20.0))
     else:
         cec_risk = 0.5
@@ -738,9 +804,15 @@ def _compaction_risk(layers: list[dict]) -> float | None:
     risk_scores = []
     for layer in bd_layers:
         bd = layer["bd_kg_dm3"]
-        clay = layer.get("clay_pct", 25)
-        sand = layer.get("sand_pct", 40)
-        cfvo = layer.get("cfvo_pct", 0)
+        clay = layer.get("clay_pct")
+        sand = layer.get("sand_pct")
+        cfvo = layer.get("cfvo_pct")
+        if clay is None:
+            clay = 25
+        if sand is None:
+            sand = 40
+        if cfvo is None:
+            cfvo = 0
 
         # Texture-specific critical BD (Reichert et al. 2009)
         if sand > 65:
@@ -892,9 +964,10 @@ def _waterlogging_risk(layers: list[dict]) -> float | None:
 
 
 def _compute_soc_stock(layers: list[dict], max_depth: int = 200) -> float | None:
-    """Compute SOC stock (t/ha) using standard formula.
+    """Compute SOC stock (t C/ha) using standard GlobalSoilMap integration.
 
-    SOC_stock = Σ(SOC_g_kg × BD_kg_dm3 × thickness_cm × (1 - cfvo/100) × 0.01)
+    1 ha × 1 cm = 100 m³; with BD in kg/dm³ (= t/m³) and SOC in g/kg (= kg C / t soil):
+    ``SOC_stock = Σ(SOC_g_kg × BD_kg_dm3 × thickness_cm × (1 - cfvo_pct / 100) × 0.1)``
     """
     total = 0.0
     has_data = False
@@ -908,7 +981,7 @@ def _compute_soc_stock(layers: list[dict], max_depth: int = 200) -> float | None
         effective_bottom = min(layer["depth_bottom_cm"], max_depth)
         thickness = effective_bottom - layer["depth_top_cm"]
         cfvo = layer.get("cfvo_pct", 0) or 0
-        stock = soc * bd * thickness * (1.0 - cfvo / 100.0) * 0.01
+        stock = soc * bd * thickness * (1.0 - cfvo / 100.0) * 0.1
         total += stock
         has_data = True
     return round(total, 2) if has_data else None
@@ -1011,12 +1084,13 @@ def _build_layers_from_data(data: dict, source: str) -> list[dict]:
             layer.get("clay_pct"),
         )
 
-        # AWC
+        # AWC (coarse-fragment-corrected)
         layer["awc_mm"] = _compute_layer_awc_mm(
             layer.get("fc_vol_pct"),
             layer.get("wp_vol_pct"),
             d_top,
             d_bot,
+            cfvo_pct=layer.get("cfvo_pct"),
         )
 
         layers.append(layer)
@@ -1256,33 +1330,47 @@ def fetch_soil_for_field(self, field_id: str, job_id: str | None = None) -> dict
 
         session.commit()
 
-        # Step 4b: Evaluate soil alerts
+        # Step 4b: Evaluate soil alerts (idempotent per open rule on field)
         try:
             alert_candidates = evaluate_soil_alerts(summary_data, layer_dicts)
             today = datetime.now(timezone.utc).date()
+            existing_open_rules = set(
+                session.execute(
+                    select(Alert.rule_name).where(
+                        Alert.field_id == field.id,
+                        Alert.status == "open",
+                        Alert.index_type == "soil",
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            created_count = 0
             for candidate in alert_candidates:
+                if candidate.rule_name in existing_open_rules:
+                    continue
+                ctx_data = candidate.soil_context or {}
+                threshold = ctx_data.get("threshold")
                 alert = Alert(
                     field_id=field.id,
                     org_id=field.org_id,
                     date=today,
                     severity=candidate.severity,
                     rule_name=candidate.rule_name,
-                    rule_params_json=candidate.rule_params,
+                    rule_params_json={"threshold": threshold} if threshold is not None else None,
                     message=candidate.message,
                     status="open",
-                    soil_context={
-                        "trigger_value": candidate.trigger_value,
-                        "threshold": candidate.threshold,
-                        "layer_depth": candidate.layer_depth,
-                    },
+                    index_type="soil",
+                    soil_context=ctx_data,
                 )
                 session.add(alert)
-            if alert_candidates:
+                created_count += 1
+            if created_count > 0:
                 session.commit()
                 logger.info(
                     "soil_alerts_created",
                     field_id=field_id,
-                    count=len(alert_candidates),
+                    count=created_count,
                 )
         except Exception:
             logger.warning(

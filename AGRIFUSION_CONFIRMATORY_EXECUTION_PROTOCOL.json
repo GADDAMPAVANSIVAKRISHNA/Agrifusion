@@ -1,0 +1,130 @@
+{
+  "schema_version": "7.4.0",
+  "frozen_at_utc": "2026-12-19T05:15:12.736609+00:00",
+  "protected_targets_accessed": false,
+  "confirmatory_predictions_generated": false,
+  "zero_retraining_or_calibration": true,
+  "source_model_registry": {
+    "path": "AGRIFUSION_CONFIRMATORY_MODEL_REGISTRY.json",
+    "schema_version": "7.1.0",
+    "frozen_at_utc": "2026-12-19T03:23:18.278612+00:00",
+    "sha256": "b68c37bea311ecddf47149106bd77f6cd338251e929b1db7460b2d7ffeb2258e"
+  },
+  "source_evaluation_config": {
+    "path": "AGRIFUSION_CONFIRMATORY_EVALUATION_CONFIG.json",
+    "version_meta": {
+      "config_version": "7.1.0",
+      "generated_at_utc": "2026-12-19T03:23:18.281029+00:00",
+      "frozen_evaluation_metrics": {
+        "primary_target_metric": "mae",
+        "additional_regression_metrics": [
+          "rmse",
+          "r2",
+          "mse",
+          "mean_bias_pred_minus_true",
+          "median_absolute_error"
+        ],
+        "bootstrap_method": "paired_50km_block_cluster_bootstrap",
+        "bootstrap_replicates": 1000,
+        "multiple_comparison_adjustment": "holm_bonferroni"
+      }
+    },
+    "sha256": "1c469379853f3bbc2b1d8b4b912311cebeed922be83a981b11d733f9d86e7e5f"
+  },
+  "source_protocol_amendment": {
+    "path": "AGRIFUSION_CONFIRMATORY_EVALUATION_PROTOCOL_AMENDMENT.md",
+    "sha256": "f93ab1142f932d9412ad501a04362f30afc43bd6506438966b6357c9931cfe3d"
+  },
+  "canonical_sample_ordering": {
+    "sort_column": "sample_uid",
+    "sort_order": "ascending_lexicographic",
+    "n_samples": 948,
+    "sample_uid_list_sha256": "a072d0a29f4375b5d12d2df5a3c0985d60b0a80526d2285ccea256335cd10441"
+  },
+  "cohorts": {
+    "Cohort_A": {
+      "label": "Original Complete Confirmatory Dataset (Primary Registered)",
+      "n": 948,
+      "n_blocks": 59
+    },
+    "Cohort_B": {
+      "label": "Complete Five-Modality Intersection",
+      "n": 919,
+      "n_blocks": 56
+    },
+    "Cohort_C": {
+      "label": "Geographically Validated Terrestrial Land-Only (Primary Scientific Sensitivity)",
+      "n": 946,
+      "n_blocks": 57
+    },
+    "Cohort_D": {
+      "label": "Strict Pre-Day-0 Historical Sensitivity Scenarios",
+      "n_terrestrial_wx90": 946,
+      "n_strict_all126_pre_day0": 634
+    },
+    "Cohort_E": {
+      "label": "Model-Specific Technical Eligibility & Zero-Imputation Land Intersections",
+      "n_all": 948,
+      "n_zero_imp_126_land": 873,
+      "n_zero_imp_44_land": 946
+    },
+    "Cohort_F": {
+      "label": "Common Paired Comparison Intersections",
+      "n_all_A": 948,
+      "n_all_C": 946,
+      "n_complete_B": 919,
+      "n_zero_imp_land": 873
+    }
+  },
+  "metrics": {
+    "primary_metric": "mae",
+    "secondary_metrics": [
+      "mse",
+      "rmse",
+      "r2",
+      "mean_bias_pred_minus_true",
+      "median_ae",
+      "p90_ae",
+      "p95_ae",
+      "pred_std",
+      "obs_std",
+      "pred_obs_std_ratio"
+    ],
+    "weighting_modes": [
+      "sample_weighted",
+      "equal_spatial_block_weighted"
+    ],
+    "pre_registered_subgroups": {
+      "ph_clean": [
+        "Acidic (<6.0)",
+        "Mild Acidic (6.0-6.5)",
+        "Neutral (6.5-7.5)",
+        "Alkaline (>7.5)"
+      ],
+      "oc_pct_clean": [
+        "Low (<0.40%)",
+        "Medium (0.40-0.75%)",
+        "High (>0.75%)"
+      ],
+      "exploratory_subgroups": [
+        "High OC (>=1.00%) [Exploratory]",
+        "Acidic pH (<5.5) [Exploratory]",
+        "Alkaline pH (>8.0) [Exploratory]"
+      ]
+    },
+    "undefined_metric_policy": "Report NaN/undefined cleanly when var(y_true)==0 or n<2; never suppress negative R2; never convert R2 to classification accuracy."
+  },
+  "missing_prediction_policy": "Verify 948/948 finite predictions for all 10 heads; if any NaN/Inf occurred, log error and score valid subset without imputation or fabrication.",
+  "pairwise_comparisons_reserved_for_step5": {},
+  "expected_primary_predictions": {
+    "bundles": 8,
+    "heads": 10,
+    "records_per_head": 948,
+    "total_scalar_predictions": 9480
+  },
+  "step4_pre_evaluation_amendment": {
+    "amendment_id": "PA-7.4-01",
+    "timestamp_utc": "2026-12-19T05:15:12.736609+00:00",
+    "summary": "Adds Step 4 extracted ECMWF/ERA5_LAND/DAILY_AGGR [d-90, d-1] full shifted 90d weather features for all 946 terrestrial locations alongside truncated [d-89, d-1] fixed-window weather and Step 3 Day-0-excluded sequences; explicitly isolates 634 terrestrial sites without Day-0 single-scene spectral columns for 126-predictor sensitivity evaluation."
+  }
+}

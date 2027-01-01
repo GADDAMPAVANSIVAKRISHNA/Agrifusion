@@ -1,0 +1,31 @@
+{
+  "config_version": "1.0.0",
+  "phase": "Phase 6 Step 1",
+  "targets": ["ph_clean", "oc_pct_clean"],
+  "algorithms": ["mean", "median", "linear", "ridge"],
+  "ridge_alpha": 1.0,
+  "seed": 42,
+  "primary_split": "70/15/15",
+  "spatial_cv": {
+    "n_folds": 5,
+    "partition": "7000-row training partition",
+    "group_column": "spatial_block_50km_id",
+    "location_column": "location_group_id"
+  },
+  "preprocessing": {
+    "median_imputation": true,
+    "missingness_indicators": true,
+    "linear_standardization": true,
+    "categorical_encoding": "one_hot",
+    "constant_feature_handling": "constant columns removed by imputer/scaler pipeline where applicable",
+    "fit_scope": "training or CV-training partition only"
+  },
+  "test_lock": {
+    "test_records": 1500,
+    "test_predictions_generated": false,
+    "test_metrics_generated": false
+  },
+  "output": "services/api/model_development/phase6_step1_output",
+  "serial_format": "joblib",
+  "model_environment": "Python 3.11 system interpreter outside production API container"
+}

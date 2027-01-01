@@ -6,8 +6,9 @@ import uuid
 from datetime import timedelta, timezone, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Request
-from sqlalchemy import func, select
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from geoalchemy2.shape import to_shape
+from sqlalchemy import extract, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -241,26 +242,26 @@ async def get_sampling_zones(
     ctx: Annotated[OrgContext, Depends(get_org_context)],
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
-    """Return suggested sampling zone GeoJSON based on soil variability."""
+    """Return suggested sampling zone GeoJSON guaranteed inside the field boundary."""
     field = await _get_field_or_404(field_id, ctx.org_id, db)
     profile, _summary = await _get_profile_and_summary(field_id, db)
 
     layer_dicts = _layers_to_dicts(profile.layers)
+    field_geom = to_shape(field.geom)
 
     # Get centroid from profile metadata or field geometry
     meta = profile.metadata_json or {}
     centroid_lat = meta.get("centroid_lat")
     centroid_lon = meta.get("centroid_lon")
     if centroid_lat is None or centroid_lon is None:
-        from geoalchemy2.shape import to_shape
-
-        geom = to_shape(field.geom)
-        centroid = geom.centroid
+        centroid = field_geom.centroid
         centroid_lat, centroid_lon = centroid.y, centroid.x
 
     area_ha = float(field.area_ha) if field.area_ha else None
 
-    zones = compute_sampling_zones(layer_dicts, centroid_lat, centroid_lon, area_ha)
+    zones = compute_sampling_zones(
+        layer_dicts, centroid_lat, centroid_lon, area_ha, field_geom=field_geom
+    )
     return SamplingZonesResponse(features=zones)
 
 
@@ -272,20 +273,21 @@ async def get_crop_suitability(
     field_id: uuid.UUID,
     ctx: Annotated[OrgContext, Depends(get_org_context)],
     db: Annotated[AsyncSession, Depends(get_db)],
+    season: str = Query("all", pattern="^(all|kharif|rabi|zaid)$"),
+    irrigated: bool = Query(True, description="Whether supplemental irrigation is available"),
 ):
-    """Return crop suitability scores for the field's soil conditions."""
+    """Return preliminary season-aware crop suitability screening scores."""
     field = await _get_field_or_404(field_id, ctx.org_id, db)
     profile, summary = await _get_profile_and_summary(field_id, db)
 
     summary_dict = _summary_to_dict(summary)
     layer_dicts = _layers_to_dicts(profile.layers)
 
-    # ── Build weather summary for 4-pillar scoring ─────────────
+    # ── Build annual + Kharif/Rabi/Zaid seasonal weather summary ─
     weather_summary: dict | None = None
     now = datetime.now(timezone.utc).date()
     one_year_ago = now - timedelta(days=365)
 
-    # Annual aggregation (full year for proper rainfall totals)
     annual_result = await db.execute(
         select(
             func.sum(WeatherDaily.precipitation_sum),
@@ -300,10 +302,40 @@ async def get_crop_suitability(
     )
     arow = annual_result.one_or_none()
     day_count = int(arow[4]) if arow and arow[4] else 0
-    # Need 90+ days for meaningful annual extrapolation
     has_weather = day_count >= 90
 
     if has_weather:
+        # Compute Kharif (Jun–Oct), Rabi (Nov–Mar), Zaid (Mar–Jun) seasonal weather
+        seasons_data: dict[str, dict] = {}
+        season_months = {
+            "kharif": [6, 7, 8, 9, 10],
+            "rabi": [11, 12, 1, 2, 3],
+            "zaid": [3, 4, 5, 6],
+        }
+        for s_name, months in season_months.items():
+            s_row = (
+                await db.execute(
+                    select(
+                        func.sum(WeatherDaily.precipitation_sum),
+                        func.avg(WeatherDaily.temperature_2m_mean),
+                        func.min(WeatherDaily.temperature_2m_min),
+                        func.max(WeatherDaily.temperature_2m_max),
+                        func.count(),
+                    ).where(
+                        WeatherDaily.field_id == field_id,
+                        WeatherDaily.date >= one_year_ago,
+                        extract("month", WeatherDaily.date).in_(months),
+                    )
+                )
+            ).one_or_none()
+            if s_row and s_row[4] and int(s_row[4]) >= 30:
+                seasons_data[s_name] = {
+                    "rainfall_mm": float(s_row[0]) if s_row[0] is not None else None,
+                    "avg_temp_c": float(s_row[1]) if s_row[1] is not None else None,
+                    "min_temp_c": float(s_row[2]) if s_row[2] is not None else None,
+                    "max_temp_c": float(s_row[3]) if s_row[3] is not None else None,
+                }
+
         weather_summary = {
             "annual_rainfall_mm": float(arow[0]) * (365 / day_count)
             if arow[0]
@@ -311,12 +343,12 @@ async def get_crop_suitability(
             "avg_temp_c": float(arow[1]) if arow[1] else None,
             "min_temp_c": float(arow[2]) if arow[2] else None,
             "max_temp_c": float(arow[3]) if arow[3] else None,
+            "seasons": seasons_data,
             "water_balance_30d_mm": None,
             "drought_index": None,
             "drought_severity": None,
         }
 
-        # Latest 30-day stress data
         recent_result = await db.execute(
             select(WeatherDaily)
             .where(
@@ -333,14 +365,19 @@ async def get_crop_suitability(
                     latest.water_balance_30d_mm
                 )
             if latest.drought_index is not None:
-                weather_summary["drought_index"] = float(latest.drought_index)
-                # Convert drought_index to severity: 0 = normal, 1 = extreme
-                # Negative drought_index = water deficit (drought)
                 di = float(latest.drought_index)
+                weather_summary["drought_index"] = di
+                # With moisture ratio (P - ET0)/ET0 in [-1, +inf): deficit ratio < 0 gives [0, 1]
                 if di < 0:
-                    weather_summary["drought_severity"] = min(1.0, abs(di) / 3.0)
+                    weather_summary["drought_severity"] = min(1.0, abs(di))
 
-    results = assess_crop_suitability(summary_dict, layer_dicts, weather_summary)
+    results = assess_crop_suitability(
+        summary_dict,
+        layer_dicts,
+        weather_summary,
+        target_season=season,
+        irrigated=irrigated,
+    )
 
     if not has_weather:
         return CropSuitabilityResponse(
@@ -348,6 +385,8 @@ async def get_crop_suitability(
             field_crop_type=field.crop_type,
             field_crop_suitability=None,
             weather_available=False,
+            season=season,
+            irrigated=irrigated,
             message="Crop suitability requires weather data. Run the weather pipeline first.",
         )
 
@@ -358,11 +397,11 @@ async def get_crop_suitability(
             score=r.score,
             rating=r.rating,
             limiting_factors=r.limiting_factors,
+            recommended_season=r.recommended_season,
         )
         for r in results
     ]
 
-    # Highlight current crop if set (search full list before truncating)
     field_crop = field.crop_type
     field_crop_item = None
     if field_crop:
@@ -373,10 +412,13 @@ async def get_crop_suitability(
                 break
 
     return CropSuitabilityResponse(
-        crops=crops_out[:10],
+        crops=crops_out[:12],
         field_crop_type=field_crop,
         field_crop_suitability=field_crop_item,
         weather_available=True,
+        is_preliminary=True,
+        season=season,
+        irrigated=irrigated,
     )
 
 
@@ -389,18 +431,21 @@ async def get_nutrient_context(
     ctx: Annotated[OrgContext, Depends(get_org_context)],
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
-    """Return nutrient risk zone classification for the field."""
+    """Return heuristic nutrient risk zone classification for the field."""
     await _get_field_or_404(field_id, ctx.org_id, db)
     profile, summary = await _get_profile_and_summary(field_id, db)
 
     summary_dict = _summary_to_dict(summary)
     layer_dicts = _layers_to_dicts(profile.layers)
+    dq = float(summary.data_quality_score) if summary.data_quality_score is not None else None
 
-    result = classify_nutrient_risk(summary_dict, layer_dicts)
+    result = classify_nutrient_risk(summary_dict, layer_dicts, data_quality_score=dq)
 
     return NutrientContextResponse(
         zone_class=result.zone_class,
         confidence=result.confidence,
+        rule_score=result.rule_score,
+        input_data_quality=result.input_data_quality,
         factors=result.factors,
         interpretation=result.interpretation,
     )
@@ -415,14 +460,13 @@ async def get_carbon_estimate(
     ctx: Annotated[OrgContext, Depends(get_org_context)],
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
-    """Return SOC stock, saturation estimate, and sequestration potential."""
+    """Return SOC stock and depth-matched carbon saturation status."""
     await _get_field_or_404(field_id, ctx.org_id, db)
     profile, summary = await _get_profile_and_summary(field_id, db)
 
     summary_dict = _summary_to_dict(summary)
     layer_dicts = _layers_to_dicts(profile.layers)
 
-    # Gather annual climate data from weather_daily
     annual_precip = None
     annual_temp = None
     one_year_ago = datetime.now(timezone.utc).date() - timedelta(days=365)
@@ -437,7 +481,7 @@ async def get_carbon_estimate(
         )
     )
     row = wd_result.one_or_none()
-    if row and row[2] and row[2] > 180:  # need at least 6 months of data
+    if row and row[2] and row[2] > 180:
         annual_precip = float(row[0]) * (365 / int(row[2])) if row[0] else None
         annual_temp = float(row[1]) if row[1] else None
 
@@ -458,6 +502,8 @@ async def get_carbon_estimate(
         sequestration_potential_low_t_ha=seq_low,
         sequestration_potential_high_t_ha=seq_high,
         climate_zone=result.climate_zone,
+        status=result.status,
+        unavailable_reason=result.unavailable_reason,
         disclaimer=result.disclaimer,
     )
 

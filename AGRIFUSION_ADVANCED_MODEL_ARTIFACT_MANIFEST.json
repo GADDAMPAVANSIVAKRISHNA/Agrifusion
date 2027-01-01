@@ -1,0 +1,165 @@
+{
+  "schema_version": "6.6.0",
+  "artifacts": [
+    {
+      "experiment_id": "D01",
+      "target": "oc_pct_clean",
+      "seed": 42,
+      "param_count": 5441,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D01_oc_pct_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D01_oc_pct_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D01_oc_pct_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D02",
+      "target": "oc_pct_clean",
+      "seed": 42,
+      "param_count": 15681,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D02_oc_pct_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D02_oc_pct_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D02_oc_pct_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D03",
+      "target": "oc_pct_clean",
+      "seed": 42,
+      "param_count": 42532,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D03_oc_pct_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D03_oc_pct_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D03_oc_pct_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D04",
+      "target": "oc_pct_clean",
+      "seed": 42,
+      "param_count": 49156,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D04_oc_pct_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D04_oc_pct_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D04_oc_pct_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D05",
+      "target": "oc_pct_clean",
+      "seed": 42,
+      "param_count": 49988,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D05_oc_pct_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D05_oc_pct_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D05_oc_pct_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D06",
+      "target": "oc_pct_clean",
+      "seed": 42,
+      "param_count": 56612,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D06_oc_pct_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D06_oc_pct_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D06_oc_pct_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D07",
+      "target": "oc_pct_clean",
+      "seed": 42,
+      "param_count": 66116,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D07_oc_pct_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D07_oc_pct_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D07_oc_pct_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D08",
+      "target": "oc_pct_clean",
+      "seed": 42,
+      "param_count": 76356,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D08_oc_pct_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D08_oc_pct_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D08_oc_pct_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D01",
+      "target": "ph_clean",
+      "seed": 42,
+      "param_count": 5441,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D01_ph_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D01_ph_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D01_ph_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D02",
+      "target": "ph_clean",
+      "seed": 42,
+      "param_count": 15681,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D02_ph_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D02_ph_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D02_ph_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D03",
+      "target": "ph_clean",
+      "seed": 42,
+      "param_count": 42532,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D03_ph_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D03_ph_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D03_ph_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D04",
+      "target": "ph_clean",
+      "seed": 42,
+      "param_count": 49156,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D04_ph_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D04_ph_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D04_ph_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D05",
+      "target": "ph_clean",
+      "seed": 42,
+      "param_count": 49988,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D05_ph_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D05_ph_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D05_ph_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D06",
+      "target": "ph_clean",
+      "seed": 42,
+      "param_count": 56612,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D06_ph_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D06_ph_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D06_ph_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D07",
+      "target": "ph_clean",
+      "seed": 42,
+      "param_count": 66116,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D07_ph_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D07_ph_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D07_ph_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "experiment_id": "D08",
+      "target": "ph_clean",
+      "seed": 42,
+      "param_count": 76356,
+      "model_dir": "services/api/model_development/phase6_step6_output/models/D08_ph_clean_s42",
+      "oof_path": "services/api/model_development/phase6_step6_output/oof_predictions/D08_ph_clean_s42_oof.parquet",
+      "val_path": "services/api/model_development/phase6_step6_output/val_predictions/D08_ph_clean_s42_val.parquet",
+      "reload_max_abs_diff": 0.0
+    }
+  ]
+}

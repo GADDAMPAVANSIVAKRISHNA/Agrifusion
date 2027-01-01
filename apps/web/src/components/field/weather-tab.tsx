@@ -2,15 +2,16 @@
 
 import React, { useState, useCallback, useEffect, useMemo } from "react";
 import { weatherApi } from "@/lib/api";
-import type { WeatherDaily, WeatherForecastDay, WeatherSummary } from "@/lib/api";
+import type { WeatherDaily, WeatherForecastDay, WeatherSummary, WeatherWindowsResponse } from "@/lib/api";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { Loader2, RefreshCw, CloudOff } from "lucide-react";
+import { Loader2, RefreshCw, CloudOff, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ForecastBar from "@/components/field/forecast-bar";
 import WeatherChart from "@/components/charts/weather-chart";
 import WaterBalanceChart from "@/components/charts/water-balance-chart";
 import SoilMoistureGauge from "@/components/field/soil-moisture-gauge";
+import TerrainSection from "@/components/field/terrain-section";
 
 type RangeOption = "30d" | "90d" | "season";
 
@@ -47,6 +48,8 @@ export default function WeatherTab({ fieldId }: WeatherTabProps) {
     const [data, setData] = useState<WeatherDaily[]>([]);
     const [forecast, setForecast] = useState<WeatherForecastDay[]>([]);
     const [summary, setSummary] = useState<WeatherSummary | null>(null);
+    const [windowsData, setWindowsData] = useState<WeatherWindowsResponse | null>(null);
+    const [selectedWin, setSelectedWin] = useState<string>("30d");
 
     const rangeOptions: { value: RangeOption; label: string }[] = useMemo(
         () => [
@@ -61,10 +64,14 @@ export default function WeatherTab({ fieldId }: WeatherTabProps) {
         setLoading(true);
         try {
             const { start, end } = getDateRange(range);
-            const res = await weatherApi.get(fieldId, start, end, true);
+            const [res, winRes] = await Promise.all([
+                weatherApi.get(fieldId, start, end, true),
+                weatherApi.windows(fieldId).catch(() => null),
+            ]);
             setData(res.data);
             setForecast(res.forecast);
             setSummary(res.summary);
+            if (winRes) setWindowsData(winRes);
         } catch {
             // silent - empty state shown
         } finally {
@@ -79,7 +86,7 @@ export default function WeatherTab({ fieldId }: WeatherTabProps) {
     const handleBackfill = async () => {
         setBackfilling(true);
         try {
-            await weatherApi.backfill(fieldId, 90);
+            await weatherApi.backfill(fieldId, 365);
             toast.success(t("backfillStarted"));
         } catch {
             toast.error(t("backfillFailed"));
@@ -190,7 +197,7 @@ export default function WeatherTab({ fieldId }: WeatherTabProps) {
                         {/* Row 2: Water Deficit + GDD + Soil Moisture + Frost/Heat */}
                         <div className="col-span-2 rounded-lg border bg-card p-2.5 shadow-sm">
                             <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">{t("waterDeficit")}</p>
-                            <p className={`text-lg font-bold leading-tight mt-0.5 tabular-nums ${summary.water_deficit_mm != null && summary.water_deficit_mm < 0 ? "text-danger" : "text-success"}`}>
+                            <p className={`text-lg font-bold leading-tight mt-0.5 tabular-nums ${summary.water_deficit_mm != null && summary.water_deficit_mm > 0 ? "text-danger" : "text-success"}`}>
                                 {summary.water_deficit_mm != null ? `${summary.water_deficit_mm.toFixed(1)} mm` : "-"}
                             </p>
                         </div>
@@ -198,7 +205,11 @@ export default function WeatherTab({ fieldId }: WeatherTabProps) {
                             <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">{t("gddCumulative")}</p>
                             <p className="text-lg font-bold leading-tight mt-0.5 tabular-nums text-sig-temp">
                                 {summary.gdd_cumulative != null ? `${summary.gdd_cumulative.toFixed(0)}` : "-"}
+                                {summary.gdd_cumulative != null && (
+                                    <span className="text-[10px] font-normal text-muted-foreground ml-0.5">°C·d</span>
+                                )}
                             </p>
+                            <p className="text-[9px] text-muted-foreground">Base 10°C</p>
                         </div>
                         <div className="col-span-1 rounded-lg border bg-card p-2.5 shadow-sm">
                             <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">{t("soilMoisture")}</p>
@@ -230,6 +241,33 @@ export default function WeatherTab({ fieldId }: WeatherTabProps) {
                     </div>
                 );
             })()}
+
+            {/* Inline prompt when forecast is loaded but historical records are not yet populated */}
+            {data.length === 0 && forecast.length > 0 && (
+                <div className="flex items-center justify-between gap-3 rounded-lg border bg-info-subtle p-3">
+                    <div className="min-w-0">
+                        <p className="text-xs font-medium text-info">{t("noWeatherData")}</p>
+                        <p className="text-[11px] text-info/80 mt-0.5">{t("noWeatherDataDesc")}</p>
+                    </div>
+                    <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={async () => {
+                            await handleBackfill();
+                            setTimeout(loadWeather, 5000);
+                        }}
+                        disabled={backfilling}
+                        className="shrink-0"
+                    >
+                        {backfilling ? (
+                            <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+                        ) : (
+                            <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
+                        )}
+                        {t("fetchWeather")}
+                    </Button>
+                </div>
+            )}
 
             {/* 7-day forecast */}
             {forecast.length > 0 && (
@@ -303,6 +341,93 @@ export default function WeatherTab({ fieldId }: WeatherTabProps) {
                     </div>
                 </div>
             )}
+
+            <TerrainSection fieldId={fieldId} />
+
+            {/* Multi-window historical reanalysis (7 / 14 / 30 / 60 / 90 days) */}
+            {windowsData && (
+                <div className="rounded-lg border bg-card p-3 shadow-sm space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                            {t("historicalWindows")}
+                        </h4>
+                        <span className="text-[9px] font-mono text-muted-foreground">
+                            ~{windowsData.spatial_resolution_km} km ERA5-Land
+                        </span>
+                    </div>
+                    <div className="flex gap-1">
+                        {(["7d", "14d", "30d", "60d", "90d"] as const).map((wk) => (
+                            <button
+                                key={wk}
+                                type="button"
+                                onClick={() => setSelectedWin(wk)}
+                                className={`flex-1 py-1 rounded text-[11px] font-medium border transition-colors ${
+                                    selectedWin === wk
+                                        ? "bg-primary text-primary-foreground border-primary"
+                                        : "bg-surface-2 text-muted-foreground hover:text-foreground"
+                                }`}
+                            >
+                                {wk}
+                            </button>
+                        ))}
+                    </div>
+                    {(() => {
+                        const w = windowsData.windows?.[selectedWin];
+                        if (!w || !w.available) {
+                            return <p className="text-[11px] text-muted-foreground">{t("noData")}</p>;
+                        }
+                        return (
+                            <div className="grid grid-cols-3 gap-1.5 text-[10px] tabular-nums">
+                                <div className="rounded bg-surface-2 p-1.5">
+                                    <span className="text-muted-foreground block">Temp</span>
+                                    <span className="font-semibold">
+                                        {w.temp_mean_c?.toFixed(1) ?? "—"}°C ({w.temp_min_c?.toFixed(0) ?? "—"}–{w.temp_max_c?.toFixed(0) ?? "—"})
+                                    </span>
+                                </div>
+                                <div className="rounded bg-surface-2 p-1.5">
+                                    <span className="text-muted-foreground block">Rain / ET₀</span>
+                                    <span className="font-semibold">
+                                        {w.precip_sum_mm?.toFixed(1) ?? "—"} / {w.et0_sum_mm?.toFixed(1) ?? "—"} mm
+                                    </span>
+                                </div>
+                                <div className="rounded bg-surface-2 p-1.5">
+                                    <span className="text-muted-foreground block">GDD / WB</span>
+                                    <span className="font-semibold">
+                                        {w.gdd_sum_c_days?.toFixed(0) ?? "—"} / {w.water_balance_mm?.toFixed(0) ?? "—"} mm
+                                    </span>
+                                </div>
+                                <div className="rounded bg-surface-2 p-1.5">
+                                    <span className="text-muted-foreground block">RH / VPD</span>
+                                    <span className="font-semibold">
+                                        {w.rh_mean_pct?.toFixed(0) ?? "—"}% / {w.vpd_mean_kpa?.toFixed(2) ?? "—"} kPa
+                                    </span>
+                                </div>
+                                <div className="rounded bg-surface-2 p-1.5">
+                                    <span className="text-muted-foreground block">SM (0–7 / 7–28)</span>
+                                    <span className="font-semibold">
+                                        {w.soil_moisture_0_7cm_mean != null ? `${(w.soil_moisture_0_7cm_mean * 100).toFixed(0)}%` : "—"} /{" "}
+                                        {w.soil_moisture_7_28cm_mean != null ? `${(w.soil_moisture_7_28cm_mean * 100).toFixed(0)}%` : "—"}
+                                    </span>
+                                </div>
+                                <div className="rounded bg-surface-2 p-1.5">
+                                    <span className="text-muted-foreground block">Heat &gt;35° / Cold &lt;10°</span>
+                                    <span className="font-semibold">
+                                        {w.heat_stress_days_gt35c ?? 0}d / {w.cold_exposure_days_lt10c ?? 0}d
+                                    </span>
+                                </div>
+                            </div>
+                        );
+                    })()}
+                    <div className="flex items-start gap-1.5 text-[10px] text-info bg-info-subtle rounded p-2">
+                        <Info className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                        <span>{windowsData.regional_disclaimer}</span>
+                    </div>
+                </div>
+            )}
+
+            <p className="text-[10px] text-muted-foreground">
+                {t("openMeteoAttribution")}
+            </p>
         </div>
     );
 }

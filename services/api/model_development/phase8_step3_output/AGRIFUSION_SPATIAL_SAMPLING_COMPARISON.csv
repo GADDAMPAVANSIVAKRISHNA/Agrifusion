@@ -1,0 +1,28 @@
+field_alias,strategy,k_requested,k_achieved,feasible,min_spacing_m,min_pairwise_dist_m,mean_boundary_clearance_m,min_boundary_clearance_m,note
+Field_11_populated,A_centroid,1,1,True,,,10.495,10.495,inside_polygon
+Field_11_populated,B_max_interior_point,1,1,True,,,29.336,29.336,shapely_rep_clr=5.998m; polylabel_clr=29.336m
+Field_11_populated,C_distributed_k1,1,1,True,20.0,,29.336,29.336,ok
+Field_11_populated,C_distributed_k3,3,3,True,20.0,73.877,10.293,0.153,ok
+Field_11_populated,C_distributed_k5,5,5,True,20.0,51.225,7.465,0.153,ok
+Field_11_populated,C_distributed_k9,9,9,True,20.0,37.252,5.002,0.153,ok
+Field_11_populated,C_distributed_k16,16,16,True,20.0,25.389,6.124,0.153,ok
+Field_11_populated,C_distributed_k25,25,23,False,20.0,20.577,7.302,0.153,capped_at_23_by_min_spacing_20m
+Field_11_populated,E_hybrid_adaptive,1,1,True,25.0,,29.336,29.336,small_field_1_to_3_interior_points_warn_landsat_tirs_centroid_unsafe_prefer_max_interior_seed
+Field_11_empty_dup,A_centroid,1,1,True,,,30.768,30.768,inside_polygon
+Field_11_empty_dup,B_max_interior_point,1,1,True,,,31.474,31.474,shapely_rep_clr=28.949m; polylabel_clr=31.474m
+Field_11_empty_dup,C_distributed_k1,1,1,True,20.0,,31.474,31.474,ok
+Field_11_empty_dup,C_distributed_k3,3,3,True,20.0,48.195,11.205,0.983,ok
+Field_11_empty_dup,C_distributed_k5,5,5,True,20.0,36.12,6.925,0.408,ok
+Field_11_empty_dup,C_distributed_k9,9,9,True,20.0,27.657,6.532,0.408,ok
+Field_11_empty_dup,C_distributed_k16,16,11,False,20.0,20.923,7.074,0.408,capped_at_11_by_min_spacing_20m
+Field_11_empty_dup,C_distributed_k25,25,11,False,20.0,20.923,7.074,0.408,capped_at_11_by_min_spacing_20m
+Field_11_empty_dup,E_hybrid_adaptive,1,1,True,25.0,,31.474,31.474,small_field_1_to_3_interior_points_warn_landsat_tirs
+Field_43_populated,A_centroid,1,1,True,,,1.665,1.665,inside_polygon
+Field_43_populated,B_max_interior_point,1,1,True,,,53.978,53.978,shapely_rep_clr=24.735m; polylabel_clr=53.978m
+Field_43_populated,C_distributed_k1,1,1,True,20.0,,53.978,53.978,ok
+Field_43_populated,C_distributed_k3,3,3,True,20.0,230.29,18.334,0.408,ok
+Field_43_populated,C_distributed_k5,5,5,True,20.0,130.109,13.211,0.408,ok
+Field_43_populated,C_distributed_k9,9,9,True,20.0,83.866,9.328,0.408,ok
+Field_43_populated,C_distributed_k16,16,16,True,20.0,55.712,6.969,0.408,ok
+Field_43_populated,C_distributed_k25,25,25,True,20.0,43.701,6.914,0.408,ok
+Field_43_populated,E_hybrid_adaptive,3,3,True,40.0,230.29,18.334,0.408,medium_or_elongated_field_3_to_5_distributed_interior_points_centroid_unsafe_prefer_max_interior_seed

@@ -1,0 +1,11 @@
+model_id,target,n_rows,load_ms,cold_128_ms,warm_128_ms,throughput_rows_per_s,max_abs_diff_vs_step4,repeat_diff,tol_check,rss_mb,non_finite,container_mem_limit_mb,python_version,torch_version
+S4_opt_xgboost_ph_clean,ph_clean,128,5030.972,5292.802,61.148,2093.3,0.0,0.0,True,498.86,0,2048,3.11.18,2.10.0+cpu
+S6_D01_oc_pct_clean,oc_pct_clean,128,881.827,1375.72,93.014,1376.1,8.94e-08,0.0,True,514.51,0,2048,3.11.18,2.10.0+cpu
+S5_A10_random_forest_oc_pct_clean,oc_pct_clean,128,333.267,408.125,74.815,1710.9,0.0,0.0,True,516.8,0,2048,3.11.18,2.10.0+cpu
+S7_M03,ph_clean,128,270.555,512.862,198.514,644.8,2.592e-07,0.0,True,527.77,0,2048,3.11.18,2.10.0+cpu
+S7_M03,oc_pct_clean,128,270.555,512.862,198.514,644.8,1.318e-07,0.0,True,527.77,0,2048,3.11.18,2.10.0+cpu
+S6_D01_ph_clean,ph_clean,128,185.369,217.496,30.353,4217.0,4.768e-07,0.0,True,527.77,0,2048,3.11.18,2.10.0+cpu
+S1_ridge_oc_pct_clean,oc_pct_clean,128,53.104,155.623,61.088,2095.3,0.0,0.0,True,527.98,0,2048,3.11.18,2.10.0+cpu
+S7_M05,ph_clean,128,259.079,453.798,192.579,664.7,2.592e-07,0.0,True,528.91,0,2048,3.11.18,2.10.0+cpu
+S7_M05,oc_pct_clean,128,259.079,453.798,192.579,664.7,1.318e-07,0.0,True,528.91,0,2048,3.11.18,2.10.0+cpu
+S6_D05_moddrop15_ph_clean,ph_clean,128,232.002,426.917,197.532,648.0,4.768e-07,0.0,True,529.14,0,2048,3.11.18,2.10.0+cpu

@@ -67,6 +67,11 @@ async def _create_index_job(
     task_name = _INDEX_TASK_MAP.get(index_type)
     if not task_name:
         raise HTTPException(status_code=400, detail=f"Unknown index type: {index_type}")
+
+    # Commit before dispatching Celery task so the worker can read the Job row immediately
+    await db.commit()
+    await db.refresh(job)
+
     try:
         from app.worker import celery_app
 

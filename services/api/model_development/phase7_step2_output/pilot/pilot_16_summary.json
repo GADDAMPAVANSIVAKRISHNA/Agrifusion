@@ -1,0 +1,66 @@
+{
+  "pilot_sites": 16,
+  "elapsed_seconds": 34.3,
+  "sat_rpc_errors": 0,
+  "era5_req_errors": 0,
+  "audit": {
+    "total_records": 16,
+    "unique_sample_uids": 16,
+    "duplicate_sample_uid_count": 0,
+    "complete_all_modalities": 14,
+    "partial_modality_availability": 2,
+    "failed_all_modalities": 0,
+    "temporal_leakage_audit": {
+      "future_sentinel1_acquisitions": 0,
+      "future_sentinel2_acquisitions": 0,
+      "future_landsat_acquisitions": 0,
+      "future_weather_observations": 0,
+      "future_sequence_items": 0,
+      "total_temporal_violations": 0
+    },
+    "predictor_allowlist_leak_count": 0,
+    "predictor_allowlist_leaks": [],
+    "modality_availability": {
+      "sentinel1_sar": {
+        "available_count": 16,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "sentinel2_optical": {
+        "available_count": 14,
+        "missing_count": 2,
+        "missing_pct": 12.5
+      },
+      "landsat_c2_l2": {
+        "available_count": 16,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "weather_windows": {
+        "available_count": 16,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "terrain_dem": {
+        "available_count": 16,
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    }
+  },
+  "states": {
+    "Madhya Pradesh": 2,
+    "Gujarat": 2,
+    "Andaman And Nicobar Islands": 2,
+    "Mizoram": 1,
+    "Meghalaya": 1,
+    "West Bengal": 1,
+    "Odisha": 1,
+    "Maharashtra": 1,
+    "Andhra Pradesh": 1,
+    "Himachal Pradesh": 1,
+    "Tamil Nadu": 1,
+    "Punjab": 1,
+    "Rajasthan": 1
+  }
+}

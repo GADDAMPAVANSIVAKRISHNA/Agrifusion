@@ -1,0 +1,5 @@
+target,algorithm,input_rows,input_predictor_count,transformed_feature_count,transformed_matrix_rank,rank_deficient,coefficient_count,finite_coefficient_count,max_absolute_coefficient,coefficient_std
+ph_clean,linear,7000,126,208,130,True,208,208,231.6023685371379,26.891690081016865
+ph_clean,ridge,7000,126,208,130,True,208,208,1.1504442317999204,0.20537845546546485
+oc_pct_clean,linear,7000,126,208,130,True,208,208,100.51517652733922,12.67866772943659
+oc_pct_clean,ridge,7000,126,208,130,True,208,208,0.3579072871176152,0.0736306939455972

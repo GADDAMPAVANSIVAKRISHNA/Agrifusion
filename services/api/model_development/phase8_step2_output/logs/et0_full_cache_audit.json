@@ -1,0 +1,103 @@
+{
+  "paired_cells": 830,
+  "paired_days": 75073,
+  "om_cols": [
+    "grid_key",
+    "start_date",
+    "end_date",
+    "rows_json",
+    "updated_at"
+  ],
+  "metrics": {
+    "et0_fao_mm": {
+      "n": 75073,
+      "bias_om_minus_gee": 0.9001,
+      "bias_gee_minus_om": -0.9001,
+      "mae": 0.9728,
+      "rmse": 1.214
+    },
+    "temperature_2m_mean": {
+      "n": 75073,
+      "bias_om_minus_gee": 0.0674,
+      "bias_gee_minus_om": -0.0674,
+      "mae": 0.7726,
+      "rmse": 1.1128
+    },
+    "precipitation_sum": {
+      "n": 75073,
+      "bias_om_minus_gee": -0.0042,
+      "bias_gee_minus_om": 0.0042,
+      "mae": 1.5586,
+      "rmse": 5.3797
+    },
+    "shortwave_radiation_sum": {
+      "n": 75073,
+      "bias_om_minus_gee": -0.2924,
+      "bias_gee_minus_om": 0.2924,
+      "mae": 1.6742,
+      "rmse": 2.3354
+    },
+    "vapor_pressure_deficit": {
+      "n": 75073,
+      "bias_om_minus_gee": -0.0792,
+      "bias_gee_minus_om": 0.0792,
+      "mae": 0.1977,
+      "rmse": 0.266
+    },
+    "relative_humidity_mean": {
+      "n": 75073,
+      "bias_om_minus_gee": 4.6879,
+      "bias_gee_minus_om": -4.6879,
+      "mae": 5.9943,
+      "rmse": 7.6457
+    },
+    "wind_speed_10m_max": {
+      "n": 75073,
+      "bias_om_minus_gee": 4.3099,
+      "bias_gee_minus_om": -4.3099,
+      "mae": 4.7268,
+      "rmse": 5.7963
+    },
+    "soil_moisture_0_7cm": {
+      "n": 75073,
+      "bias_om_minus_gee": 0.0062,
+      "bias_gee_minus_om": -0.0062,
+      "mae": 0.034,
+      "rmse": 0.0506
+    },
+    "soil_temperature_0_7cm": {
+      "n": 75073,
+      "bias_om_minus_gee": -0.1753,
+      "bias_gee_minus_om": 0.1753,
+      "mae": 1.1211,
+      "rmse": 1.5786
+    }
+  },
+  "et0_by_season": {
+    "Kharif (Jun-Oct)": {
+      "n": 14882,
+      "bias_om_minus_gee": 0.6367,
+      "bias_gee_minus_om": -0.6367,
+      "mae": 0.7727,
+      "rmse": 0.9738
+    },
+    "Rabi (Nov-Mar)": {
+      "n": 40724,
+      "bias_om_minus_gee": 0.8761,
+      "bias_gee_minus_om": -0.8761,
+      "mae": 0.9092,
+      "rmse": 1.0977
+    },
+    "Zaid (Apr-May)": {
+      "n": 19467,
+      "bias_om_minus_gee": 1.1517,
+      "bias_gee_minus_om": -1.1517,
+      "mae": 1.2589,
+      "rmse": 1.5614
+    }
+  },
+  "et0_means": {
+    "gee_mean_mm_d": 3.9987,
+    "om_mean_mm_d": 4.8989
+  }
+}

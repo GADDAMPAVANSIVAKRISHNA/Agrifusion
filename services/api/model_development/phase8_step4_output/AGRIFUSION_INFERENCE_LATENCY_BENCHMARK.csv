@@ -1,0 +1,9 @@
+model_id,runtime_id,cold_single_ms,warm_single_median_ms,warm_single_p95_ms,bs1_total_128_ms,bs8_total_128_ms,bs32_total_128_ms,bs64_total_128_ms,bs128_total_128_ms,throughput_bs64_rows_per_s
+S4_opt_xgboost_ph_clean,python311_tabular,3.63,2.195,3.619,299.024,47.736,16.163,9.57,8.146,13375.1
+S6_D01_oc_pct_clean,python314_torch,1.001,1.001,1.43,56.46,8.176,4.709,1.373,2.299,93226.5
+S5_A10_random_forest_oc_pct_clean,python311_tabular,23.985,27.899,34.844,3895.209,398.599,106.424,65.809,37.015,1945.0
+S7_M03,python314_torch,7.569,6.684,9.154,801.204,168.286,54.909,34.016,29.947,3762.9
+S6_D01_ph_clean,python314_torch,0.796,0.767,1.013,51.396,7.344,2.524,1.439,1.028,88950.7
+S1_ridge_oc_pct_clean,python311_tabular,0.417,0.28,0.447,33.906,4.069,1.541,0.633,0.34,202211.7
+S7_M05,python314_torch,8.29,8.405,9.05,993.983,160.939,74.81,40.435,33.704,3165.6
+S6_D05_moddrop15_ph_clean,python314_torch,6.804,6.607,10.118,740.473,158.533,51.917,33.847,30.454,3781.7

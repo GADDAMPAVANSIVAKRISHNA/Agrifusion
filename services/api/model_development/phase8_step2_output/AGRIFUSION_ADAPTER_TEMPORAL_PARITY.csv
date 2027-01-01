@@ -1,0 +1,4 @@
+sensor,cap_t_max,dev_8500_max_raw_len,dev_8500_truncated_rows,dev_8500_missing_rows,fixture_n,fixture_truncated_rows,values_match,values_max_abs_diff,channel_mask_exact,pad_mask_exact,time_offsets_exact,avail_mask_exact,lengths_exact,ls_qa_masked_lt_neg5c_adapter,ls_qa_masked_lt_neg5c_ref
+s1,5,5,0,78,160,0,True,0.0,True,True,True,True,True,0,0
+s2,32,99,62,97,160,15,True,0.0,True,True,True,True,True,0,0
+ls,24,24,0,87,160,0,True,0.0,True,True,True,True,True,4,4

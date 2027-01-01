@@ -1,0 +1,12 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at_utc": "2026-12-12T11:23:06.641800+00:00",
+  "phase": "Phase 6 Step 5 - Multimodal Feature Ablation",
+  "source_fused_parquet": "services/api/data/features/stage_10000_fusion_v1.0.0/agrifusion_fused_10000_v1.0.0.parquet",
+  "source_fused_sha256": "149a4eff4d3ebfb35b09cd9b2022faae5e70aa53b7028230f992ba8c6fae80f6",
+  "master_split_manifest": "services/api/data/features/stage_10000_splits_v1.0.0/AGRIFUSION_MASTER_SPLIT_MANIFEST.parquet",
+  "master_split_sha256": "12fcbee69f327247e1da848e29da98b418d6eac7cd3bab2ce7b070d2028154de",
+  "predictor_schema_sha256": "be86839d0d791b229cca2b9933aa9927dce753daa6c465624c1a4f2643a65ef6",
+  "prior_step4_checksums_sha256": "4f6b8b4b790b9e68227119311f5be8c9202b08426b9b0cff335d52cba3b555f5",
+  "independent_test_locked": true
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "6.7.0",
+  "best_joint_model": "M03",
+  "best_mt_by_target": {
+    "ph_clean": "M03_cap",
+    "oc_pct_clean": "M02"
+  },
+  "artifacts": [
+    {
+      "experiment_id": "M01",
+      "seed": 42,
+      "param_count": 14242,
+      "model_dir": "services/api/model_development/phase6_step7_output/models/M01_s42",
+      "reload_max_abs_diff": {
+        "ph_clean": 0.0,
+        "oc_pct_clean": 0.0
+      }
+    },
+    {
+      "experiment_id": "M02",
+      "seed": 42,
+      "param_count": 48546,
+      "model_dir": "services/api/model_development/phase6_step7_output/models/M02_s42",
+      "reload_max_abs_diff": {
+        "ph_clean": 0.0,
+        "oc_pct_clean": 0.0
+      }
+    },
+    {
+      "experiment_id": "M03",
+      "seed": 42,
+      "param_count": 54405,
+      "model_dir": "services/api/model_development/phase6_step7_output/models/M03_s42",
+      "reload_max_abs_diff": {
+        "ph_clean": 0.0,
+        "oc_pct_clean": 0.0
+      }
+    },
+    {
+      "experiment_id": "M03_cap",
+      "seed": 42,
+      "param_count": 88857,
+      "model_dir": "services/api/model_development/phase6_step7_output/models/M03_cap_s42",
+      "reload_max_abs_diff": {
+        "ph_clean": 0.0,
+        "oc_pct_clean": 0.0
+      }
+    },
+    {
+      "experiment_id": "M04",
+      "seed": 42,
+      "param_count": 88709,
+      "model_dir": "services/api/model_development/phase6_step7_output/models/M04_s42",
+      "reload_max_abs_diff": {
+        "ph_clean": 0.0,
+        "oc_pct_clean": 0.0
+      }
+    },
+    {
+      "experiment_id": "M05",
+      "seed": 42,
+      "param_count": 88709,
+      "model_dir": "services/api/model_development/phase6_step7_output/models/M05_s42",
+      "reload_max_abs_diff": {
+        "ph_clean": 0.0,
+        "oc_pct_clean": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "algorithm": "linear",
+    "coefficient_count": 208,
+    "coefficient_std": 26.891690081016865,
+    "finite_coefficient_count": 208,
+    "input_predictor_count": 126,
+    "input_rows": 7000,
+    "max_absolute_coefficient": 231.6023685371379,
+    "rank_deficient": true,
+    "target": "ph_clean",
+    "transformed_feature_count": 208,
+    "transformed_matrix_rank": 130
+  },
+  {
+    "algorithm": "ridge",
+    "coefficient_count": 208,
+    "coefficient_std": 0.20537845546546485,
+    "finite_coefficient_count": 208,
+    "input_predictor_count": 126,
+    "input_rows": 7000,
+    "max_absolute_coefficient": 1.1504442317999204,
+    "rank_deficient": true,
+    "target": "ph_clean",
+    "transformed_feature_count": 208,
+    "transformed_matrix_rank": 130
+  },
+  {
+    "algorithm": "linear",
+    "coefficient_count": 208,
+    "coefficient_std": 12.67866772943659,
+    "finite_coefficient_count": 208,
+    "input_predictor_count": 126,
+    "input_rows": 7000,
+    "max_absolute_coefficient": 100.51517652733922,
+    "rank_deficient": true,
+    "target": "oc_pct_clean",
+    "transformed_feature_count": 208,
+    "transformed_matrix_rank": 130
+  },
+  {
+    "algorithm": "ridge",
+    "coefficient_count": 208,
+    "coefficient_std": 0.0736306939455972,
+    "finite_coefficient_count": 208,
+    "input_predictor_count": 126,
+    "input_rows": 7000,
+    "max_absolute_coefficient": 0.3579072871176152,
+    "rank_deficient": true,
+    "target": "oc_pct_clean",
+    "transformed_feature_count": 208,
+    "transformed_matrix_rank": 130
+  }
+]

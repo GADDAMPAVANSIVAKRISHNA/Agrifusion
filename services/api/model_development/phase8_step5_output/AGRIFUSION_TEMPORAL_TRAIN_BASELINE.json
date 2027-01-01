@@ -1,0 +1,54 @@
+{
+  "source_split": "train_only",
+  "n_train_rows": 7000,
+  "sensors": {
+    "s1": {
+      "cap": 5,
+      "missing_pct": 0.729,
+      "truncated_pct": 0.0,
+      "length_quantiles": {
+        "p05": 2.0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "max": 5
+      },
+      "latest_obs_age_days_quantiles": {
+        "p50": 3.0,
+        "p90": 10.0,
+        "p99": 32.0
+      }
+    },
+    "s2": {
+      "cap": 32,
+      "missing_pct": 1.057,
+      "truncated_pct": 0.771,
+      "length_quantiles": {
+        "p05": 2.0,
+        "p50": 7.0,
+        "p95": 20.0,
+        "max": 99
+      },
+      "latest_obs_age_days_quantiles": {
+        "p50": 3.0,
+        "p90": 18.0,
+        "p99": 38.0
+      }
+    },
+    "ls": {
+      "cap": 24,
+      "missing_pct": 1.0,
+      "truncated_pct": 0.0,
+      "length_quantiles": {
+        "p05": 2.0,
+        "p50": 6.0,
+        "p95": 16.0,
+        "max": 24
+      },
+      "latest_obs_age_days_quantiles": {
+        "p50": 6.0,
+        "p90": 26.0,
+        "p99": 50.71
+      }
+    }
+  }
+}

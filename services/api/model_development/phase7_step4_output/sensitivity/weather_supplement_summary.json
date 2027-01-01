@@ -1,0 +1,75 @@
+{
+  "generated_at_utc": "2026-12-19T05:09:39.999005+00:00",
+  "gee_project": "agrifusion-513805",
+  "dataset": "ECMWF/ERA5_LAND/DAILY_AGGR",
+  "protected_targets_accessed": false,
+  "initial_terrestrial_sites_previously_cached_90d": 543,
+  "initial_terrestrial_sites_missing_d90": 403,
+  "unique_grids_queried": 122,
+  "rpcs_executed_this_run": 13,
+  "records_fetched_this_run": 122,
+  "rpc_log_entries_total": 13,
+  "remaining_missing_terrestrial_sites": 0,
+  "inclusive_parity_max_abs_diff": 0.0,
+  "stats_shifted_90d": {
+    "mode": "shifted_90d",
+    "total_rows": 948,
+    "terrestrial_rows": 946,
+    "offshore_rows": 2,
+    "valid_obs_90d_or_89d_min": 90,
+    "valid_obs_90d_or_89d_max": 90,
+    "valid_obs_30d_min": 30,
+    "valid_obs_30d_max": 30,
+    "future_or_day0_violations": 0,
+    "nan_cells_terrestrial_34cols": 0
+  },
+  "stats_truncated_89d": {
+    "mode": "truncated_89d",
+    "total_rows": 948,
+    "terrestrial_rows": 946,
+    "offshore_rows": 2,
+    "valid_obs_90d_or_89d_min": 89,
+    "valid_obs_90d_or_89d_max": 89,
+    "valid_obs_30d_min": 29,
+    "valid_obs_30d_max": 29,
+    "future_or_day0_violations": 0,
+    "nan_cells_terrestrial_34cols": 0
+  },
+  "feature_shift_vs_inclusive": {
+    "wx_7d_temp_mean_c": {
+      "shifted90_minus_inclusive_mae": 0.2547906976744188,
+      "shifted90_minus_inclusive_max_abs": 0.9670000000000005,
+      "truncated89_minus_inclusive_mae": 0.1745105708245244,
+      "truncated89_minus_inclusive_max_abs": 0.8060000000000009
+    },
+    "wx_30d_temp_mean_c": {
+      "shifted90_minus_inclusive_mae": 0.1114059196617336,
+      "shifted90_minus_inclusive_max_abs": 0.379999999999999,
+      "truncated89_minus_inclusive_mae": 0.07297674418604648,
+      "truncated89_minus_inclusive_max_abs": 0.23300000000000054
+    },
+    "wx_90d_temp_mean_c": {
+      "shifted90_minus_inclusive_mae": 0.06761627906976748,
+      "shifted90_minus_inclusive_max_abs": 0.23700000000000188,
+      "truncated89_minus_inclusive_mae": 0.04255391120507398,
+      "truncated89_minus_inclusive_max_abs": 0.120000000000001
+    },
+    "wx_90d_precip_sum_mm": {
+      "shifted90_minus_inclusive_mae": 4.734566596194503,
+      "shifted90_minus_inclusive_max_abs": 75.49000000000001,
+      "truncated89_minus_inclusive_mae": 4.216173361522198,
+      "truncated89_minus_inclusive_max_abs": 75.49000000000001
+    },
+    "wx_30d_precip_sum_mm": {
+      "shifted90_minus_inclusive_mae": 4.74754756871036,
+      "shifted90_minus_inclusive_max_abs": 75.46999999999997,
+      "truncated89_minus_inclusive_mae": 4.216606765327696,
+      "truncated89_minus_inclusive_max_abs": 75.48000000000002
+    }
+  },
+  "outputs": {
+    "sqlite_checkpoint": "services\\api\\model_development\\phase7_step4_output\\checkpoints\\confirmatory_era5_step4_supplement.sqlite",
+    "wx_90d_shifted_parquet": "services\\api\\model_development\\phase7_step4_output\\sensitivity\\confirmatory_wx_90d_shifted.parquet",
+    "wx_89d_truncated_parquet": "services\\api\\model_development\\phase7_step4_output\\sensitivity\\confirmatory_wx_89d_truncated.parquet"
+  }
+}

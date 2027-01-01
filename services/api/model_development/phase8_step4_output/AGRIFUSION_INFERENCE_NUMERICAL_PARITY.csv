@@ -1,0 +1,11 @@
+model_id,target,runtime_id,n_attempted,n_executed,n_comparable,n_suppressed_by_policy,max_abs_diff,mean_abs_diff,max_rel_diff,rms_diff,exact_match_count,tolerance_pass_count,tolerance_fail_count,step8_val0_abs_diff,step8_val0_passed,same_process_rep_diff,bs1_vs_bs64_diff,thread_1v2_diff,non_finite_count,physically_implausible_count,shape_and_order_consistent,tolerance
+S4_opt_xgboost_ph_clean,ph_clean,python311_tabular,128,128,128,0,0.0,0.0,0.0,0.0,128,128,0,0.0,True,0.0,0.0,0.0,0,0,True,1e-06
+S6_D01_oc_pct_clean,oc_pct_clean,python314_torch,128,128,128,0,9.51e-08,3.13e-08,2.426e-07,3.51e-08,0,128,0,5.09e-08,True,0.0,1.192e-07,0.0,0,0,True,1e-05
+S5_A10_random_forest_oc_pct_clean,oc_pct_clean,python311_tabular,128,128,128,128,0.0,0.0,0.0,0.0,128,128,0,0.0,True,0.0,0.0,0.0,0,0,True,1e-06
+S7_M03,ph_clean,python314_torch,128,128,128,0,0.0,0.0,0.0,0.0,128,128,0,8.91e-08,True,0.0,3.888e-07,0.0,0,0,True,1e-05
+S7_M03,oc_pct_clean,python314_torch,128,128,128,0,0.0,0.0,0.0,0.0,128,128,0,4.94e-08,True,0.0,3.888e-07,0.0,0,0,True,1e-05
+S6_D01_ph_clean,ph_clean,python314_torch,128,128,128,0,3.668e-07,1.354e-07,4.93e-08,1.677e-07,0,128,0,6.06e-08,True,0.0,9.537e-07,0.0,0,0,True,1e-05
+S1_ridge_oc_pct_clean,oc_pct_clean,python311_tabular,128,128,128,128,0.0,0.0,0.0,0.0,128,128,0,3.99e-08,True,0.0,0.0,0.0,0,0,True,1e-06
+S7_M05,ph_clean,python314_torch,128,128,128,0,0.0,0.0,0.0,0.0,128,128,0,6.48e-08,True,0.0,3.888e-07,0.0,0,0,True,1e-05
+S7_M05,oc_pct_clean,python314_torch,128,128,128,0,0.0,0.0,0.0,0.0,128,128,0,0.0,True,0.0,3.888e-07,0.0,0,0,True,1e-05
+S6_D05_moddrop15_ph_clean,ph_clean,python314_torch,128,128,128,0,4.311e-07,1.544e-07,6.77e-08,1.859e-07,0,128,0,1.998e-07,True,0.0,4.768e-07,0.0,0,0,True,1e-05

@@ -14,20 +14,24 @@ Runs on the `ml-processor` service via the dedicated "ml" Celery queue.
 
 from __future__ import annotations
 
+import os
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
+
 # ftw-tools 1.4.3 imports AugmentationSequential from torchgeo.transforms,
 # but it was removed in torchgeo ≥0.7. Patch it in from kornia before any
 # ftw import so the import chain doesn't break.
-import torchgeo.transforms as _tgt
-from kornia.augmentation import AugmentationSequential as _AS
+import torchgeo.transforms as _tgt  # noqa: E402
+from kornia.augmentation import AugmentationSequential as _AS  # noqa: E402
 
 if not hasattr(_tgt, "AugmentationSequential"):
     _tgt.AugmentationSequential = _AS
 
-import os
-import tempfile
-import uuid
-from datetime import date, datetime, timezone
-from pathlib import Path
+import inspect  # noqa: E402
+import tempfile  # noqa: E402
+import uuid  # noqa: E402
+from datetime import date, datetime, timezone  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 import numpy as np
 import pyproj
@@ -181,7 +185,15 @@ def _stack_bitemporal(
 
 
 def _ensure_model_checkpoint() -> str:
-    """Ensure FTW model checkpoint is available locally. Download from MinIO if needed."""
+    """Ensure FTW model checkpoint is available locally.
+
+    Checks local cache first, then MinIO/Silo object storage. If the object
+    is not yet seeded in MinIO/Silo, downloads the official FTW checkpoint
+    from ``settings.ftw_model_url`` and uploads it to MinIO/Silo.
+    """
+    import httpx
+    from minio.error import S3Error
+
     from app.core.config import settings
 
     cache_dir = Path(settings.ftw_model_cache_dir)
@@ -194,11 +206,65 @@ def _ensure_model_checkpoint() -> str:
         logger.info("model_cache_hit", path=str(local_path))
         return str(local_path)
 
-    logger.info("downloading_model", minio_path=settings.ftw_model_path)
     client = get_minio_client()
-    client.fget_object(MINIO_BUCKET, settings.ftw_model_path, str(local_path))
-    logger.info("model_downloaded", path=str(local_path))
+    try:
+        logger.info("downloading_model", minio_path=settings.ftw_model_path)
+        client.fget_object(MINIO_BUCKET, settings.ftw_model_path, str(local_path))
+        logger.info("model_downloaded", path=str(local_path))
+        return str(local_path)
+    except S3Error as err:
+        if err.code != "NoSuchKey" or not settings.ftw_model_url:
+            raise
+
+    logger.info(
+        "seeding_model_from_upstream",
+        url=settings.ftw_model_url,
+        minio_path=settings.ftw_model_path,
+    )
+    tmp_path = cache_dir / f".{model_filename}.part"
+    try:
+        with httpx.stream(
+            "GET", settings.ftw_model_url, follow_redirects=True, timeout=300.0
+        ) as resp:
+            resp.raise_for_status()
+            with open(tmp_path, "wb") as f:
+                for chunk in resp.iter_bytes(chunk_size=1024 * 1024):
+                    f.write(chunk)
+        os.replace(tmp_path, local_path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+
+    client.fput_object(MINIO_BUCKET, settings.ftw_model_path, str(local_path))
+    logger.info("model_seeded_to_minio", minio_path=settings.ftw_model_path)
     return str(local_path)
+
+
+def _load_ftw_task(checkpoint_path: str):
+    """Load an FTW segmentation checkpoint safely on CPU.
+
+    Handles v3.x checkpoints whose ``_class_path`` points to
+    ``ftw_tools.training.trainers.CustomSemanticSegmentationTask`` while
+    ``ftw-tools==1.4.3`` exposes the class under ``ftw.trainers``.
+    """
+    import torch
+    from ftw.trainers import CustomSemanticSegmentationTask
+
+    try:
+        return CustomSemanticSegmentationTask.load_from_checkpoint(
+            checkpoint_path, map_location="cpu"
+        )
+    except (ValueError, KeyError, RuntimeError):
+        ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+        hparams = dict(ckpt.get("hyper_parameters") or {})
+        valid_params = (
+            set(inspect.signature(CustomSemanticSegmentationTask.__init__).parameters)
+            - {"self"}
+        )
+        filtered = {k: v for k, v in hparams.items() if k in valid_params}
+        task = CustomSemanticSegmentationTask(**filtered)
+        task.load_state_dict(ckpt["state_dict"], strict=True)
+        return task
 
 
 def _run_ftw_inference(
@@ -240,10 +306,10 @@ def _run_ftw_inference(
 
     logger.info("ftw_input_size", height=input_height, width=input_width)
 
-    # ── Determine patch size ──
+    # ── Determine patch size (cap at 512 on CPU to bound memory) ──
     resize_factor = 2
     patch_size = None
-    for step in [1024, 512, 256, 128]:
+    for step in [512, 256, 128]:
         if step <= min(input_height, input_width):
             patch_size = step
             break
@@ -257,9 +323,7 @@ def _run_ftw_inference(
 
     # ── Load model ──
     tic = time.time()
-    task = CustomSemanticSegmentationTask.load_from_checkpoint(
-        checkpoint_path, map_location="cpu"
-    )
+    task = _load_ftw_task(checkpoint_path)
     task.freeze()
     model = task.model.eval()
 
@@ -272,7 +336,7 @@ def _run_ftw_inference(
     dataloader = DataLoader(
         dataset,
         sampler=sampler,
-        batch_size=2,
+        batch_size=1 if patch_size >= 512 else 2,
         num_workers=0,
         collate_fn=stack_samples,
     )
@@ -314,12 +378,27 @@ def _run_ftw_inference(
             pright = right - padding
             ptop = top + padding
             pbottom = bottom - padding
-            dest_h, dest_w = output_mask[ptop:pbottom, pleft:pright].shape
+
+            # Clamp to output_mask bounds so negative edge-patch offsets
+            # don't become Python wrap-around slices and drop image rows.
+            valid_pleft = max(0, pleft)
+            valid_ptop = max(0, ptop)
+            valid_pright = min(input_width, pright)
+            valid_pbottom = min(input_height, pbottom)
+
+            if valid_pright <= valid_pleft or valid_pbottom <= valid_ptop:
+                continue
+
+            src_left = padding + (valid_pleft - pleft)
+            src_top = padding + (valid_ptop - ptop)
+            dest_h = valid_pbottom - valid_ptop
+            dest_w = valid_pright - valid_pleft
+
             inp = predictions[i][
-                padding : padding + dest_h,
-                padding : padding + dest_w,
+                src_top : src_top + dest_h,
+                src_left : src_left + dest_w,
             ]
-            output_mask[ptop:pbottom, pleft:pright] = inp
+            output_mask[valid_ptop:valid_pbottom, valid_pleft:valid_pright] = inp
 
     # ── Save output ──
     profile.update(

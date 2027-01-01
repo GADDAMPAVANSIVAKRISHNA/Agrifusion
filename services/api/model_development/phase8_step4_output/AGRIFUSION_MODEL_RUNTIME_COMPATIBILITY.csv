@@ -1,0 +1,9 @@
+model_id,tier,runtime_id,loader_kind,raw_features,transformed_dim,sequences,targets,param_count,research_only,production_approved
+S4_opt_xgboost_ph_clean,tier_1_primary,python311_tabular,xgboost_native_json,126,130,none,ph_clean,,False,False
+S6_D01_oc_pct_clean,tier_1_primary,python314_torch,pytorch_state_dict_weights_only,44,48,none,oc_pct_clean,5441.0,False,False
+S5_A10_random_forest_oc_pct_clean,tier_3_research_comparison_only,python311_tabular,sklearn_joblib_trusted_local,44,48,none,oc_pct_clean,,True,False
+S7_M03,tier_2_advanced_multimodal,python314_torch,pytorch_state_dict_weights_only,44,48,"s1,s2,ls","ph_clean,oc_pct_clean",54405.0,False,False
+S6_D01_ph_clean,tier_1_primary,python314_torch,pytorch_state_dict_weights_only,44,48,none,ph_clean,5441.0,False,False
+S1_ridge_oc_pct_clean,tier_3_research_comparison_only,python311_tabular,sklearn_joblib_trusted_local,126,208,none,oc_pct_clean,,True,False
+S7_M05,tier_2_advanced_multimodal,python314_torch,pytorch_state_dict_weights_only,44,48,"s1,s2,ls","ph_clean,oc_pct_clean",88709.0,False,False
+S6_D05_moddrop15_ph_clean,tier_2_advanced_multimodal,python314_torch,pytorch_state_dict_weights_only,44,48,"s1,s2,ls",ph_clean,49988.0,False,False

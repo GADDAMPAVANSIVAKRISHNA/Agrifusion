@@ -184,7 +184,7 @@ export interface FieldImportResult {
 
 // ── Index Configuration ──────────────────────────────────────────────
 
-export type IndexType = "NDVI" | "EVI" | "SAVI" | "NDWI";
+export type IndexType = "NDVI" | "EVI" | "SAVI" | "NDWI" | "NDMI";
 
 export interface IndexConfig {
     label: string;
@@ -225,14 +225,22 @@ export const INDEX_CONFIG: Record<IndexType, IndexConfig> = {
     NDWI: {
         label: "NDWI",
         colormap: "rdbu",
-        rescaleMin: -0.5,
-        rescaleMax: 0.5,
+        rescaleMin: -1.0,
+        rescaleMax: 1.0,
         gradient: "var(--ramp-water)",
-        threshold: 0.0,
+        threshold: -0.85,
+    },
+    NDMI: {
+        label: "NDMI",
+        colormap: "rdbu",
+        rescaleMin: -0.6,
+        rescaleMax: 0.8,
+        gradient: "var(--ramp-water)",
+        threshold: -0.1,
     },
 };
 
-export const ALL_INDEX_TYPES: IndexType[] = ["NDVI", "EVI", "SAVI", "NDWI"];
+export const ALL_INDEX_TYPES: IndexType[] = ["NDVI", "EVI", "SAVI", "NDWI", "NDMI"];
 
 // ── Monitoring Types ─────────────────────────────────────────────────
 
@@ -624,6 +632,76 @@ export const detectionApi = {
 
 // ── Weather ──────────────────────────────────────────────────────
 
+export interface WeatherWindowMetrics {
+    window_days: number;
+    period_start: string;
+    period_end: string;
+    available: boolean;
+    coverage_days: number;
+    expected_days: number;
+    missing_days: number;
+    temp_mean_c: number | null;
+    temp_min_c: number | null;
+    temp_max_c: number | null;
+    precip_sum_mm: number | null;
+    rain_days: number | null;
+    dry_days: number | null;
+    rh_mean_pct: number | null;
+    wind_speed_max_mean_kmh: number | null;
+    solar_radiation_sum_mj_m2: number | null;
+    et0_sum_mm: number | null;
+    water_balance_mm: number | null;
+    vpd_mean_kpa: number | null;
+    gdd_sum_c_days: number | null;
+    soil_temp_0_7cm_mean_c: number | null;
+    soil_moisture_0_7cm_mean: number | null;
+    soil_moisture_7_28cm_mean: number | null;
+    soil_moisture_28_100cm_mean: number | null;
+    heat_stress_days_gt35c: number | null;
+    cold_exposure_days_lt10c: number | null;
+    frost_days_lt0c: number | null;
+}
+
+export interface WeatherWindowsResponse {
+    field_id: string;
+    reference_date: string;
+    source: string;
+    source_type: string;
+    spatial_resolution_km: number;
+    regional_disclaimer: string;
+    windows: Record<string, WeatherWindowMetrics>;
+}
+
+export interface FieldTerrain {
+    field_id: string;
+    dem_source: string;
+    crs_epsg: number;
+    resolution_m: number;
+    local_context_km: number;
+    elevation_m: number | null;
+    elevation_median_m: number | null;
+    elevation_min_m: number | null;
+    elevation_max_m: number | null;
+    elevation_stddev_m: number | null;
+    relief_m: number | null;
+    slope_deg: number | null;
+    slope_pct: number | null;
+    aspect_deg: number | null;
+    northness: number | null;
+    eastness: number | null;
+    tri_m: number | null;
+    tpi_150m: number | null;
+    tpi_300m: number | null;
+    profile_curvature: number | null;
+    plan_curvature: number | null;
+    mean_curvature: number | null;
+    twi_mean: number | null;
+    landform_class: string | null;
+    drainage_proxy_label: string | null;
+    warnings: string[];
+    computed_at: string | null;
+}
+
 export const weatherApi = {
     get: (fieldId: string, startDate: string, endDate: string, includeForecast = true) =>
         apiFetch<WeatherResponse>(
@@ -631,11 +709,22 @@ export const weatherApi = {
         ),
     summary: (fieldId: string, days = 30) =>
         apiFetch<WeatherSummary>(`/fields/${fieldId}/weather/summary?days=${days}`),
+    windows: (fieldId: string, referenceDate?: string) =>
+        apiFetch<WeatherWindowsResponse>(
+            `/fields/${fieldId}/weather/windows${referenceDate ? `?reference_date=${encodeURIComponent(referenceDate)}` : ""}`,
+        ),
     backfill: (fieldId: string, days = 90) =>
         apiFetch<{ field_id: string; status: string; message: string }>(
             `/fields/${fieldId}/weather/backfill`,
             { method: "POST", body: JSON.stringify({ days }) },
         ),
+};
+
+export const terrainApi = {
+    get: (fieldId: string, refresh = false) =>
+        apiFetch<FieldTerrain>(`/fields/${fieldId}/terrain${refresh ? "?refresh=true" : ""}`),
+    refresh: (fieldId: string) =>
+        apiFetch<FieldTerrain>(`/fields/${fieldId}/terrain/refresh`, { method: "POST" }),
 };
 
 // ── Share Types ──────────────────────────────────────────────────
@@ -785,6 +874,7 @@ export interface CropSuitabilityItem {
     score: number;
     rating: string;
     limiting_factors: string[];
+    recommended_season?: string;
 }
 
 export interface CropSuitabilityResponse {
@@ -792,25 +882,34 @@ export interface CropSuitabilityResponse {
     field_crop_type: string | null;
     field_crop_suitability: CropSuitabilityItem | null;
     weather_available: boolean;
+    is_preliminary?: boolean;
+    season?: string;
+    irrigated?: boolean;
     message: string | null;
+    disclaimer?: string;
 }
 
 export interface NutrientContextResponse {
     zone_class: string;
     confidence: number;
+    rule_score?: number;
+    input_data_quality?: number | null;
+    classification_basis?: string;
     factors: string[];
     interpretation: string;
     disclaimer: string;
 }
 
 export interface CarbonEstimateResponse {
-    current_soc_t_ha: number | null;
-    topsoil_soc_t_ha: number | null;
-    saturation_t_ha: number | null;
+    current_soc_stock_t_ha: number | null;
+    topsoil_soc_stock_t_ha: number | null;
+    estimated_soc_saturation_t_ha: number | null;
     saturation_pct: number | null;
-    seq_potential_low_t_ha_yr: number | null;
-    seq_potential_high_t_ha_yr: number | null;
+    sequestration_potential_low_t_ha: number | null;
+    sequestration_potential_high_t_ha: number | null;
     climate_zone: string | null;
+    status?: string;
+    unavailable_reason?: string | null;
     disclaimer: string;
 }
 
@@ -821,6 +920,69 @@ export interface SoilWeatherStressResponse {
     awc_rootzone_mm: number | null;
     water_balance_30d_mm: number | null;
     factors: string[];
+}
+
+export interface ShcNutrientMedianStats {
+    n: number;
+    median: number;
+    p25: number;
+    p75: number;
+    min: number;
+    max: number;
+    unit: string;
+    ml_tier: string;
+}
+
+export interface ShcVillageAggregateSummary {
+    year: string;
+    state_name: string;
+    district_name: string;
+    block_name: string;
+    village_name: string;
+    village_code: string;
+    spatial_granularity: string;
+    has_gps: boolean;
+    total_macro_samples: number | null;
+    n_low: number | null;
+    n_medium: number | null;
+    n_high: number | null;
+    p_low: number | null;
+    p_medium: number | null;
+    p_high: number | null;
+    k_low: number | null;
+    k_medium: number | null;
+    k_high: number | null;
+    oc_low: number | null;
+    oc_medium: number | null;
+    oc_high: number | null;
+    ph_acidic: number | null;
+    ph_neutral: number | null;
+    ph_alkaline: number | null;
+    source: string;
+    licence: string;
+}
+
+export interface ShcFieldContextResponse {
+    field_id: string;
+    field_centroid: { latitude: number; longitude: number };
+    search_radius_km: number;
+    slusi_sample_count: number;
+    slusi_ml_eligible_count: number;
+    nearest_sample_km: number | null;
+    cycles: Record<string, number>;
+    districts_in_radius: Array<{
+        state_code: string;
+        state_name: string | null;
+        district_code: string;
+        district_name: string | null;
+        count: number;
+    }>;
+    nutrient_medians: Record<string, ShcNutrientMedianStats>;
+    village_aggregates: ShcVillageAggregateSummary[];
+    p_and_k_advisory: string;
+    sources: string[];
+    limitations: string[];
+    separation_notice: string;
 }
 
 export const soilApi = {
@@ -834,14 +996,441 @@ export const soilApi = {
         }),
     getSamplingZones: (fieldId: string) =>
         apiFetch<SamplingZonesResponse>(`/fields/${fieldId}/soil/sampling-zones`),
-    getCropSuitability: (fieldId: string) =>
-        apiFetch<CropSuitabilityResponse>(`/fields/${fieldId}/soil/crop-suitability`),
+    getCropSuitability: (fieldId: string, season: string = "all", irrigated: boolean = true) =>
+        apiFetch<CropSuitabilityResponse>(
+            `/fields/${fieldId}/soil/crop-suitability?season=${encodeURIComponent(season)}&irrigated=${irrigated}`,
+        ),
     getNutrientContext: (fieldId: string) =>
         apiFetch<NutrientContextResponse>(`/fields/${fieldId}/soil/nutrient-context`),
     getCarbon: (fieldId: string) =>
         apiFetch<CarbonEstimateResponse>(`/fields/${fieldId}/soil/carbon`),
     getWeatherStress: (fieldId: string) =>
         apiFetch<SoilWeatherStressResponse>(`/fields/${fieldId}/soil/weather-stress`),
+    getShcContext: (fieldId: string, radiusKm: number = 25) =>
+        apiFetch<ShcFieldContextResponse>(`/fields/${fieldId}/soil/shc-context?radius_km=${radiusKm}`),
+};
+
+// ── Sentinel-1 SAR ───────────────────────────────────────────────
+
+export interface SarSceneDiscoveryItem {
+    scene_id: string;
+    date: string;
+    datetime: string | null;
+    platform: string | null;
+    instrument_mode: string;
+    orbit_state: "ascending" | "descending" | string;
+    relative_orbit: number | null;
+    absolute_orbit: number | null;
+    resolution_m: number;
+    polarizations: string[];
+}
+
+export interface SarObservation {
+    id: string;
+    field_id: string;
+    scene_id: string;
+    acquisition_date: string;
+    acquisition_datetime: string | null;
+    platform: string | null;
+    instrument_mode: string;
+    orbit_state: string;
+    relative_orbit: number | null;
+    absolute_orbit: number | null;
+    incidence_angle_deg: number | null;
+    spatial_resolution_m: number;
+    polarizations: string;
+    vv_linear_mean: number | null;
+    vh_linear_mean: number | null;
+    vv_db_mean: number | null;
+    vv_db_median: number | null;
+    vv_db_stddev: number | null;
+    vh_db_mean: number | null;
+    vh_db_median: number | null;
+    vh_db_stddev: number | null;
+    vv_vh_ratio_linear: number | null;
+    vh_vv_ratio_linear: number | null;
+    vv_vh_diff_db: number | null;
+    rvi_mean: number | null;
+    rvi_median: number | null;
+    rvi_p10: number | null;
+    rvi_p90: number | null;
+    rvi_stddev: number | null;
+    delta_vv_db: number | null;
+    delta_vh_db: number | null;
+    delta_rvi: number | null;
+    valid_pixel_pct: number | null;
+    radar_vegetation_proxy: string | null;
+    radar_moisture_proxy: string | null;
+    vv_tile_url: string | null;
+    vh_tile_url: string | null;
+    rvi_tile_url: string | null;
+    provider: string;
+    preprocessing_summary: string;
+    speckle_filter: string;
+}
+
+export interface SarTimeSeriesResponse {
+    field_id: string;
+    count: number;
+    orbits_present: Array<{ orbit_state: string; relative_orbit: number | null; count: number }>;
+    provider_info: {
+        name: string;
+        licence: string;
+        backscatter_convention: string;
+        native_domain: string;
+        applied_upstream: string[];
+        applied_downstream: string[];
+    };
+    scientific_disclaimer: string;
+    items: SarObservation[];
+}
+
+export const sarApi = {
+    scenes: (fieldId: string, dateFrom?: string, dateTo?: string, orbitState?: string) => {
+        const params = new URLSearchParams();
+        if (dateFrom) params.set("date_from", dateFrom);
+        if (dateTo) params.set("date_to", dateTo);
+        if (orbitState) params.set("orbit_state", orbitState);
+        const qs = params.toString();
+        return apiFetch<SarSceneDiscoveryItem[]>(`/fields/${fieldId}/sar/scenes${qs ? `?${qs}` : ""}`);
+    },
+    triggerJob: (fieldId: string, opts: { date_from?: string; date_to?: string; orbit_state?: string } = {}) =>
+        apiFetch<{ field_id: string; job_id: string; status: string; message: string }>(
+            `/fields/${fieldId}/jobs/sar`,
+            { method: "POST", body: JSON.stringify(opts) },
+        ),
+    timeseries: (fieldId: string, opts: { orbit_state?: string; limit?: number } = {}) => {
+        const params = new URLSearchParams();
+        if (opts.orbit_state) params.set("orbit_state", opts.orbit_state);
+        if (opts.limit) params.set("limit", String(opts.limit));
+        const qs = params.toString();
+        return apiFetch<SarTimeSeriesResponse>(`/fields/${fieldId}/sar/timeseries${qs ? `?${qs}` : ""}`);
+    },
+    multimodalPilot: (fieldId: string, referenceDate?: string) =>
+        apiFetch<Record<string, any>>(
+            `/fields/${fieldId}/sar/multimodal-pilot${referenceDate ? `?reference_date=${encodeURIComponent(referenceDate)}` : ""}`,
+        ),
+};
+
+// ── Landsat 8/9 C2 L2 & Thermal LST ──────────────────────────────
+
+export interface LandsatSceneDiscoveryItem {
+    scene_id: string;
+    date: string;
+    datetime: string | null;
+    platform: string;
+    wrs_path: number | null;
+    wrs_row: number | null;
+    collection_tier: string | null;
+    cloud_cover_pct: number;
+    sun_elevation_deg: number | null;
+}
+
+export interface LandsatObservation {
+    id: string;
+    field_id: string;
+    scene_id: string;
+    acquisition_date: string;
+    acquisition_datetime: string | null;
+    platform: string;
+    wrs_path: number | null;
+    wrs_row: number | null;
+    collection_tier: string | null;
+    cloud_cover_scene_pct: number | null;
+    sun_elevation_deg: number | null;
+    optical_resolution_m: number;
+    thermal_native_resolution_m: number;
+    thermal_distributed_resolution_m: number;
+    independent_thermal_pixels_est: number | null;
+    small_field_thermal_warning: boolean;
+    valid_pixel_pct: number | null;
+    clear_pixel_count: number | null;
+    total_pixel_count: number | null;
+    cloud_masked_pixel_count: number | null;
+    radsat_masked_pixel_count: number | null;
+    st_qa_kelvin_mean: number | null;
+    emissivity_mean: number | null;
+    blue_mean: number | null;
+    green_mean: number | null;
+    red_mean: number | null;
+    nir_mean: number | null;
+    swir1_mean: number | null;
+    swir2_mean: number | null;
+    ndvi_mean: number | null;
+    ndvi_median: number | null;
+    ndvi_stddev: number | null;
+    evi_mean: number | null;
+    evi_median: number | null;
+    savi_mean: number | null;
+    savi_median: number | null;
+    ndwi_mean: number | null;
+    ndwi_median: number | null;
+    ndmi_mean: number | null;
+    ndmi_median: number | null;
+    bsi_mean: number | null;
+    bsi_median: number | null;
+    bsi_stddev: number | null;
+    lst_c_mean: number | null;
+    lst_c_median: number | null;
+    lst_c_min: number | null;
+    lst_c_max: number | null;
+    lst_c_stddev: number | null;
+    lst_k_mean: number | null;
+    delta_ndvi: number | null;
+    delta_ndmi: number | null;
+    delta_lst_c: number | null;
+    thermal_stress_proxy: string | null;
+    rgb_tile_url: string | null;
+    ndvi_tile_url: string | null;
+    ndmi_tile_url: string | null;
+    lst_tile_url: string | null;
+    provider: string;
+    preprocessing_summary: string;
+}
+
+export interface LandsatTimeSeriesResponse {
+    field_id: string;
+    field_area_ha: number | null;
+    count: number;
+    platforms_present: Array<{ platform: string; count: number }>;
+    small_field_thermal_warning: boolean;
+    scientific_disclaimer: string;
+    items: LandsatObservation[];
+}
+
+export const landsatApi = {
+    scenes: (fieldId: string, dateFrom?: string, dateTo?: string, maxCloudCover?: number) => {
+        const params = new URLSearchParams();
+        if (dateFrom) params.set("date_from", dateFrom);
+        if (dateTo) params.set("date_to", dateTo);
+        if (maxCloudCover != null) params.set("max_cloud_cover", String(maxCloudCover));
+        const qs = params.toString();
+        return apiFetch<LandsatSceneDiscoveryItem[]>(`/fields/${fieldId}/landsat/scenes${qs ? `?${qs}` : ""}`);
+    },
+    triggerJob: (fieldId: string, opts: { date_from?: string; date_to?: string; max_cloud_cover?: number } = {}) =>
+        apiFetch<{ field_id: string; job_id: string; status: string; message: string }>(
+            `/fields/${fieldId}/jobs/landsat`,
+            { method: "POST", body: JSON.stringify(opts) },
+        ),
+    timeseries: (fieldId: string, opts: { platform?: string; limit?: number } = {}) => {
+        const params = new URLSearchParams();
+        if (opts.platform) params.set("platform", opts.platform);
+        if (opts.limit) params.set("limit", String(opts.limit));
+        const qs = params.toString();
+        return apiFetch<LandsatTimeSeriesResponse>(`/fields/${fieldId}/landsat/timeseries${qs ? `?${qs}` : ""}`);
+    },
+};
+
+// ── AI Soil Experimental Predictions (Phase 8 Step 7) ────────────
+
+export type AiSoilReliabilityTier =
+    | "EXPERIMENTAL_ELIGIBLE"
+    | "EXPERIMENTAL_CAUTION"
+    | "EXPERIMENTAL_LOW_RELIABILITY"
+    | "WITHHELD_UNRELIABLE"
+    | "RESEARCH_ONLY_SUPPRESSED";
+
+export type AiSoilJobStatus =
+    | "pending"
+    | "running"
+    | "succeeded"
+    | "completed_withheld"
+    | "failed"
+    | "cancelled"
+    | "timed_out";
+
+export interface AiSoilModelCatalogItem {
+    model_id: string;
+    tier: string;
+    targets: string[];
+    raw_features: number;
+    sequences: string[];
+    research_only: boolean;
+    production_approved: false;
+    calibration_status: "CALIBRATION_UNAVAILABLE_BLOCKED";
+}
+
+export interface AiSoilModelCatalogResponse {
+    queue_name: string;
+    worker_online: boolean;
+    gate_10_status: "BLOCKED";
+    gate_15_status: "BLOCKED";
+    models: AiSoilModelCatalogItem[];
+    disclaimer: string;
+}
+
+export interface AiSoilPredictionOut {
+    id: string;
+    job_id: string;
+    field_id: string;
+    model_id: string;
+    model_artifact_version: string;
+    model_checksum_sha256_prefix16: string;
+    runtime_id: string;
+    target_variable: "ph_clean" | "oc_pct_clean" | string;
+    output_unit: string;
+    predicted_value: number | null;
+    raw_value_available: boolean;
+    display_eligible: boolean;
+    reliability_tier: AiSoilReliabilityTier | string;
+    reliability_flags_json: string[] | null;
+    suppression_reasons_json: string[] | null;
+    feature_availability_json: {
+        required_feature_count?: number;
+        missing_feature_count?: number;
+        missing_pct?: number;
+        modality_coverage?: Record<string, number>;
+        missing_modalities?: string[];
+        flags?: string[];
+    } | null;
+    ood_warnings_json: {
+        is_ood_flagged?: boolean;
+        flags?: string[];
+        max_abs_z?: number;
+        mahalanobis_dist?: number;
+        mahalanobis_p99_threshold?: number;
+        mahalanobis_exceeds_p99?: boolean;
+        pca_recon_error?: number;
+        pca_recon_p99_threshold?: number;
+        pca_recon_exceeds_p99?: boolean;
+        threshold_status?: string;
+        calibrated_confidence_pct?: null;
+    } | null;
+    spatial_compatibility_json: {
+        tier?: string;
+        field_alias?: string;
+        sampling_mode?: string;
+        area_ha_utm?: number;
+        interior_hole_count?: number;
+        effective_clearance_m?: number;
+        native_tirs_100m_px_equiv?: number;
+        flags?: string[];
+        notes?: string[];
+    } | null;
+    temporal_usability_json: {
+        sequence_model?: boolean;
+        sensors?: Record<string, {
+            raw_obs_count?: number;
+            post_cap_obs_count?: number;
+            cap?: number;
+            truncated_to_most_recent_cap?: boolean;
+            newest_obs_age_days?: number | null;
+            ls_valid_thermal_obs_count?: number | null;
+        }>;
+        flags?: string[];
+    } | null;
+    reference_date: string | null;
+    data_provenance_json: Record<string, any> | null;
+    scientific_context_json: Record<string, any> | null;
+    calibration_status: "CALIBRATION_UNAVAILABLE_BLOCKED";
+    calibrated_prediction_interval_json: null;
+    calibrated_confidence_pct: null;
+    experimental_disclaimer: string;
+    experimental_only: true;
+    production_serving_authorized: false;
+    execution_latency_ms: number | null;
+    created_at: string;
+}
+
+export interface AiSoilPredictionJobOut {
+    id: string;
+    field_id: string;
+    idempotency_key: string;
+    model_id: string;
+    input_mode: string;
+    sampling_mode: string;
+    reference_date: string | null;
+    status: AiSoilJobStatus | string;
+    cancel_requested: boolean;
+    attempt_count: number;
+    max_attempts: number;
+    timeout_s: number;
+    worker_id: string | null;
+    error_code: string | null;
+    error_message: string | null;
+    provenance_json: Record<string, any> | null;
+    created_at: string;
+    started_at: string | null;
+    completed_at: string | null;
+    updated_at: string;
+    worker_online_at_enqueue: boolean | null;
+    predictions: AiSoilPredictionOut[];
+}
+
+export interface AiSoilPredictionListResponse {
+    field_id: string;
+    gate_10_status: "BLOCKED";
+    gate_15_status: "BLOCKED";
+    disclaimer: string;
+    jobs: AiSoilPredictionJobOut[];
+    predictions: AiSoilPredictionOut[];
+}
+
+export interface AiSoilPredictionCreatePayload {
+    model_id: string;
+    idempotency_key: string;
+    input_mode?: "dev_fixture" | "cached_feature_snapshot";
+    fixture_index?: number;
+    sampling_mode?: "max_interior" | "centroid";
+    reference_date?: string | null;
+    timeout_s?: number;
+}
+
+export interface WosisNearbyProfileItem {
+    wosis_profile_id: number;
+    dataset_code: string;
+    distance_km: number;
+    sampling_year: number | null;
+    positional_uncertainty_label: string;
+    is_location_uncertain: boolean;
+    top_depth_cm?: number | null;
+    bottom_depth_cm?: number | null;
+    ph_h2o?: number | null;
+    soc_g_kg?: number | null;
+}
+
+export interface WosisNearbyResponse {
+    field_id: string;
+    radius_km: number;
+    spatial_eligible_only: boolean;
+    count: number;
+    separation_notice: string;
+    nearby_profiles: WosisNearbyProfileItem[];
+}
+
+export const aiSoilApi = {
+    models: (signal?: AbortSignal) =>
+        apiFetch<AiSoilModelCatalogResponse>("/ai-soil/models", { signal }),
+    submit: (fieldId: string, body: AiSoilPredictionCreatePayload) =>
+        apiFetch<AiSoilPredictionJobOut>(`/fields/${fieldId}/ai-soil-predictions`, {
+            method: "POST",
+            body: JSON.stringify(body),
+        }),
+    list: (fieldId: string, limit: number = 25, signal?: AbortSignal) =>
+        apiFetch<AiSoilPredictionListResponse>(
+            `/fields/${fieldId}/ai-soil-predictions?limit=${limit}`,
+            { signal },
+        ),
+    getPrediction: (fieldId: string, predictionId: string, signal?: AbortSignal) =>
+        apiFetch<AiSoilPredictionOut>(
+            `/fields/${fieldId}/ai-soil-predictions/${predictionId}`,
+            { signal },
+        ),
+    getJob: (fieldId: string, jobId: string, signal?: AbortSignal) =>
+        apiFetch<AiSoilPredictionJobOut>(
+            `/fields/${fieldId}/ai-soil-prediction-jobs/${jobId}`,
+            { signal },
+        ),
+    cancelJob: (fieldId: string, jobId: string) =>
+        apiFetch<AiSoilPredictionJobOut>(
+            `/fields/${fieldId}/ai-soil-prediction-jobs/${jobId}/cancel`,
+            { method: "POST" },
+        ),
+    getWosisNearby: (fieldId: string, radiusKm: number = 300, limit: number = 5, signal?: AbortSignal) =>
+        apiFetch<WosisNearbyResponse>(
+            `/fields/${fieldId}/soil/wosis-nearby?radius_km=${radiusKm}&limit=${limit}`,
+            { signal },
+        ),
 };
 
 // ── Share Links ──────────────────────────────────────────────────

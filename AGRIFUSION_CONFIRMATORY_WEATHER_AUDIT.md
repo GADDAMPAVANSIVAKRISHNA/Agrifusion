@@ -1,0 +1,7 @@
+# AgriFusion Confirmatory Historical Weather Audit (`ECMWF/ERA5_LAND/DAILY_AGGR`)
+
+- **Source:** Google Earth Engine `ECMWF/ERA5_LAND/DAILY_AGGR` (`~0.1° / 11.1 km` reanalysis with `25 km` coastal fallback, FAO-56 Penman-Monteith ET0, Magnus RH & VPD; zero Open-Meteo IFS or forecast data mixed).
+- **Available Sites & Grid Cells:** `946 / 948` (`99.79%`) across `124` disjoint `0.1°` cells.
+- **Status / Ocean-Mask Breakdown:** `{"available": 946, "era5_land_ocean_masked_gt25km_offshore": 2}` (`era5_land_ocean_masked_gt25km_offshore`: `[{"sample_uid": "shc_slusi_gps:28_750_shc_2023-24.2798", "wx_grid_key": "15.2|80.7"}, {"sample_uid": "shc_slusi_gps:33_730_shc_2023-24.438", "wx_grid_key": "12.8|80.7"}]` — both sit >25 km offshore in the Bay of Bengal at `0.0 m` DEM due to upstream SLUSI GPS coordinate placement; preserved honestly as `mod_weather_windows=False` with zero synthetic ocean/forecast fill).
+- **Exact Window Boundary Integrity:** Inclusive `[sample_date - (window_days - 1), sample_date]` verified across all available sites: `wx_90d_valid_obs_count` distribution = `{"90": 946, "0": 2}` (strictly `90` days, never `91`!), `wx_30d_valid_obs_count` = `{"30": 946, "0": 2}`, `future_obs_excluded_count` max = `545`, `latest_obs_date > sample_date` = `0`.
+- **Soil Moisture & Temperature Depths Preserved:** `0–7 cm` (30d), `7–28 cm` (90d), `28–100 cm` (90d), plus `30d-minus-90d` and `7d-minus-30d` deterministic differences (`T30mean = [-19.02, 36.02] C`, `P90sum = [0.1, 1405.7] mm`).

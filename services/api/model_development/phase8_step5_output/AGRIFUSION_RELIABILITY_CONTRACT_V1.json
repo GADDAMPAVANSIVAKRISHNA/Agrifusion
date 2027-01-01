@@ -1,0 +1,53 @@
+{
+  "contract_version": "8.5.0-v1",
+  "reliability_package_version": "1.0.0",
+  "calibration_framework_version": "1.0.0-synthetic-verified-only",
+  "strict_rfc8259_json": true,
+  "production_serving_authorized": false,
+  "calibrated_confidence_supported": false,
+  "calibrated_prediction_intervals_supported": false,
+  "calibration_status": "CALIBRATION_UNAVAILABLE_BLOCKED",
+  "reliability_tiers": [
+    "WITHHELD_UNRELIABLE",
+    "RESEARCH_ONLY_SUPPRESSED",
+    "EXPERIMENTAL_LOW_RELIABILITY",
+    "EXPERIMENTAL_CAUTION",
+    "EXPERIMENTAL_ELIGIBLE"
+  ],
+  "distinction_statement": "Engineering reliability diagnostics (input completeness, OOD distance, perturbation stability, cross-model disagreement, spatial support) are NOT statistically calibrated prediction intervals or probabilities of correctness.",
+  "required_record_fields": [
+    "reliability_contract_version",
+    "request_id",
+    "model_id",
+    "target_variable",
+    "output_unit",
+    "raw_predicted_value_available",
+    "public_predicted_value",
+    "display_eligible",
+    "reliability_tier",
+    "reliability_flags",
+    "suppression_reasons",
+    "feature_readiness",
+    "temporal_usability",
+    "spatial_compatibility",
+    "ood_diagnostics",
+    "stability_summary",
+    "disagreement_summary",
+    "calibration_status",
+    "calibrated_prediction_interval",
+    "calibrated_confidence_pct",
+    "scientific_context",
+    "production_serving_authorized",
+    "provenance_ref"
+  ],
+  "prohibited_fields": [
+    "raw_gps",
+    "sample_uid",
+    "owner_info",
+    "credentials",
+    "internal_paths",
+    "calibrated_confidence_pct!=null",
+    "calibrated_prediction_interval!=null_while_gate10_blocked",
+    "production_serving_authorized==true"
+  ]
+}

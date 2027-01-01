@@ -1,0 +1,19 @@
+{
+  "verified_at_utc": "2026-12-19T05:20:18.857102+00:00",
+  "formula_set": [
+    "MAE",
+    "MSE",
+    "RMSE",
+    "R2",
+    "mean_bias_pred_minus_true",
+    "median_ae",
+    "p90_ae",
+    "p95_ae",
+    "pred_std_ddof1",
+    "obs_std_ddof1",
+    "pred_obs_std_ratio"
+  ],
+  "tolerance": 1e-12,
+  "max_abs_diff_observed": 4.263256414560601e-14,
+  "passed": true
+}

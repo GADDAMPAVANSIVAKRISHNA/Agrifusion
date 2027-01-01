@@ -1,0 +1,62 @@
+{
+  "S4_opt_xgboost_ph_clean": {
+    "target": "ph_clean",
+    "validation_rows_verified": 1500,
+    "raw_feature_count": 126,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 7.412333965301514,
+    "val0_measured_true": 6.9,
+    "passed": true
+  },
+  "S5_A12_xgboost_ph_clean": {
+    "target": "ph_clean",
+    "validation_rows_verified": 1500,
+    "raw_feature_count": 102,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 7.357107162475586,
+    "val0_measured_true": 6.9,
+    "passed": true
+  },
+  "S5_A10_random_forest_ph_clean": {
+    "target": "ph_clean",
+    "validation_rows_verified": 1500,
+    "raw_feature_count": 44,
+    "reload_max_abs_diff": 3.552713678800501e-15,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 7.428036008990052,
+    "val0_measured_true": 6.9,
+    "passed": true
+  },
+  "S5_A10_random_forest_oc_pct_clean": {
+    "target": "oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "raw_feature_count": 44,
+    "reload_max_abs_diff": 4.440892098500626e-16,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 0.41634479821212705,
+    "val0_measured_true": 0.49,
+    "passed": true
+  },
+  "S1_ridge_ph_clean": {
+    "target": "ph_clean",
+    "validation_rows_verified": 1500,
+    "raw_feature_count": 126,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 7.182113081438847,
+    "val0_measured_true": 6.9,
+    "passed": true
+  },
+  "S1_ridge_oc_pct_clean": {
+    "target": "oc_pct_clean",
+    "validation_rows_verified": 1500,
+    "raw_feature_count": 126,
+    "reload_max_abs_diff": 0.0,
+    "val0_sample_uid": "shc_slusi_gps:28_503_shc_2023-24.2934",
+    "val0_reproduced_pred": 0.5825215072208464,
+    "val0_measured_true": 0.49,
+    "passed": true
+  }
+}

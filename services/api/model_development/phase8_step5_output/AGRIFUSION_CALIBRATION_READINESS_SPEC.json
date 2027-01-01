@@ -1,0 +1,44 @@
+{
+  "real_calibration_status": {
+    "framework_version": "1.0.0-synthetic-verified-only",
+    "status": "CALIBRATION_UNAVAILABLE_BLOCKED",
+    "gate_10_status": "BLOCKED",
+    "untouched_real_calibration_pool_available": false,
+    "calibrated_prediction_interval_available": false,
+    "calibrated_confidence_pct_available": false,
+    "reasons": [
+      "Phase 6 retrospective test set (n=1,500) was exposed on 2026-12-17 and cannot serve as untouched calibration.",
+      "Phase 7 confirmatory cohort (n=948, 59 blocks) is permanently evaluated and MUST NOT be repurposed.",
+      "No independent prospective field-level soil laboratory dataset exists yet."
+    ],
+    "prohibited_shortcuts": [
+      "Do NOT fit conformal quantiles on 7,000 train rows (in-sample bias).",
+      "Do NOT reuse 948 confirmatory residuals to calibrate field intervals.",
+      "Do NOT present Phase 7 bootstrap metric CIs as individual field prediction intervals.",
+      "Do NOT convert OOD z-scores or cross-model std into % confidence."
+    ]
+  },
+  "synthetic_framework_self_test": {
+    "provenance_tag": "SYNTHETIC_FRAMEWORK_TEST_ONLY",
+    "real_data_used": false,
+    "split_conformal_q90": 0.8021,
+    "split_eval": {
+      "n": 400,
+      "target_coverage": 0.9,
+      "empirical_coverage": 0.9,
+      "coverage_gap": 0.0,
+      "mean_interval_width": 1.6042,
+      "median_interval_width": 1.6042
+    },
+    "block_conformal_q90": 0.9197,
+    "block_eval": {
+      "n": 400,
+      "target_coverage": 0.9,
+      "empirical_coverage": 0.9325,
+      "coverage_gap": 0.0325,
+      "mean_interval_width": 1.8393,
+      "median_interval_width": 1.8393
+    },
+    "note": "Software correctness self-test ONLY \u2014 does NOT provide real AgriFusion prediction intervals!"
+  }
+}

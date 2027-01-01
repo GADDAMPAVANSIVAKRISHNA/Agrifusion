@@ -1,0 +1,32 @@
+{
+  "config_version": "1.0.0",
+  "phase": "Phase 6 Step 2",
+  "targets": ["ph_clean", "oc_pct_clean"],
+  "random_state": 42,
+  "n_estimators": 300,
+  "criterion": "squared_error",
+  "max_depth": 20,
+  "min_samples_split": 5,
+  "min_samples_leaf": 3,
+  "max_features": 0.7,
+  "bootstrap": true,
+  "n_jobs": -1,
+  "predictor_count": 126,
+  "train_records": 7000,
+  "validation_records": 1500,
+  "test_records_locked": 1500,
+  "spatial_cv": {
+    "n_folds": 5,
+    "partition": "7000-row training partition",
+    "group_column": "spatial_block_50km_id"
+  },
+  "preprocessing": {
+    "numeric_imputation": "median",
+    "missingness_indicators": true,
+    "numerical_scaling": false,
+    "categorical_encoding": "one_hot",
+    "fit_scope": "training or CV-training partition only"
+  },
+  "test_predictions_generated": false,
+  "test_metrics_generated": false
+}

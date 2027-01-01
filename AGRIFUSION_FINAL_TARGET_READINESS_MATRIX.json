@@ -1,0 +1,100 @@
+{
+  "generated_at_utc": "2026-12-10T18:56:19.129834+00:00",
+  "matrix_version": "6.0.0",
+  "targets": {
+    "avail_k_kg_ha_clean": {
+      "classification": "Requires additional data",
+      "counts": {
+        "eligible": 9924,
+        "missing_target_values": 76,
+        "test": 1497,
+        "train": 6930,
+        "validation": 1497
+      }
+    },
+    "avail_n_kg_ha_clean": {
+      "classification": "Conditionally suitable",
+      "counts": {
+        "eligible": 8422,
+        "missing_target_values": 1578,
+        "test": 1262,
+        "train": 5849,
+        "validation": 1311
+      },
+      "scope": "SHC available N standalone; not pooled with WoSIS total N"
+    },
+    "avail_p_kg_ha_clean": {
+      "classification": "Requires additional data",
+      "counts": {
+        "eligible": 9919,
+        "missing_target_values": 81,
+        "test": 1495,
+        "train": 6927,
+        "validation": 1497
+      }
+    },
+    "b_ppm": {
+      "classification": "Requires additional data",
+      "counts": "Target view not in the 10k fused baseline"
+    },
+    "crop_disease_risk": {
+      "classification": "Currently unsuitable",
+      "counts": {
+        "verified_field_labels": 0
+      }
+    },
+    "cu_ppm": {
+      "classification": "Requires additional data",
+      "counts": "Target view not in the 10k fused baseline"
+    },
+    "ec_ds_m_clean": {
+      "classification": "Conditionally suitable",
+      "counts": {
+        "eligible": 9985,
+        "missing_target_values": 15,
+        "test": 1498,
+        "train": 6989,
+        "validation": 1498
+      },
+      "scope": "SHC EC in dS/m; extractant ratio and irrigation context unrecorded"
+    },
+    "fe_ppm": {
+      "classification": "Requires additional data",
+      "counts": "Target view not in the 10k fused baseline"
+    },
+    "mn_ppm": {
+      "classification": "Requires additional data",
+      "counts": "Target view not in the 10k fused baseline"
+    },
+    "oc_pct_clean": {
+      "classification": "Ready for exploratory baseline model development",
+      "counts": {
+        "eligible": 10000,
+        "missing_target_values": 0,
+        "test": 1500,
+        "train": 7000,
+        "validation": 1500
+      },
+      "scope": "SHC OC percent only; Walkley-Black/combustion heterogeneity and 0-15 cm assumption remain"
+    },
+    "ph_clean": {
+      "classification": "Ready for exploratory baseline model development",
+      "counts": {
+        "eligible": 10000,
+        "missing_target_values": 0,
+        "test": 1500,
+        "train": 7000,
+        "validation": 1500
+      },
+      "scope": "SHC cleaned pH only; 0-15 cm assumed depth and lab reagent/ratio unrecorded"
+    },
+    "s_ppm": {
+      "classification": "Requires additional data",
+      "counts": "Target view not in the 10k fused baseline"
+    },
+    "zn_ppm": {
+      "classification": "Requires additional data",
+      "counts": "Target view not in the 10k fused baseline"
+    }
+  }
+}

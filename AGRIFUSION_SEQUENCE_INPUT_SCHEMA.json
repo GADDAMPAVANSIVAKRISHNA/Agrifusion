@@ -1,0 +1,45 @@
+{
+  "schema_name": "agrifusion_transformer_temporal_sequence_input",
+  "version": "1.0.0",
+  "rows": 10000,
+  "row_grain": "One SHC sample and variable-length sensor observation sequences.",
+  "spatial_image_patches_available": false,
+  "recommended_alternative_architecture": "Temporal Transformer or 1D temporal CNN over variable-length point sequences.",
+  "sensor_sequences": {
+    "sentinel1": {
+      "columns": ["s1_temporal_seq_json", "s1_observation_count", "s1_availability_mask", "s1_padding_mask_json", "s1_time_offset_days_json"],
+      "typical_length_range_observed": [0, 5],
+      "median_observation_count": 4,
+      "availability": 9903,
+      "acquisition_order": "ascending date",
+      "features": ["date", "vv_db", "vh_db", "rvi"]
+    },
+    "sentinel2": {
+      "columns": ["s2_temporal_seq_json", "s2_observation_count", "s2_availability_mask", "s2_padding_mask_json", "s2_time_offset_days_json"],
+      "typical_length_range_observed": [0, 99],
+      "median_observation_count": 7,
+      "availability": 9879,
+      "acquisition_order": "ascending date",
+      "features": ["date", "ndvi", "ndmi", "bsi"]
+    },
+    "landsat": {
+      "columns": ["ls_temporal_seq_json", "ls_observation_count", "ls_availability_mask", "ls_padding_mask_json", "ls_time_offset_days_json"],
+      "typical_length_range_observed": [0, 24],
+      "median_observation_count": 6,
+      "availability": 9895,
+      "acquisition_order": "ascending date",
+      "features": ["date", "lst_c", "ndvi"]
+    }
+  },
+  "non_sequence_modalities": {
+    "historical_weather": "7/14/30/60/90-day summaries; no continuous daily sequence is exported in this schema.",
+    "terrain": "Static 30 m DEM/MERIT features; no image patches.",
+    "spatial_patches": "No genuine neighbourhood or satellite image patches are available."
+  },
+  "padding": "padding_mask_json contains 1 for real observations and 0 for pad positions; pad positions must not be fabricated.",
+  "time_offsets": "Days from observation date to sample_date, in descending chronological distance; offsets are metadata and must never imply future observations.",
+  "targets": ["ph_clean", "oc_pct_clean", "avail_n_kg_ha_clean", "ec_ds_m_clean"],
+  "temporal_validation": "Every sequence item must satisfy item.date <= sample_date.",
+  "no_future_items": true,
+  "no_spatial_cnn_claim": true
+}

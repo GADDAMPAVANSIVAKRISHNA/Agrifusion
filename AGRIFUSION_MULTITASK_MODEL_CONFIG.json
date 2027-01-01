@@ -1,0 +1,26 @@
+{
+  "schema_version": "6.7.0",
+  "framework": "PyTorch 2.15.0+cpu",
+  "targets": ["ph_clean", "oc_pct_clean"],
+  "spatial_2d_patches": false,
+  "sequence_caps": {"s1": 5, "s2": 32, "ls": 24},
+  "d05_temporal_cnn": {
+    "d_model": 32,
+    "conv_layers": 2,
+    "kernel_size": 3,
+    "seq_dropout": 0.1
+  },
+  "static_wx_ter_branch": {
+    "raw_cols": 44,
+    "static_hidden": [64, 32],
+    "static_dropout": 0.15
+  },
+  "shared_and_cross_task_attention": {
+    "shared_dim": 64,
+    "task_dim": 32,
+    "cross_task_num_tokens": 4,
+    "cross_task_nhead": 4,
+    "head_dropout": 0.15,
+    "capacity_control_mid_dim": 206
+  }
+}

@@ -8,6 +8,7 @@ from __future__ import annotations
 import uuid
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
 import structlog
@@ -30,9 +31,10 @@ DAILY_VARIABLES = [
     "et0_fao_evapotranspiration",
     "shortwave_radiation_sum",
     "wind_speed_10m_max",
+    "relative_humidity_2m_mean",
 ]
 
-# Open-Meteo hourly variables (soil, VPD, cloud - aggregated to daily by us)
+# Open-Meteo Forecast hourly variables (IFS soil layers) vs Archive ERA5-Land soil layers
 HOURLY_VARIABLES = [
     "soil_temperature_0cm",
     "soil_temperature_6cm",
@@ -47,6 +49,16 @@ HOURLY_VARIABLES = [
     "cloud_cover",
 ]
 
+ARCHIVE_HOURLY_VARIABLES = [
+    "soil_temperature_0_to_7cm",
+    "soil_temperature_7_to_28cm",
+    "soil_moisture_0_to_7cm",
+    "soil_moisture_7_to_28cm",
+    "soil_moisture_28_to_100cm",
+    "vapour_pressure_deficit",
+    "cloud_cover",
+]
+
 # Mapping from Open-Meteo response keys to our DB column names
 DAILY_VARIABLE_MAP = {
     "temperature_2m_min": "temperature_2m_min",
@@ -56,6 +68,7 @@ DAILY_VARIABLE_MAP = {
     "et0_fao_evapotranspiration": "et0_fao_mm",
     "shortwave_radiation_sum": "shortwave_radiation_sum",
     "wind_speed_10m_max": "wind_speed_10m_max",
+    "relative_humidity_2m_mean": "relative_humidity_mean",
 }
 
 HOURLY_VARIABLE_MAP = {
@@ -68,6 +81,16 @@ HOURLY_VARIABLE_MAP = {
     "soil_moisture_3_to_9cm": "soil_moisture_3_9cm",
     "soil_moisture_9_to_27cm": "soil_moisture_9_27cm",
     "soil_moisture_27_to_81cm": "soil_moisture_27_81cm",
+    "vapour_pressure_deficit": "vapor_pressure_deficit",
+    "cloud_cover": "cloud_cover_mean",
+}
+
+ARCHIVE_HOURLY_VARIABLE_MAP = {
+    "soil_temperature_0_to_7cm": "soil_temperature_0cm",
+    "soil_temperature_7_to_28cm": "soil_temperature_6cm",
+    "soil_moisture_0_to_7cm": "soil_moisture_0_1cm",
+    "soil_moisture_7_to_28cm": "soil_moisture_3_9cm",
+    "soil_moisture_28_to_100cm": "soil_moisture_27_81cm",
     "vapour_pressure_deficit": "vapor_pressure_deficit",
     "cloud_cover": "cloud_cover_mean",
 }
@@ -89,6 +112,17 @@ def _calculate_gdd(
     return max(0.0, avg - base)
 
 
+def _resolve_iana_tz(tz_name: str | None) -> str:
+    """Return a valid IANA timezone name, defaulting to UTC."""
+    if not tz_name:
+        return "UTC"
+    try:
+        ZoneInfo(tz_name)
+        return tz_name
+    except (ZoneInfoNotFoundError, KeyError, ValueError):
+        return "UTC"
+
+
 def _fetch_open_meteo(
     latitude: float,
     longitude: float,
@@ -96,6 +130,7 @@ def _fetch_open_meteo(
     end_date: date,
     *,
     use_archive: bool = False,
+    tz_name: str = "UTC",
 ) -> dict:
     """Fetch weather data from Open-Meteo API (synchronous for Celery).
 
@@ -108,22 +143,42 @@ def _fetch_open_meteo(
         else settings.open_meteo_forecast_url
     )
 
+    hourly_vars = ARCHIVE_HOURLY_VARIABLES if use_archive else HOURLY_VARIABLES
     params: dict = {
         "latitude": latitude,
         "longitude": longitude,
         "start_date": start_date.isoformat(),
         "end_date": end_date.isoformat(),
         "daily": ",".join(DAILY_VARIABLES),
-        "hourly": ",".join(HOURLY_VARIABLES),
-        "timezone": "UTC",
+        "hourly": ",".join(hourly_vars),
+        "timezone": _resolve_iana_tz(tz_name),
     }
     if settings.open_meteo_api_key:
         params["apikey"] = settings.open_meteo_api_key
 
-    with httpx.Client(timeout=30.0) as client:
-        response = client.get(base_url, params=params)
-        response.raise_for_status()
-        data = response.json()
+    last_err: Exception | None = None
+    # Try default transport, then force IPv4 if Docker bridge lacks IPv6 routing
+    for local_addr in (None, "0.0.0.0"):
+        transport = (
+            httpx.HTTPTransport(local_address=local_addr)
+            if local_addr is not None
+            else None
+        )
+        try:
+            with httpx.Client(timeout=30.0, transport=transport) as client:
+                response = client.get(base_url, params=params)
+                response.raise_for_status()
+                data = response.json()
+            break
+        except httpx.ConnectError as exc:
+            last_err = exc
+            if local_addr is None:
+                continue
+            raise
+    else:
+        if last_err:
+            raise last_err
+        raise RuntimeError("Failed to fetch Open-Meteo data")
 
     # Aggregate hourly → daily for soil/VPD/cloud variables
     hourly = data.get("hourly", {})
@@ -137,7 +192,7 @@ def _fetch_open_meteo(
         )
         for i, ts in enumerate(hourly_times):
             day = ts[:10]  # "YYYY-MM-DD"
-            for var in HOURLY_VARIABLES:
+            for var in hourly_vars:
                 vals = hourly.get(var)
                 if vals and i < len(vals) and vals[i] is not None:
                     daily_agg[day][var].append(vals[i])
@@ -145,7 +200,7 @@ def _fetch_open_meteo(
         # Inject aggregated hourly data into the daily section
         daily = data.setdefault("daily", {})
         daily_dates = daily.get("time", [])
-        for var in HOURLY_VARIABLES:
+        for var in hourly_vars:
             daily[var] = [
                 round(sum(daily_agg[d][var]) / len(daily_agg[d][var]), 4)
                 if daily_agg[d][var]
@@ -172,7 +227,7 @@ def fetch_weather_for_field(
     Returns:
         dict with field_id, rows_upserted, status.
     """
-    from app.models.tables import Field, WeatherDaily
+    from app.models.tables import Farm, Field, WeatherDaily
 
     session = _get_db_session()
     try:
@@ -184,6 +239,9 @@ def fetch_weather_for_field(
         if field.deleted_at is not None:
             logger.info("weather_field_deleted", field_id=field_id)
             return {"field_id": field_id, "rows_upserted": 0, "status": "skipped"}
+
+        farm = session.get(Farm, field.farm_id)
+        farm_tz = _resolve_iana_tz(farm.timezone if farm else None)
 
         # Compute centroid from field geometry
         geom_shape = to_shape(field.geom)
@@ -208,35 +266,61 @@ def fetch_weather_for_field(
             start=start_date.isoformat(),
             end=end_date.isoformat(),
             archive=use_archive,
+            timezone=farm_tz,
         )
 
         data = _fetch_open_meteo(
-            lat, lon, start_date, end_date, use_archive=use_archive
+            lat, lon, start_date, end_date, use_archive=use_archive, tz_name=farm_tz
         )
+        # Merge today (and recent days) from forecast API when doing an archive backfill
+        # so today's observations are immediately available without waiting for 08:00 UTC.
+        if use_archive:
+            try:
+                recent_data = _fetch_open_meteo(
+                    lat,
+                    lon,
+                    today - timedelta(days=2),
+                    today,
+                    use_archive=False,
+                    tz_name=farm_tz,
+                )
+                r_daily = recent_data.get("daily") or {}
+                a_daily = data.setdefault("daily", {})
+                a_times = list(a_daily.get("time") or [])
+                a_idx = {d: idx for idx, d in enumerate(a_times)}
+                for r_i, r_date in enumerate(r_daily.get("time") or []):
+                    if r_date in a_idx:
+                        t_i = a_idx[r_date]
+                        for k, vals in r_daily.items():
+                            if k == "time" or not isinstance(vals, list):
+                                continue
+                            if a_daily.get(k) and t_i < len(a_daily[k]) and a_daily[k][t_i] is None:
+                                a_daily[k][t_i] = vals[r_i]
+                    else:
+                        a_times.append(r_date)
+                        for k, vals in r_daily.items():
+                            if k == "time" or not isinstance(vals, list):
+                                continue
+                            a_daily.setdefault(k, []).append(vals[r_i] if r_i < len(vals) else None)
+                a_daily["time"] = a_times
+            except Exception as recent_err:
+                logger.warning(
+                    "weather_recent_merge_failed", field_id=field_id, error=str(recent_err)
+                )
 
         daily = data.get("daily")
         if not daily or "time" not in daily:
             logger.warning("weather_no_daily_data", field_id=field_id)
             return {"field_id": field_id, "rows_upserted": 0, "status": "no_data"}
 
-        # Get last known cumulative GDD for this field
-        last_gdd_row = session.execute(
-            select(WeatherDaily.gdd_cumulative, WeatherDaily.date)
-            .where(
-                WeatherDaily.field_id == uuid.UUID(field_id),
-                WeatherDaily.gdd_cumulative.isnot(None),
-            )
-            .order_by(WeatherDaily.date.desc())
-            .limit(1)
-        ).first()
-        cumulative_gdd = float(last_gdd_row[0]) if last_gdd_row else 0.0
-
         gdd_base = settings.weather_gdd_base_temp
         heat_threshold = settings.weather_heat_stress_threshold
         rows_upserted = 0
 
+        hourly_var_map = ARCHIVE_HOURLY_VARIABLE_MAP if use_archive else HOURLY_VARIABLE_MAP
         for i, date_str in enumerate(daily["time"]):
             row_date = date.fromisoformat(date_str)
+            is_today_or_recent = (not use_archive) or (row_date >= today - timedelta(days=5))
 
             # Extract raw variables from API response
             record: dict = {
@@ -246,29 +330,34 @@ def fetch_weather_for_field(
                 "latitude": Decimal(str(round(lat, 8))),
                 "longitude": Decimal(str(round(lon, 8))),
                 "source": "open-meteo",
-                "model_used": "best_match",
+                "model_used": "era5_land" if use_archive and not is_today_or_recent else "best_match",
+                "source_dataset": "era5_land_archive" if use_archive and row_date < today else "open_meteo_forecast_nwp",
                 "updated_at": datetime.now(timezone.utc),
             }
 
             for api_key, db_col in DAILY_VARIABLE_MAP.items():
                 values = daily.get(api_key)
-                val = values[i] if values and i < len(values) else None
+                val = values[i] if values and i < len(values) and values[i] is not None else None
                 record[db_col] = val
 
-            for api_key, db_col in HOURLY_VARIABLE_MAP.items():
+            for api_key, db_col in hourly_var_map.items():
                 values = daily.get(api_key)
-                val = values[i] if values and i < len(values) else None
-                record[db_col] = val
+                val = values[i] if values and i < len(values) and values[i] is not None else None
+                if val is not None:
+                    record[db_col] = val
+            # If archive + forecast merge populated both IFS and ERA5 keys, also check HOURLY_VARIABLE_MAP fallbacks
+            if use_archive:
+                for api_key, db_col in HOURLY_VARIABLE_MAP.items():
+                    if record.get(db_col) is None:
+                        values = daily.get(api_key)
+                        val = values[i] if values and i < len(values) and values[i] is not None else None
+                        if val is not None:
+                            record[db_col] = val
 
-            # Compute derived indices
+            # Compute daily GDD deterministically (YTD gdd_cumulative is recomputed idempotently below)
             t_max = record.get("temperature_2m_max")
             t_min = record.get("temperature_2m_min")
-            gdd = _calculate_gdd(t_max, t_min, gdd_base)
-            record["gdd_daily"] = gdd
-
-            if gdd is not None:
-                cumulative_gdd += gdd
-            record["gdd_cumulative"] = round(cumulative_gdd, 1)
+            record["gdd_daily"] = _calculate_gdd(t_max, t_min, gdd_base)
 
             # Heat stress flag
             if t_max is not None:
@@ -287,7 +376,7 @@ def fetch_weather_for_field(
 
         session.commit()
 
-        # Compute water balance and drought index via SQL update
+        # Idempotently recompute YTD cumulative GDD, 30-day water balance, and moisture balance ratio
         _update_water_balance(session, field_id)
 
         logger.info(
@@ -330,42 +419,62 @@ def fetch_weather_for_field(
 
 
 def _update_water_balance(session, field_id: str) -> None:
-    """Update 30-day water balance and drought index for recent records."""
-    fid = uuid.UUID(field_id)
-    cutoff = date.today() - timedelta(days=90)
+    """Idempotently recompute calendar-year YTD GDD, 30-day climatic water balance,
+    and the 30-day Moisture Balance Ratio ``(P_30d - ET0_30d) / ET0_30d``.
 
-    # Compute 30-day rolling water balance (precip - ET0)
+    Note: ``drought_index`` stores the dimensionless 30-day climatic moisture
+    balance ratio ``(P - ET0) / ET0`` (bounded at -1.0 when precipitation is 0),
+    NOT a multi-year climatological SPEI standardized drought index.
+    """
+    fid = uuid.UUID(field_id)
+
     session.execute(
         text("""
             UPDATE weather_daily w
-            SET water_balance_30d_mm = sub.wb,
+            SET gdd_cumulative = ROUND(sub.ytd_gdd::numeric, 1),
+                water_balance_30d_mm = CASE
+                    WHEN sub.win_days >= 30 THEN ROUND(sub.wb_30d::numeric, 2)
+                    ELSE NULL
+                END,
                 drought_index = CASE
-                    WHEN sub.stddev_wb > 0
-                    THEN sub.wb / sub.stddev_wb
-                    ELSE 0
+                    WHEN sub.win_days >= 30 AND sub.et0_30d > 1.0
+                    THEN ROUND(GREATEST(-1.0, LEAST(9.99, (sub.wb_30d / sub.et0_30d)))::numeric, 2)
+                    ELSE NULL
                 END,
                 updated_at = NOW()
             FROM (
                 SELECT
                     id,
+                    SUM(COALESCE(gdd_daily, 0))
+                        OVER (
+                            PARTITION BY field_id, EXTRACT(YEAR FROM date)
+                            ORDER BY date
+                            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+                        ) AS ytd_gdd,
+                    COUNT(*)
+                        OVER (
+                            PARTITION BY field_id
+                            ORDER BY date
+                            ROWS BETWEEN 29 PRECEDING AND CURRENT ROW
+                        ) AS win_days,
                     SUM(COALESCE(precipitation_sum, 0) - COALESCE(et0_fao_mm, 0))
                         OVER (
                             PARTITION BY field_id
                             ORDER BY date
                             ROWS BETWEEN 29 PRECEDING AND CURRENT ROW
-                        ) AS wb,
-                    STDDEV(COALESCE(precipitation_sum, 0) - COALESCE(et0_fao_mm, 0))
+                        ) AS wb_30d,
+                    SUM(COALESCE(et0_fao_mm, 0))
                         OVER (
                             PARTITION BY field_id
                             ORDER BY date
                             ROWS BETWEEN 29 PRECEDING AND CURRENT ROW
-                        ) AS stddev_wb
+                        ) AS et0_30d
                 FROM weather_daily
-                WHERE field_id = :field_id AND date >= :cutoff
+                WHERE field_id = :field_id
             ) sub
             WHERE w.id = sub.id
         """),
-        {"field_id": fid, "cutoff": cutoff},
+        {"field_id": fid},
     )
     session.commit()
 

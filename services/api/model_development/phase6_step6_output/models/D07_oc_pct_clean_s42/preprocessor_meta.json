@@ -1,0 +1,143 @@
+{
+  "experiment_id": "D07",
+  "target": "oc_pct_clean",
+  "seed": 42,
+  "best_epoch": 10,
+  "param_count": 66116,
+  "preprocessor": {
+    "seq_sensors": [
+      "s1",
+      "s2",
+      "ls"
+    ],
+    "static_cols": [
+      "ter_aspect_deg",
+      "ter_eastness",
+      "ter_elevation_m",
+      "ter_landform_class",
+      "ter_northness",
+      "ter_profile_curvature",
+      "ter_slope_deg",
+      "ter_tpi_150m",
+      "ter_tri_m",
+      "ter_twi_mean",
+      "wx_14d_et0_sum_mm",
+      "wx_14d_precip_sum_mm",
+      "wx_14d_temp_mean_c",
+      "wx_30d_et0_sum_mm",
+      "wx_30d_gdd_sum_c_days",
+      "wx_30d_precip_sum_mm",
+      "wx_30d_rh_mean_pct",
+      "wx_30d_soil_moisture_0_7cm",
+      "wx_30d_soil_temp_0_7cm_c",
+      "wx_30d_solar_rad_mean_mj_m2",
+      "wx_30d_temp_mean_c",
+      "wx_30d_vpd_mean_kpa",
+      "wx_30d_water_balance_mm",
+      "wx_30d_wind_max_mean_kmh",
+      "wx_60d_et0_sum_mm",
+      "wx_60d_precip_sum_mm",
+      "wx_60d_temp_mean_c",
+      "wx_60d_water_balance_mm",
+      "wx_7d_precip_sum_mm",
+      "wx_7d_temp_mean_c",
+      "wx_90d_et0_sum_mm",
+      "wx_90d_gdd_sum_c_days",
+      "wx_90d_heat_days_gt35c",
+      "wx_90d_precip_sum_mm",
+      "wx_90d_soil_moisture_28_100cm",
+      "wx_90d_soil_moisture_7_28cm",
+      "wx_90d_temp_mean_c",
+      "wx_90d_water_balance_mm",
+      "wx_et0_30d_minus_90d_mm",
+      "wx_precip_30d_minus_90d_mm",
+      "wx_precip_7d_minus_30d_mm",
+      "wx_temp_30d_minus_90d_c",
+      "wx_temp_7d_minus_30d_c",
+      "wx_water_balance_30d_minus_90d_mm"
+    ],
+    "static_num_cols": [
+      "ter_aspect_deg",
+      "ter_eastness",
+      "ter_elevation_m",
+      "ter_northness",
+      "ter_profile_curvature",
+      "ter_slope_deg",
+      "ter_tpi_150m",
+      "ter_tri_m",
+      "ter_twi_mean",
+      "wx_14d_et0_sum_mm",
+      "wx_14d_precip_sum_mm",
+      "wx_14d_temp_mean_c",
+      "wx_30d_et0_sum_mm",
+      "wx_30d_gdd_sum_c_days",
+      "wx_30d_precip_sum_mm",
+      "wx_30d_rh_mean_pct",
+      "wx_30d_soil_moisture_0_7cm",
+      "wx_30d_soil_temp_0_7cm_c",
+      "wx_30d_solar_rad_mean_mj_m2",
+      "wx_30d_temp_mean_c",
+      "wx_30d_vpd_mean_kpa",
+      "wx_30d_water_balance_mm",
+      "wx_30d_wind_max_mean_kmh",
+      "wx_60d_et0_sum_mm",
+      "wx_60d_precip_sum_mm",
+      "wx_60d_temp_mean_c",
+      "wx_60d_water_balance_mm",
+      "wx_7d_precip_sum_mm",
+      "wx_7d_temp_mean_c",
+      "wx_90d_et0_sum_mm",
+      "wx_90d_gdd_sum_c_days",
+      "wx_90d_heat_days_gt35c",
+      "wx_90d_precip_sum_mm",
+      "wx_90d_soil_moisture_28_100cm",
+      "wx_90d_soil_moisture_7_28cm",
+      "wx_90d_temp_mean_c",
+      "wx_90d_water_balance_mm",
+      "wx_et0_30d_minus_90d_mm",
+      "wx_precip_30d_minus_90d_mm",
+      "wx_precip_7d_minus_30d_mm",
+      "wx_temp_30d_minus_90d_c",
+      "wx_temp_7d_minus_30d_c",
+      "wx_water_balance_30d_minus_90d_mm"
+    ],
+    "static_cat_cols": [
+      "ter_landform_class"
+    ],
+    "static_out_dim": 48,
+    "y_mean": 0.6345575714285715,
+    "y_std": 0.5526772540278968,
+    "seq_mean": {
+      "s1": [
+        -9.9594144821167,
+        -17.334413528442383,
+        0.6746017932891846
+      ],
+      "s2": [
+        0.3828142285346985,
+        0.0196591354906559,
+        0.03106493130326271
+      ],
+      "ls": [
+        34.75459671020508,
+        0.4389943480491638
+      ]
+    },
+    "seq_std": {
+      "s1": [
+        3.1117494106292725,
+        3.3577816486358643,
+        0.2925031781196594
+      ],
+      "s2": [
+        0.20298072695732117,
+        0.16987265646457672,
+        0.1610994189977646
+      ],
+      "ls": [
+        11.113228797912598,
+        0.18167829513549805
+      ]
+    }
+  }
+}

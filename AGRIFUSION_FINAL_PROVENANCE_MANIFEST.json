@@ -1,0 +1,94 @@
+{
+  "field_smoke": {
+    "Field 11": {
+      "landsat": 14,
+      "raster_layers": 71,
+      "sar": 8,
+      "weather": 366
+    },
+    "Field 43": {
+      "landsat": 14,
+      "raster_layers": 255,
+      "sar": 13,
+      "weather": 368
+    }
+  },
+  "generated_at_utc": "2026-12-10T19:03:18.021004+00:00",
+  "manifest_version": "6.0.0",
+  "no_database_reset": true,
+  "no_model_training": true,
+  "no_volume_reset": true,
+  "phase": "Phase 5 Step 6",
+  "phase_6_started": false,
+  "phase_complete": true,
+  "source_checksums": {
+    "AGRIFUSION_FINAL_CHECKSUMS.json": {
+      "bytes": 2565,
+      "sha256": "28fbb912fe43b8b57b76038771d3becf80fe4bbc22553f00999f45173a082b03"
+    },
+    "AGRIFUSION_FINAL_DATASET_INTEGRITY_AUDIT.json": {
+      "bytes": 2733,
+      "sha256": "919131300fb0f0988ecba18db90f36bd854dc0f919c034661b965b2389e29d6d"
+    },
+    "AGRIFUSION_FINAL_DATASET_MANIFEST.json": {
+      "bytes": 2146,
+      "sha256": "adb01c061f198f336df3ac63c8f57be1f745ac83b6c005bfea47fd242d7d9d63"
+    },
+    "AGRIFUSION_FINAL_LEAKAGE_AUDIT.json": {
+      "bytes": 4331,
+      "sha256": "f8f8a8b82e6ae07b8cdc10d4c51e14a10fc1b98eb683590cb958c53012a138d0"
+    },
+    "AGRIFUSION_FINAL_PREDICTOR_SCHEMA.json": {
+      "bytes": 4469,
+      "sha256": "be86839d0d791b229cca2b9933aa9927dce753daa6c465624c1a4f2643a65ef6"
+    },
+    "AGRIFUSION_FINAL_PROVENANCE_MANIFEST.json": {
+      "bytes": 3239,
+      "sha256": "f3841ff66cdc1facfd81e4e23245310069be34bc1c0f874cf50aa909e3e1232b"
+    },
+    "AGRIFUSION_FINAL_TARGET_READINESS_MATRIX.json": {
+      "bytes": 3039,
+      "sha256": "76ba8588bf2e58c92c11cc25f6badfa4a9dcc03c9aa77dac3895dbeaf325b18d"
+    },
+    "AGRIFUSION_HARDWARE_TRAINING_FEASIBILITY_REPORT.md": {
+      "bytes": 1700,
+      "sha256": "6c0ec2c2bfe4e2fe47658823f5f0cf6ede8be6e0f123c6c112818b817fc1f9ab"
+    },
+    "AGRIFUSION_MODEL_EVALUATION_PROTOCOL.md": {
+      "bytes": 1520,
+      "sha256": "9aabc0fc9d2b1e9bff567d45af860a918a32cd53879003fc41bc11cca7da7d76"
+    },
+    "AGRIFUSION_MODEL_INPUT_READINESS_REPORT.md": {
+      "bytes": 1227,
+      "sha256": "bfe8868d1d2a34d5e50461ac6ff35e9cb9191f978c77217f9a06bf854c160df9"
+    },
+    "AGRIFUSION_MULTITASK_LEARNING_SPECIFICATION.md": {
+      "bytes": 1406,
+      "sha256": "9ae4cf91b98bf75d14fc90821b6c99c3b1d85af27f2278bcaa9dff6d0455e358"
+    },
+    "AGRIFUSION_PHASE_6_MODEL_DEVELOPMENT_ROADMAP.md": {
+      "bytes": 1437,
+      "sha256": "c6e1d8ae473e5d4eed4d424a25f3ea3a361ea6509f3986804eb9c6fcf34f64b7"
+    },
+    "PHASE_5_COMPLETE_SUMMARY_REPORT.md": {
+      "bytes": 1446,
+      "sha256": "96269bb2aa918331bf663001b79e8813e6740bbed6d428293c0779183e16d5aa"
+    },
+    "PHASE_5_STEP_6_FINAL_TRAINING_READINESS_REPORT.md": {
+      "bytes": 7715,
+      "sha256": "c1d01e77b07089ba7bcac620423200b9b8e0eae165c764af766c2b2d9da7def0"
+    },
+    "services/api/data/features/stage_10000_fusion_v1.0.0/agrifusion_fused_10000_v1.0.0.parquet": {
+      "bytes": 8840418,
+      "sha256": "149a4eff4d3ebfb35b09cd9b2022faae5e70aa53b7028230f992ba8c6fae80f6"
+    },
+    "services/api/data/features/stage_10000_fusion_v1.0.0/agrifusion_transformer_sequences_10000_v1.0.0.parquet": {
+      "bytes": 2386906,
+      "sha256": "c6297f85d87f91190a456c81bddf7d2edb7042e86f1d8d3ae4837446fbe10cd3"
+    },
+    "services/api/data/features/stage_10000_splits_v1.0.0/AGRIFUSION_MASTER_SPLIT_MANIFEST.parquet": {
+      "bytes": 562409,
+      "sha256": "12fcbee69f327247e1da848e29da98b418d6eac7cd3bab2ce7b070d2028154de"
+    }
+  }
+}

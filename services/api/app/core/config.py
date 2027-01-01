@@ -36,6 +36,10 @@ class Settings(BaseSettings):
 
     # Boundary Detection (ML)
     ftw_model_path: str = "models/ftw/prue_efnetb5_ccby_checkpoint.ckpt"
+    ftw_model_url: str = (
+        "https://github.com/fieldsoftheworld/ftw-baselines/releases/download/"
+        "v3.1/prue_efnetb5_ccby_checkpoint.ckpt"
+    )
     ftw_model_cache_dir: str = "/tmp/models"
     detection_max_area_km2: float = 50.0
 
@@ -70,3 +74,14 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+
+def to_sync_db_url(url: str) -> str:
+    """Normalize a Postgres URL to use the installed psycopg2 sync driver."""
+    if url.startswith("postgresql+asyncpg://"):
+        return url.replace("postgresql+asyncpg://", "postgresql+psycopg2://", 1)
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg2://", 1)
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql+psycopg2://", 1)
+    return url

@@ -1,0 +1,22 @@
+{
+  "schema_version": "6.6.0",
+  "generated_at_utc": "2026-12-17T06:40:53.904410+00:00",
+  "total_architectures": 8,
+  "total_targets": 2,
+  "completed_target_arch_combinations": 16,
+  "total_cv_fits": 80,
+  "total_final_dev_fits": 16,
+  "extra_seed_fits": 24,
+  "modality_dropout_fits": 12,
+  "strongest_dl_by_target": {
+    "ph_clean": "D05",
+    "oc_pct_clean": "D01"
+  },
+  "strongest_temporal_dl_by_target": {
+    "ph_clean": "D05",
+    "oc_pct_clean": "D05"
+  },
+  "locked_test_set_untouched": true,
+  "spatial_image_patches_available": false,
+  "deployed_to_live_app": false
+}

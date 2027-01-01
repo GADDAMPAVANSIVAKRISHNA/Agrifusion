@@ -1,0 +1,204 @@
+{
+  "rules_version": "1.0.0",
+  "generated_at_utc": "2026-12-10T13:38:14.882254+00:00",
+  "coordinate_validation": {
+    "strict_india_bbox": {
+      "lat_min": 6.0,
+      "lat_max": 38.0,
+      "lon_min": 68.0,
+      "lon_max": 98.0
+    },
+    "null_island_rejected": true,
+    "swapped_lat_lon_rejected": true,
+    "district_centroid_max_distance_km": 250.0,
+    "precision_tiers": {
+      "high_ge4dec_sub_15m": ">=4 decimal places (~<=11 m)",
+      "medium_3dec_approx_110m": "3 decimal places (~111 m)",
+      "coarse_le_2dec_ge_1km": "<=2 decimal places (>=1.1 km admin/grid centroid, quarantined from pixel-level matching)"
+    }
+  },
+  "spatial_blocking_and_grouping": {
+    "projected_metric_crs": "EPSG:7755",
+    "metric_block_widths_m": [
+      25000,
+      50000,
+      100000
+    ],
+    "location_group_rule": "SHC grouped at rounded 4-decimal (~11 m) coordinates; WoSIS grouped by wosis_profile_id."
+  },
+  "deduplication_rules": {
+    "confirmed_exact_duplicate": "Identical (lat6, lon6, sample_date, cycle, ph, oc_pct, n_kg_ha, p_kg_ha, k_kg_ha, ec_ds_m) -> retain lexicographically first slusi_id, drop clones.",
+    "same_site_same_date_conflicting_lab": "Identical (lat6, lon6, sample_date) with differing lab assays -> flagged; excluded from strict single-pixel deterministic candidate set or aggregated cleanly in sensitivity view.",
+    "longitudinal_repeat_different_date": "Same coordinate across distinct valid sample_date/cycle -> retained as legitimate temporal repeat with shared location_group_id."
+  },
+  "temporal_and_depth_rules": {
+    "shc_date_eligibility": "Requires non-null exact YYYY-MM-DD sample_date <= CURRENT_DATE within cycle year range (2023-24 or 2024-25).",
+    "shc_missing_date_cycles": [
+      "2015-17",
+      "2017-19",
+      "2019-21",
+      "unvalidated missing dates"
+    ],
+    "shc_depth_assumption": "0-15 cm assumed topsoil standard (not verified per point row); kept explicitly tagged.",
+    "wosis_segregation": "Historical horizons (1963-2014) segregated from modern time-dependent SHC satellite pool; 0 horizons satisfy circa-100m + exact_day >= 2013."
+  },
+  "outlier_policy": "Physically invalid values (e.g. non-positive N/OC/P/K/B/S/Zn/Fe/Cu/Mn placeholders or > physical ceiling) are nulled/quarantined. Statistically unusual but physically plausible values (e.g. pH 3.5-4.0 Assam acid soils, pH 9.5-10.5 sodic soils, EC >8 dS/m saline soils) are RETAINED with valid_statistically_unusual_tail quality flag.",
+  "targets": {
+    "shc_ph": {
+      "source_family": "shc_slusi_gps",
+      "column": "ph",
+      "unit_original": "pH_scale",
+      "unit_standardized": "pH_scale",
+      "physical_min": 2.5,
+      "physical_max": 11.5,
+      "strict_positive": false,
+      "unusual_low": 4.0,
+      "unusual_high": 9.5,
+      "priority": "primary",
+      "method_note": "Dimensionless logarithmic -log10[H+]; STL assay ratio (1:2 vs 1:2.5) not recorded per row."
+    },
+    "shc_oc_pct": {
+      "source_family": "shc_slusi_gps",
+      "column": "oc_pct",
+      "unit_original": "%",
+      "unit_standardized": "g/kg (1% = 10 g/kg)",
+      "physical_min": 0.0,
+      "physical_max": 15.0,
+      "strict_positive": true,
+      "unusual_low": 0.05,
+      "unusual_high": 5.0,
+      "priority": "primary",
+      "method_note": "Organic Carbon (OC), typically Walkley-Black in Indian STLs; NEVER equivalent to SOM."
+    },
+    "shc_avail_n_kg_ha": {
+      "source_family": "shc_slusi_gps",
+      "column": "n_kg_ha",
+      "unit_original": "kg/ha",
+      "unit_standardized": "kg/ha",
+      "physical_min": 0.0,
+      "physical_max": 2000.0,
+      "strict_positive": true,
+      "unusual_low": 10.0,
+      "unusual_high": 1000.0,
+      "priority": "secondary",
+      "method_note": "Plant-available/alkaline KMnO4 N (kg/ha); NEVER pooled with WoSIS Total N (g/kg) or converted without bulk density+depth."
+    },
+    "shc_ec_ds_m": {
+      "source_family": "shc_slusi_gps",
+      "column": "ec_ds_m",
+      "unit_original": "dS/m",
+      "unit_standardized": "dS/m",
+      "physical_min": 0.0,
+      "physical_max": 100.0,
+      "strict_positive": false,
+      "unusual_low": 0.0,
+      "unusual_high": 8.0,
+      "priority": "secondary",
+      "method_note": "Salinity (dS/m); STL soil:water ratio (1:2 vs 1:2.5 vs paste) not stored per point."
+    },
+    "shc_avail_p_kg_ha": {
+      "source_family": "shc_slusi_gps",
+      "column": "p_kg_ha",
+      "unit_original": "kg/ha",
+      "unit_standardized": "kg/ha",
+      "physical_min": 0.0,
+      "physical_max": 500.0,
+      "strict_positive": true,
+      "unusual_low": 1.0,
+      "unusual_high": 200.0,
+      "priority": "auxiliary_assessment",
+      "method_note": "Extractable P (Olsen/Bray unrecorded); high within-village CV (0.542 in AP); requires additional method+management data."
+    },
+    "shc_avail_k_kg_ha": {
+      "source_family": "shc_slusi_gps",
+      "column": "k_kg_ha",
+      "unit_original": "kg/ha",
+      "unit_standardized": "kg/ha",
+      "physical_min": 0.0,
+      "physical_max": 2500.0,
+      "strict_positive": true,
+      "unusual_low": 10.0,
+      "unusual_high": 1200.0,
+      "priority": "auxiliary_assessment",
+      "method_note": "Extractable K; high within-village CV (0.384 in AP); requires additional method+management data."
+    },
+    "shc_s_ppm": {
+      "source_family": "shc_slusi_gps",
+      "column": "s_ppm",
+      "unit_original": "ppm",
+      "unit_standardized": "mg/kg (1 ppm = 1 mg/kg)",
+      "physical_min": 0.0,
+      "physical_max": 500.0,
+      "strict_positive": true,
+      "unusual_low": 1.0,
+      "unusual_high": 200.0,
+      "priority": "auxiliary_assessment",
+      "method_note": "Mass concentration equivalent in dry soil (1 ppm = 1 mg/kg)."
+    },
+    "shc_zn_ppm": {
+      "source_family": "shc_slusi_gps",
+      "column": "zn_ppm",
+      "unit_original": "ppm",
+      "unit_standardized": "mg/kg (1 ppm = 1 mg/kg)",
+      "physical_min": 0.0,
+      "physical_max": 50.0,
+      "strict_positive": true,
+      "unusual_low": 0.05,
+      "unusual_high": 20.0,
+      "priority": "auxiliary_assessment",
+      "method_note": "DTPA extractable micronutrient; mass concentration 1 ppm = 1 mg/kg."
+    },
+    "shc_fe_ppm": {
+      "source_family": "shc_slusi_gps",
+      "column": "fe_ppm",
+      "unit_original": "ppm",
+      "unit_standardized": "mg/kg (1 ppm = 1 mg/kg)",
+      "physical_min": 0.0,
+      "physical_max": 500.0,
+      "strict_positive": true,
+      "unusual_low": 0.5,
+      "unusual_high": 200.0,
+      "priority": "auxiliary_assessment",
+      "method_note": "DTPA extractable micronutrient; mass concentration 1 ppm = 1 mg/kg."
+    },
+    "shc_cu_ppm": {
+      "source_family": "shc_slusi_gps",
+      "column": "cu_ppm",
+      "unit_original": "ppm",
+      "unit_standardized": "mg/kg (1 ppm = 1 mg/kg)",
+      "physical_min": 0.0,
+      "physical_max": 50.0,
+      "strict_positive": true,
+      "unusual_low": 0.05,
+      "unusual_high": 20.0,
+      "priority": "auxiliary_assessment",
+      "method_note": "DTPA extractable micronutrient; mass concentration 1 ppm = 1 mg/kg."
+    },
+    "shc_mn_ppm": {
+      "source_family": "shc_slusi_gps",
+      "column": "mn_ppm",
+      "unit_original": "ppm",
+      "unit_standardized": "mg/kg (1 ppm = 1 mg/kg)",
+      "physical_min": 0.0,
+      "physical_max": 500.0,
+      "strict_positive": true,
+      "unusual_low": 0.5,
+      "unusual_high": 200.0,
+      "priority": "auxiliary_assessment",
+      "method_note": "DTPA extractable micronutrient; mass concentration 1 ppm = 1 mg/kg."
+    },
+    "shc_b_ppm": {
+      "source_family": "shc_slusi_gps",
+      "column": "b_ppm",
+      "unit_original": "ppm",
+      "unit_standardized": "mg/kg (1 ppm = 1 mg/kg)",
+      "physical_min": 0.0,
+      "physical_max": 30.0,
+      "strict_positive": true,
+      "unusual_low": 0.05,
+      "unusual_high": 10.0,
+      "priority": "auxiliary_assessment",
+      "method_note": "Hot-water soluble Boron; 1 ppm = 1 mg/kg. High raw portal zero-placeholder rate (737,664 cells)."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+feature_name,modality,comparison,n_matched,n_comparable,mean_abs_diff,max_abs_diff,p95_abs_diff,pct_rows_changed,missingness_changes,scenario_c_raw_backfill_note
+wx_14d_et0_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.03306,10.67,7.0155,100.0,0,89d shortened window (NOT silently substituted for 90d)
+wx_14d_et0_sum_mm,weather,C_minus_A_shifted_90d,160,160,1.17731,6.15,3.7875,99.38,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_14d_precip_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.97244,70.14,24.643,63.12,0,89d shortened window (NOT silently substituted for 90d)
+wx_14d_precip_sum_mm,weather,C_minus_A_shifted_90d,160,160,5.16919,76.35,23.632,72.5,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_14d_temp_mean_c,weather,B_minus_A_shortened_89d,160,160,0.10503,0.367,0.2771,100.0,0,89d shortened window (NOT silently substituted for 90d)
+wx_14d_temp_mean_c,weather,C_minus_A_shifted_90d,160,160,0.15512,0.62,0.41275,99.38,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_et0_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.03306,10.68,7.0155,100.0,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_et0_sum_mm,weather,C_minus_A_shifted_90d,160,160,1.32463,5.04,3.6445,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_gdd_sum_c_days,weather,B_minus_A_shortened_89d,160,160,15.37862,29.21,23.8695,95.62,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_gdd_sum_c_days,weather,C_minus_A_shifted_90d,160,160,3.36369,11.69,8.4695,95.62,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_precip_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.97206,70.14,24.6525,61.25,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_precip_sum_mm,weather,C_minus_A_shifted_90d,160,160,4.69431,70.13,24.614,75.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_rh_mean_pct,weather,B_minus_A_shortened_89d,160,160,0.31376,1.255,0.86815,100.0,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_rh_mean_pct,weather,C_minus_A_shifted_90d,160,160,0.51655,1.954,1.31025,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_soil_moisture_0_7cm,weather,B_minus_A_shortened_89d,160,160,0.00123,0.009,0.004,63.12,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_soil_moisture_0_7cm,weather,C_minus_A_shifted_90d,160,160,0.00224,0.01,0.008,63.12,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_soil_temp_0_7cm_c,weather,B_minus_A_shortened_89d,160,160,0.07063,0.25,0.1752,98.75,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_soil_temp_0_7cm_c,weather,C_minus_A_shifted_90d,160,160,0.12825,0.386,0.29615,99.38,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_solar_rad_mean_mj_m2,weather,B_minus_A_shortened_89d,160,160,0.10716,0.614,0.294,99.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_solar_rad_mean_mj_m2,weather,C_minus_A_shifted_90d,160,160,0.16361,0.708,0.4282,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_temp_mean_c,weather,B_minus_A_shortened_89d,160,160,0.066,0.247,0.16715,99.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_temp_mean_c,weather,C_minus_A_shifted_90d,160,160,0.11446,0.398,0.2861,98.75,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_vpd_mean_kpa,weather,B_minus_A_shortened_89d,160,160,0.01664,0.077,0.04605,95.62,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_vpd_mean_kpa,weather,C_minus_A_shifted_90d,160,160,0.02713,0.135,0.0761,99.38,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_water_balance_mm,weather,B_minus_A_shortened_89d,160,160,6.82775,67.66,21.4225,99.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_water_balance_mm,weather,C_minus_A_shifted_90d,160,160,5.79181,74.05,28.5495,99.38,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_30d_wind_max_mean_kmh,weather,B_minus_A_shortened_89d,160,160,0.10279,0.592,0.32705,100.0,0,89d shortened window (NOT silently substituted for 90d)
+wx_30d_wind_max_mean_kmh,weather,C_minus_A_shifted_90d,160,160,0.1372,0.584,0.42355,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_60d_et0_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.03381,10.67,7.025,100.0,0,89d shortened window (NOT silently substituted for 90d)
+wx_60d_et0_sum_mm,weather,C_minus_A_shifted_90d,160,160,1.77925,6.44,4.351,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_60d_precip_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.97263,70.14,24.652,63.75,0,89d shortened window (NOT silently substituted for 90d)
+wx_60d_precip_sum_mm,weather,C_minus_A_shifted_90d,160,160,5.46156,61.75,31.2925,73.12,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_60d_temp_mean_c,weather,B_minus_A_shortened_89d,160,160,0.05171,0.166,0.12135,100.0,0,89d shortened window (NOT silently substituted for 90d)
+wx_60d_temp_mean_c,weather,C_minus_A_shifted_90d,160,160,0.09217,0.239,0.20935,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_60d_water_balance_mm,weather,B_minus_A_shortened_89d,160,160,6.82844,67.66,21.432,99.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_60d_water_balance_mm,weather,C_minus_A_shifted_90d,160,160,6.90694,66.31,30.9245,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_7d_precip_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.97281,70.14,24.6525,64.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_7d_precip_sum_mm,weather,C_minus_A_shifted_90d,160,160,4.98212,69.3,25.955,73.75,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_7d_temp_mean_c,weather,B_minus_A_shortened_89d,160,160,0.17621,0.761,0.42125,99.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_7d_temp_mean_c,weather,C_minus_A_shifted_90d,160,160,0.27983,1.338,0.7213,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_90d_et0_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.03369,10.67,7.0155,100.0,0,89d shortened window (NOT silently substituted for 90d)
+wx_90d_et0_sum_mm,weather,C_minus_A_shifted_90d,160,160,3.50294,10.67,6.9815,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_90d_gdd_sum_c_days,weather,B_minus_A_shortened_89d,160,160,15.37844,29.21,23.8695,95.62,0,89d shortened window (NOT silently substituted for 90d)
+wx_90d_gdd_sum_c_days,weather,C_minus_A_shifted_90d,160,160,12.658,29.21,23.408,95.62,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_90d_heat_days_gt35c,weather,B_minus_A_shortened_89d,160,160,0.25625,1.0,1.0,25.62,0,89d shortened window (NOT silently substituted for 90d)
+wx_90d_heat_days_gt35c,weather,C_minus_A_shifted_90d,160,160,0.26875,1.0,1.0,26.88,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_90d_precip_sum_mm,weather,B_minus_A_shortened_89d,160,160,4.9725,70.13,24.6525,62.5,0,89d shortened window (NOT silently substituted for 90d)
+wx_90d_precip_sum_mm,weather,C_minus_A_shifted_90d,160,160,5.01906,70.13,24.6005,65.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_90d_soil_moisture_28_100cm,weather,B_minus_A_shortened_89d,160,160,0.00044,0.002,0.002,37.5,0,89d shortened window (NOT silently substituted for 90d)
+wx_90d_soil_moisture_28_100cm,weather,C_minus_A_shifted_90d,160,160,0.00051,0.002,0.002,41.25,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_90d_soil_moisture_7_28cm,weather,B_minus_A_shortened_89d,160,160,0.00059,0.003,0.002,43.12,0,89d shortened window (NOT silently substituted for 90d)
+wx_90d_soil_moisture_7_28cm,weather,C_minus_A_shifted_90d,160,160,0.00072,0.003,0.002,49.38,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_90d_temp_mean_c,weather,B_minus_A_shortened_89d,160,160,0.04341,0.136,0.10505,99.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_90d_temp_mean_c,weather,C_minus_A_shifted_90d,160,160,0.04758,0.179,0.113,99.38,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_90d_water_balance_mm,weather,B_minus_A_shortened_89d,160,160,6.82756,67.66,21.423,99.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_90d_water_balance_mm,weather,C_minus_A_shifted_90d,160,160,7.02187,70.88,23.803,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_et0_30d_minus_90d_mm,weather,B_minus_A_shortened_89d,160,160,0.00325,0.01,0.01,32.5,0,89d shortened window (NOT silently substituted for 90d)
+wx_et0_30d_minus_90d_mm,weather,C_minus_A_shifted_90d,160,160,3.21769,9.13,6.3035,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_precip_30d_minus_90d_mm,weather,B_minus_A_shortened_89d,160,160,0.00231,0.01,0.01,23.12,0,89d shortened window (NOT silently substituted for 90d)
+wx_precip_30d_minus_90d_mm,weather,C_minus_A_shifted_90d,160,160,1.72088,23.94,11.9895,63.12,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_precip_7d_minus_30d_mm,weather,B_minus_A_shortened_89d,160,160,0.00275,0.01,0.01,27.5,0,89d shortened window (NOT silently substituted for 90d)
+wx_precip_7d_minus_30d_mm,weather,C_minus_A_shifted_90d,160,160,2.95469,42.87,17.837,73.75,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_temp_30d_minus_90d_c,weather,B_minus_A_shortened_89d,160,160,0.03921,0.172,0.111,98.75,0,89d shortened window (NOT silently substituted for 90d)
+wx_temp_30d_minus_90d_c,weather,C_minus_A_shifted_90d,160,160,0.08306,0.3,0.21335,99.38,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_temp_7d_minus_30d_c,weather,B_minus_A_shortened_89d,160,160,0.14814,0.564,0.313,99.38,0,89d shortened window (NOT silently substituted for 90d)
+wx_temp_7d_minus_30d_c,weather,C_minus_A_shifted_90d,160,160,0.24986,1.225,0.61645,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift
+wx_water_balance_30d_minus_90d_mm,weather,B_minus_A_shortened_89d,160,160,0.00456,0.02,0.01,42.5,0,89d shortened window (NOT silently substituted for 90d)
+wx_water_balance_30d_minus_90d_mm,weather,C_minus_A_shifted_90d,160,160,3.98756,22.4,9.6465,100.0,0,Exact cached raw daily ERA5-Land available for -90d shift

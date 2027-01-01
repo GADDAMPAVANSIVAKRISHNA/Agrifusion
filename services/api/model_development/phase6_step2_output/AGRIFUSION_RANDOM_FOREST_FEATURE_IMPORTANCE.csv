@@ -1,0 +1,417 @@
+target,method,feature,modality,importance
+ph_clean,impurity,ter_tri_m,Terrain,0.0773579868683124
+ph_clean,impurity,wx_30d_rh_mean_pct,Historical weather,0.0768283341840493
+ph_clean,impurity,wx_30d_wind_max_mean_kmh,Historical weather,0.049836150078451213
+ph_clean,impurity,wx_precip_30d_minus_90d_mm,Historical weather,0.041663920200815836
+ph_clean,impurity,wx_temp_30d_minus_90d_c,Historical weather,0.037941845995235514
+ph_clean,impurity,ter_elevation_m,Terrain,0.037905625324825665
+ph_clean,impurity,wx_90d_precip_sum_mm,Historical weather,0.0366766533068251
+ph_clean,impurity,wx_30d_soil_moisture_0_7cm,Historical weather,0.031773730989256746
+ph_clean,impurity,wx_90d_soil_moisture_28_100cm,Historical weather,0.02902495164289448
+ph_clean,impurity,ter_slope_deg,Terrain,0.02750167995438642
+ph_clean,impurity,wx_90d_soil_moisture_7_28cm,Historical weather,0.020690216601283385
+ph_clean,impurity,wx_90d_temp_mean_c,Historical weather,0.015022814571256326
+ph_clean,impurity,wx_et0_30d_minus_90d_mm,Historical weather,0.014894034731814354
+ph_clean,impurity,wx_90d_gdd_sum_c_days,Historical weather,0.01462637425828984
+ph_clean,impurity,wx_water_balance_30d_minus_90d_mm,Historical weather,0.014036069909007336
+ph_clean,impurity,wx_90d_et0_sum_mm,Historical weather,0.013538810994902456
+ph_clean,impurity,ls_lst_temporal_max_c,Landsat optical/thermal,0.012012791629421002
+ph_clean,impurity,wx_60d_precip_sum_mm,Historical weather,0.011436854231336877
+ph_clean,impurity,wx_60d_temp_mean_c,Historical weather,0.010696599983787972
+ph_clean,impurity,wx_7d_precip_sum_mm,Historical weather,0.010244381479208848
+ph_clean,impurity,wx_30d_solar_rad_mean_mj_m2,Historical weather,0.009519118209094303
+ph_clean,impurity,wx_14d_precip_sum_mm,Historical weather,0.008527860933875473
+ph_clean,impurity,wx_30d_precip_sum_mm,Historical weather,0.008473178607276376
+ph_clean,impurity,wx_14d_temp_mean_c,Historical weather,0.008388442080650307
+ph_clean,impurity,wx_7d_temp_mean_c,Historical weather,0.00829040988856989
+ph_clean,impurity,wx_30d_water_balance_mm,Historical weather,0.007767951618915993
+ph_clean,impurity,ter_tpi_150m,Terrain,0.007550357373240293
+ph_clean,impurity,ls_lst_temporal_min_c,Landsat optical/thermal,0.00694514789814199
+ph_clean,impurity,wx_14d_et0_sum_mm,Historical weather,0.006540717427598286
+ph_clean,impurity,ls_lst_temporal_mean_c,Landsat optical/thermal,0.006365402810359419
+ph_clean,impurity,wx_30d_temp_mean_c,Historical weather,0.006273047647141834
+ph_clean,impurity,s2_ndmi_temporal_mean,Sentinel-2 optical,0.006219683168492334
+ph_clean,impurity,ls_lst_temporal_median_c,Landsat optical/thermal,0.006192738893369689
+ph_clean,impurity,ls_st_qa_k_mean,Landsat optical/thermal,0.006157703846220669
+ph_clean,impurity,wx_temp_7d_minus_30d_c,Historical weather,0.006078783642350829
+ph_clean,impurity,ls_swir1_mean,Landsat optical/thermal,0.006008833417043531
+ph_clean,impurity,wx_30d_vpd_mean_kpa,Historical weather,0.005981501283312024
+ph_clean,impurity,ls_lst_temporal_std_c,Landsat optical/thermal,0.0059524091572993295
+ph_clean,impurity,ter_twi_mean,Terrain,0.0058866994465010414
+ph_clean,impurity,wx_60d_et0_sum_mm,Historical weather,0.0058588393438696856
+ph_clean,impurity,wx_precip_7d_minus_30d_mm,Historical weather,0.005819114994411647
+ph_clean,impurity,wx_30d_et0_sum_mm,Historical weather,0.005786819956484735
+ph_clean,impurity,wx_60d_water_balance_mm,Historical weather,0.005617841061630672
+ph_clean,impurity,s2_b11_swir1,Sentinel-2 optical,0.005592892596088927
+ph_clean,impurity,s2_ndmi_mean_45d,Sentinel-2 optical,0.005419381191423801
+ph_clean,impurity,ls_ndvi_temporal_mean,Landsat optical/thermal,0.005241204362633158
+ph_clean,impurity,wx_30d_soil_temp_0_7cm_c,Historical weather,0.005206036084520958
+ph_clean,impurity,ls_blue_mean,Landsat optical/thermal,0.005121561498258699
+ph_clean,impurity,s2_clear_scene_count_45d,Sentinel-2 optical,0.005085405412205667
+ph_clean,impurity,wx_30d_gdd_sum_c_days,Historical weather,0.0050726475620064245
+ph_clean,impurity,wx_90d_water_balance_mm,Historical weather,0.004969426233891954
+ph_clean,impurity,ls_ndvi_temporal_std,Landsat optical/thermal,0.004934900397541104
+ph_clean,impurity,s2_ndre2,Sentinel-2 optical,0.004924009797347556
+ph_clean,impurity,ter_northness,Terrain,0.004784133588081506
+ph_clean,impurity,ls_lst_c_usable,Landsat optical/thermal,0.004757126751189471
+ph_clean,impurity,s1_rvi_temporal_std,Sentinel-1 radar,0.0047074518122576575
+ph_clean,impurity,s1_delta_vh_db,Sentinel-1 radar,0.004692078803111985
+ph_clean,impurity,ter_aspect_deg,Terrain,0.004458497015476604
+ph_clean,impurity,ter_eastness,Terrain,0.004445851487159847
+ph_clean,impurity,s1_delta_vv_db,Sentinel-1 radar,0.0044196476262248555
+ph_clean,impurity,ls_ndwi_mean,Landsat optical/thermal,0.004302982476687053
+ph_clean,impurity,ls_green_mean,Landsat optical/thermal,0.004281041843142552
+ph_clean,impurity,ls_nir_mean,Landsat optical/thermal,0.004279430209836345
+ph_clean,impurity,ls_days_before_ref,Landsat optical/thermal,0.004216807031308501
+ph_clean,impurity,ter_profile_curvature,Terrain,0.004191561551470839
+ph_clean,impurity,ls_ndmi_mean,Landsat optical/thermal,0.004169579152119657
+ph_clean,impurity,ls_savi_mean,Landsat optical/thermal,0.004050084190323103
+ph_clean,impurity,s2_ndmi,Sentinel-2 optical,0.003653279431391361
+ph_clean,impurity,ls_ndvi_mean,Landsat optical/thermal,0.003519967365036515
+ph_clean,impurity,s2_ndvi_temporal_min,Sentinel-2 optical,0.0034919906923436697
+ph_clean,impurity,s1_vv_temporal_min_db,Sentinel-1 radar,0.003487363423418404
+ph_clean,impurity,s1_vh_temporal_min_db,Sentinel-1 radar,0.003397302671449795
+ph_clean,impurity,s2_b2_blue,Sentinel-2 optical,0.0033953937297935754
+ph_clean,impurity,s1_vh_db_mean,Sentinel-1 radar,0.003284968511105169
+ph_clean,impurity,ls_evi_mean,Landsat optical/thermal,0.0032484669555212773
+ph_clean,impurity,s2_b6_re2,Sentinel-2 optical,0.0032254433507320226
+ph_clean,impurity,s1_vh_temporal_max_db,Sentinel-1 radar,0.0031813657853735178
+ph_clean,impurity,s1_days_before_ref,Sentinel-1 radar,0.0031596658479070743
+ph_clean,impurity,s1_vv_db_mean,Sentinel-1 radar,0.003103640261588664
+ph_clean,impurity,s1_vv_temporal_max_db,Sentinel-1 radar,0.003034351613197371
+ph_clean,impurity,ls_bsi_mean,Landsat optical/thermal,0.0029905170213126425
+ph_clean,impurity,ls_red_mean,Landsat optical/thermal,0.002944986815985144
+ph_clean,impurity,s2_ndvi_std_45d,Sentinel-2 optical,0.0029325373718517202
+ph_clean,impurity,wx_90d_heat_days_gt35c,Historical weather,0.0029193325978958116
+ph_clean,impurity,s1_vh_temporal_std_db,Sentinel-1 radar,0.002914525831908339
+ph_clean,impurity,s1_vv_temporal_std_db,Sentinel-1 radar,0.0028789057242552397
+ph_clean,impurity,s1_vv_db_std_45d,Sentinel-1 radar,0.002875617946748167
+ph_clean,impurity,s2_b8_nir,Sentinel-2 optical,0.0028737530898777764
+ph_clean,impurity,s2_bsi,Sentinel-2 optical,0.0028717306936478456
+ph_clean,impurity,s1_vh_db_std_45d,Sentinel-1 radar,0.0028604246059415676
+ph_clean,impurity,s2_bsi_temporal_mean,Sentinel-2 optical,0.002830002618767304
+ph_clean,impurity,s2_ndvi_temporal_std,Sentinel-2 optical,0.0027709199632062922
+ph_clean,impurity,s2_days_before_ref,Sentinel-2 optical,0.0027340600820134307
+ph_clean,impurity,s2_ndwi,Sentinel-2 optical,0.0027211699675939085
+ph_clean,impurity,s2_b3_green,Sentinel-2 optical,0.002687387961417378
+ph_clean,impurity,s1_vh_temporal_median_db,Sentinel-1 radar,0.0026821358745341846
+ph_clean,impurity,s2_evi,Sentinel-2 optical,0.0026342934501222028
+ph_clean,impurity,ls_swir2_mean,Landsat optical/thermal,0.0026255065737100162
+ph_clean,impurity,s2_b12_swir2,Sentinel-2 optical,0.0026178463703055315
+ph_clean,impurity,s2_bsi_mean_45d,Sentinel-2 optical,0.002610140270462711
+ph_clean,impurity,s1_vh_temporal_mean_db,Sentinel-1 radar,0.002598096780288107
+ph_clean,impurity,s1_vv_temporal_median_db,Sentinel-1 radar,0.002580520528390223
+ph_clean,impurity,s2_b8a_nir_narrow,Sentinel-2 optical,0.002576553644569019
+ph_clean,impurity,s1_rvi_mean_45d,Sentinel-1 radar,0.0025196801169994703
+ph_clean,impurity,s1_rvi_temporal_mean,Sentinel-1 radar,0.0024828659383691804
+ph_clean,impurity,s2_b5_re1,Sentinel-2 optical,0.002455739877882215
+ph_clean,impurity,ls_lst_observation_count,Landsat optical/thermal,0.0023314685332919143
+ph_clean,impurity,s1_vv_temporal_mean_db,Sentinel-1 radar,0.002285488849594644
+ph_clean,impurity,ls_clear_scene_count_60d,Landsat optical/thermal,0.0022426691872743875
+ph_clean,impurity,s2_b7_re3,Sentinel-2 optical,0.0021738173320561423
+ph_clean,impurity,s2_b4_red,Sentinel-2 optical,0.0021053780596796898
+ph_clean,impurity,s2_ndvi_temporal_max,Sentinel-2 optical,0.0020914107458159296
+ph_clean,impurity,s2_savi,Sentinel-2 optical,0.002029103632591579
+ph_clean,impurity,s1_vv_vh_ratio_linear,Sentinel-1 radar,0.002023894510330296
+ph_clean,impurity,s1_vh_vv_ratio_linear,Sentinel-1 radar,0.0019297103799893213
+ph_clean,impurity,s2_ndvi_temporal_median,Sentinel-2 optical,0.0019174022729995075
+ph_clean,impurity,s1_rvi_mean,Sentinel-1 radar,0.001770160206016737
+ph_clean,impurity,s2_ndvi,Sentinel-2 optical,0.0015214074583026836
+ph_clean,impurity,s2_ndvi_mean_45d,Sentinel-2 optical,0.0014186324636391813
+ph_clean,impurity,s2_ci_rededge,Sentinel-2 optical,0.001408822342325318
+ph_clean,impurity,s1_scene_count_45d,Sentinel-1 radar,0.0012937238664379315
+ph_clean,impurity,s2_ndre1,Sentinel-2 optical,0.0012668250928654277
+ph_clean,impurity,s2_ndvi_temporal_mean,Sentinel-2 optical,0.001227872221670824
+ph_clean,impurity,ter_landform_class_flat_plain_or_low_relief,Terrain,0.00042347172193390315
+ph_clean,impurity,ter_landform_class_gentle_undulation,Terrain,0.0003892238436817443
+ph_clean,impurity,ter_landform_class_moderate_to_steep_slope,Terrain,0.00014179354169488543
+ph_clean,impurity,s2_valid_pixel_pct,Sentinel-2 optical,0.00011307834080465918
+ph_clean,impurity,ls_valid_pixel_pct,Landsat optical/thermal,6.01677392339595e-05
+ph_clean,impurity,ter_landform_class_ridge_or_upland_crest,Terrain,5.610320726950513e-05
+ph_clean,impurity,ter_landform_class_valley_or_concavity,Terrain,5.298699753688225e-05
+ph_clean,impurity,missingindicator_s1_delta_vv_db,Other,2.0244326149303397e-05
+ph_clean,impurity,missingindicator_s1_delta_vh_db,Other,1.7914579378788084e-05
+ph_clean,impurity,missingindicator_ls_st_qa_k_mean,Other,9.356404825600786e-06
+ph_clean,impurity,missingindicator_s2_savi,Other,8.385958657559247e-06
+ph_clean,impurity,missingindicator_s2_days_before_ref,Other,7.0676550282853205e-06
+ph_clean,impurity,missingindicator_s2_ndre2,Other,7.0127380689732225e-06
+ph_clean,impurity,missingindicator_s1_vh_temporal_max_db,Other,5.709660027116505e-06
+ph_clean,impurity,missingindicator_ls_blue_mean,Other,4.826629493403308e-06
+ph_clean,impurity,missingindicator_s2_b3_green,Other,4.775268005252427e-06
+ph_clean,impurity,missingindicator_s2_ndvi_temporal_max,Other,4.174836805348524e-06
+ph_clean,impurity,missingindicator_s2_ndvi,Other,3.811400107550551e-06
+ph_clean,impurity,missingindicator_s2_b2_blue,Other,3.640899544253538e-06
+ph_clean,impurity,missingindicator_s2_valid_pixel_pct,Other,2.678019526015976e-06
+ph_clean,impurity,missingindicator_s1_vh_db_mean,Other,2.673237616870555e-06
+ph_clean,impurity,missingindicator_s2_ndvi_temporal_min,Other,2.35655138111427e-06
+ph_clean,impurity,missingindicator_s1_vh_vv_ratio_linear,Other,2.179521894557585e-06
+ph_clean,impurity,missingindicator_ls_swir2_mean,Other,1.5291261763241673e-06
+ph_clean,impurity,missingindicator_s2_ndvi_mean_45d,Other,1.481939465902174e-06
+ph_clean,impurity,missingindicator_ls_lst_temporal_max_c,Other,1.2815604623430497e-06
+ph_clean,impurity,missingindicator_ls_green_mean,Other,1.260505103255939e-06
+ph_clean,impurity,missingindicator_s2_bsi_mean_45d,Other,9.853702938527164e-07
+ph_clean,impurity,missingindicator_s2_ci_rededge,Other,7.876277392392769e-07
+ph_clean,impurity,missingindicator_s2_b8a_nir_narrow,Other,6.716974831610456e-07
+ph_clean,impurity,missingindicator_ls_bsi_mean,Other,5.967463600701746e-07
+ph_clean,impurity,missingindicator_ls_lst_temporal_median_c,Other,5.646583098189276e-07
+ph_clean,impurity,missingindicator_s1_vh_db_std_45d,Other,3.7784218314122695e-07
+ph_clean,impurity,missingindicator_ls_lst_temporal_min_c,Other,1.9094014856407973e-07
+ph_clean,impurity,missingindicator_ls_savi_mean,Other,1.160807835740887e-07
+ph_clean,impurity,missingindicator_s2_bsi,Other,1.1599951022449104e-07
+ph_clean,impurity,missingindicator_ls_days_before_ref,Other,0.0
+ph_clean,impurity,missingindicator_ls_evi_mean,Other,0.0
+ph_clean,impurity,missingindicator_ls_lst_c_usable,Other,0.0
+ph_clean,impurity,missingindicator_ls_lst_temporal_mean_c,Other,0.0
+ph_clean,impurity,missingindicator_ls_lst_temporal_std_c,Other,0.0
+ph_clean,impurity,missingindicator_ls_ndmi_mean,Other,0.0
+ph_clean,impurity,missingindicator_ls_ndvi_mean,Other,0.0
+ph_clean,impurity,missingindicator_ls_ndvi_temporal_mean,Other,0.0
+ph_clean,impurity,missingindicator_ls_ndvi_temporal_std,Other,0.0
+ph_clean,impurity,missingindicator_ls_ndwi_mean,Other,0.0
+ph_clean,impurity,missingindicator_ls_nir_mean,Other,0.0
+ph_clean,impurity,missingindicator_ls_red_mean,Other,0.0
+ph_clean,impurity,missingindicator_ls_swir1_mean,Other,0.0
+ph_clean,impurity,missingindicator_ls_valid_pixel_pct,Other,0.0
+ph_clean,impurity,missingindicator_s1_days_before_ref,Other,0.0
+ph_clean,impurity,missingindicator_s1_rvi_mean,Other,0.0
+ph_clean,impurity,missingindicator_s1_rvi_mean_45d,Other,0.0
+ph_clean,impurity,missingindicator_s1_rvi_temporal_mean,Other,0.0
+ph_clean,impurity,missingindicator_s1_rvi_temporal_std,Other,0.0
+ph_clean,impurity,missingindicator_s1_vh_temporal_mean_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vh_temporal_median_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vh_temporal_min_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vh_temporal_std_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vv_db_mean,Other,0.0
+ph_clean,impurity,missingindicator_s1_vv_db_std_45d,Other,0.0
+ph_clean,impurity,missingindicator_s1_vv_temporal_max_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vv_temporal_mean_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vv_temporal_median_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vv_temporal_min_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vv_temporal_std_db,Other,0.0
+ph_clean,impurity,missingindicator_s1_vv_vh_ratio_linear,Other,0.0
+ph_clean,impurity,missingindicator_s2_b11_swir1,Other,0.0
+ph_clean,impurity,missingindicator_s2_b12_swir2,Other,0.0
+ph_clean,impurity,missingindicator_s2_b4_red,Other,0.0
+ph_clean,impurity,missingindicator_s2_b5_re1,Other,0.0
+ph_clean,impurity,missingindicator_s2_b6_re2,Other,0.0
+ph_clean,impurity,missingindicator_s2_b7_re3,Other,0.0
+ph_clean,impurity,missingindicator_s2_b8_nir,Other,0.0
+ph_clean,impurity,missingindicator_s2_bsi_temporal_mean,Other,0.0
+ph_clean,impurity,missingindicator_s2_evi,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndmi,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndmi_mean_45d,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndmi_temporal_mean,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndre1,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndvi_std_45d,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndvi_temporal_mean,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndvi_temporal_median,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndvi_temporal_std,Other,0.0
+ph_clean,impurity,missingindicator_s2_ndwi,Other,0.0
+oc_pct_clean,impurity,ter_elevation_m,Terrain,0.10035926572743882
+oc_pct_clean,impurity,ter_tri_m,Terrain,0.07407308802889277
+oc_pct_clean,impurity,ter_slope_deg,Terrain,0.03546837684788769
+oc_pct_clean,impurity,wx_90d_soil_moisture_28_100cm,Historical weather,0.032573866606394095
+oc_pct_clean,impurity,wx_30d_solar_rad_mean_mj_m2,Historical weather,0.032357211145181086
+oc_pct_clean,impurity,wx_90d_soil_moisture_7_28cm,Historical weather,0.029524509702706515
+oc_pct_clean,impurity,ter_tpi_150m,Terrain,0.021374577558423757
+oc_pct_clean,impurity,wx_30d_wind_max_mean_kmh,Historical weather,0.015623864621100776
+oc_pct_clean,impurity,wx_30d_soil_moisture_0_7cm,Historical weather,0.014677738954243154
+oc_pct_clean,impurity,ter_twi_mean,Terrain,0.013492200599040738
+oc_pct_clean,impurity,ter_profile_curvature,Terrain,0.012269387382734392
+oc_pct_clean,impurity,wx_precip_30d_minus_90d_mm,Historical weather,0.012129470167234173
+oc_pct_clean,impurity,wx_30d_rh_mean_pct,Historical weather,0.011875631617645037
+oc_pct_clean,impurity,wx_water_balance_30d_minus_90d_mm,Historical weather,0.011565725185621045
+oc_pct_clean,impurity,wx_temp_7d_minus_30d_c,Historical weather,0.010721568076556833
+oc_pct_clean,impurity,wx_temp_30d_minus_90d_c,Historical weather,0.010446543445040443
+oc_pct_clean,impurity,ter_aspect_deg,Terrain,0.010133501423194398
+oc_pct_clean,impurity,ter_eastness,Terrain,0.009824849170037373
+oc_pct_clean,impurity,ls_nir_mean,Landsat optical/thermal,0.009751350041183925
+oc_pct_clean,impurity,s2_b2_blue,Sentinel-2 optical,0.009535014762956717
+oc_pct_clean,impurity,wx_14d_temp_mean_c,Historical weather,0.009168154075834706
+oc_pct_clean,impurity,wx_30d_water_balance_mm,Historical weather,0.009162110265101171
+oc_pct_clean,impurity,s1_days_before_ref,Sentinel-1 radar,0.008489524501982499
+oc_pct_clean,impurity,ls_lst_temporal_min_c,Landsat optical/thermal,0.008468514467785418
+oc_pct_clean,impurity,wx_14d_precip_sum_mm,Historical weather,0.008392680629607758
+oc_pct_clean,impurity,wx_30d_vpd_mean_kpa,Historical weather,0.00836097593887949
+oc_pct_clean,impurity,s2_clear_scene_count_45d,Sentinel-2 optical,0.008247568724108423
+oc_pct_clean,impurity,ls_lst_temporal_std_c,Landsat optical/thermal,0.008075712042749424
+oc_pct_clean,impurity,ls_st_qa_k_mean,Landsat optical/thermal,0.007896888323411648
+oc_pct_clean,impurity,s2_days_before_ref,Sentinel-2 optical,0.00785232617284707
+oc_pct_clean,impurity,wx_90d_temp_mean_c,Historical weather,0.007806494829392807
+oc_pct_clean,impurity,wx_30d_et0_sum_mm,Historical weather,0.007676164068412727
+oc_pct_clean,impurity,s1_delta_vv_db,Sentinel-1 radar,0.007669804122062852
+oc_pct_clean,impurity,wx_90d_gdd_sum_c_days,Historical weather,0.007536132755195566
+oc_pct_clean,impurity,s2_ndre2,Sentinel-2 optical,0.007483768142408143
+oc_pct_clean,impurity,s1_rvi_temporal_std,Sentinel-1 radar,0.0074607586278126435
+oc_pct_clean,impurity,s1_vh_db_std_45d,Sentinel-1 radar,0.007094400019974527
+oc_pct_clean,impurity,wx_60d_et0_sum_mm,Historical weather,0.007079052982661762
+oc_pct_clean,impurity,ter_northness,Terrain,0.006938303142434435
+oc_pct_clean,impurity,s1_delta_vh_db,Sentinel-1 radar,0.006899781597349624
+oc_pct_clean,impurity,wx_90d_et0_sum_mm,Historical weather,0.006822333950900663
+oc_pct_clean,impurity,wx_7d_temp_mean_c,Historical weather,0.006754962121216921
+oc_pct_clean,impurity,wx_et0_30d_minus_90d_mm,Historical weather,0.006667256699114844
+oc_pct_clean,impurity,wx_30d_soil_temp_0_7cm_c,Historical weather,0.006655540562273376
+oc_pct_clean,impurity,s2_b4_red,Sentinel-2 optical,0.00649782434559441
+oc_pct_clean,impurity,s2_b6_re2,Sentinel-2 optical,0.006494545563750645
+oc_pct_clean,impurity,wx_7d_precip_sum_mm,Historical weather,0.0064636189719918455
+oc_pct_clean,impurity,ls_lst_c_usable,Landsat optical/thermal,0.006425745179385427
+oc_pct_clean,impurity,wx_90d_water_balance_mm,Historical weather,0.006363504510877408
+oc_pct_clean,impurity,wx_60d_precip_sum_mm,Historical weather,0.006272041113605077
+oc_pct_clean,impurity,wx_60d_temp_mean_c,Historical weather,0.006239180447756264
+oc_pct_clean,impurity,wx_60d_water_balance_mm,Historical weather,0.006218190356008155
+oc_pct_clean,impurity,ls_ndvi_temporal_std,Landsat optical/thermal,0.006194584801378409
+oc_pct_clean,impurity,wx_14d_et0_sum_mm,Historical weather,0.006185884368660546
+oc_pct_clean,impurity,ls_blue_mean,Landsat optical/thermal,0.006165847072735362
+oc_pct_clean,impurity,s1_vv_db_std_45d,Sentinel-1 radar,0.006153116850127738
+oc_pct_clean,impurity,wx_precip_7d_minus_30d_mm,Historical weather,0.006075804471021417
+oc_pct_clean,impurity,ls_lst_temporal_max_c,Landsat optical/thermal,0.006026662009402209
+oc_pct_clean,impurity,s1_vh_temporal_std_db,Sentinel-1 radar,0.005964650739849749
+oc_pct_clean,impurity,s2_ndwi,Sentinel-2 optical,0.005961900915711201
+oc_pct_clean,impurity,wx_90d_precip_sum_mm,Historical weather,0.005616199514314686
+oc_pct_clean,impurity,s2_bsi,Sentinel-2 optical,0.0055015637171885404
+oc_pct_clean,impurity,s1_vv_temporal_std_db,Sentinel-1 radar,0.005422897768934477
+oc_pct_clean,impurity,ls_clear_scene_count_60d,Landsat optical/thermal,0.005401162006824675
+oc_pct_clean,impurity,s2_ndvi_std_45d,Sentinel-2 optical,0.0051706752337190584
+oc_pct_clean,impurity,s1_vv_temporal_min_db,Sentinel-1 radar,0.005154225838013093
+oc_pct_clean,impurity,s2_b5_re1,Sentinel-2 optical,0.004994507278947038
+oc_pct_clean,impurity,wx_30d_gdd_sum_c_days,Historical weather,0.0049741567378595525
+oc_pct_clean,impurity,s2_b8_nir,Sentinel-2 optical,0.004969288385997124
+oc_pct_clean,impurity,s2_b7_re3,Sentinel-2 optical,0.004722306622976859
+oc_pct_clean,impurity,ls_green_mean,Landsat optical/thermal,0.00470816311319723
+oc_pct_clean,impurity,ls_swir1_mean,Landsat optical/thermal,0.004617994549345647
+oc_pct_clean,impurity,s2_ndmi,Sentinel-2 optical,0.004606361913270714
+oc_pct_clean,impurity,s2_ndvi_temporal_std,Sentinel-2 optical,0.004556309008088412
+oc_pct_clean,impurity,s2_b12_swir2,Sentinel-2 optical,0.004552602113798687
+oc_pct_clean,impurity,s2_b3_green,Sentinel-2 optical,0.0045353159144276576
+oc_pct_clean,impurity,ls_days_before_ref,Landsat optical/thermal,0.004497178523932593
+oc_pct_clean,impurity,wx_30d_precip_sum_mm,Historical weather,0.004496613497504709
+oc_pct_clean,impurity,ls_lst_temporal_median_c,Landsat optical/thermal,0.00447781789367965
+oc_pct_clean,impurity,s2_b11_swir1,Sentinel-2 optical,0.004469606633675527
+oc_pct_clean,impurity,ls_lst_observation_count,Landsat optical/thermal,0.0044505958111869595
+oc_pct_clean,impurity,s1_vh_temporal_min_db,Sentinel-1 radar,0.004428470540503991
+oc_pct_clean,impurity,ls_lst_temporal_mean_c,Landsat optical/thermal,0.004269469019335985
+oc_pct_clean,impurity,ls_red_mean,Landsat optical/thermal,0.004256483004735028
+oc_pct_clean,impurity,s2_ndmi_mean_45d,Sentinel-2 optical,0.004245487364392501
+oc_pct_clean,impurity,s2_ndmi_temporal_mean,Sentinel-2 optical,0.004048812531304797
+oc_pct_clean,impurity,s1_rvi_temporal_mean,Sentinel-1 radar,0.0040444376822063415
+oc_pct_clean,impurity,s1_vv_temporal_max_db,Sentinel-1 radar,0.003907043925195877
+oc_pct_clean,impurity,s1_vv_db_mean,Sentinel-1 radar,0.0039029936068780973
+oc_pct_clean,impurity,s2_b8a_nir_narrow,Sentinel-2 optical,0.003793237973163502
+oc_pct_clean,impurity,s1_vv_temporal_mean_db,Sentinel-1 radar,0.0036576806049616758
+oc_pct_clean,impurity,s1_rvi_mean_45d,Sentinel-1 radar,0.0036167175901296944
+oc_pct_clean,impurity,ls_ndvi_mean,Landsat optical/thermal,0.0035670530437034225
+oc_pct_clean,impurity,s2_ndvi_temporal_min,Sentinel-2 optical,0.003564979711100832
+oc_pct_clean,impurity,s1_vh_db_mean,Sentinel-1 radar,0.0035548877028099444
+oc_pct_clean,impurity,s1_vh_temporal_max_db,Sentinel-1 radar,0.0035199291505497356
+oc_pct_clean,impurity,ls_ndwi_mean,Landsat optical/thermal,0.0034954510666914676
+oc_pct_clean,impurity,s2_bsi_mean_45d,Sentinel-2 optical,0.0034554480797215504
+oc_pct_clean,impurity,ls_ndmi_mean,Landsat optical/thermal,0.0034393786082811953
+oc_pct_clean,impurity,s1_rvi_mean,Sentinel-1 radar,0.0034128281546759983
+oc_pct_clean,impurity,wx_30d_temp_mean_c,Historical weather,0.0033503718376927567
+oc_pct_clean,impurity,s2_bsi_temporal_mean,Sentinel-2 optical,0.003311081925863164
+oc_pct_clean,impurity,s1_vv_vh_ratio_linear,Sentinel-1 radar,0.0033082938320932753
+oc_pct_clean,impurity,s1_vv_temporal_median_db,Sentinel-1 radar,0.0031467821296289173
+oc_pct_clean,impurity,s2_savi,Sentinel-2 optical,0.0030774045363671
+oc_pct_clean,impurity,s1_vh_vv_ratio_linear,Sentinel-1 radar,0.003017505774643
+oc_pct_clean,impurity,ls_swir2_mean,Landsat optical/thermal,0.00296957921844589
+oc_pct_clean,impurity,s2_ci_rededge,Sentinel-2 optical,0.0029558583619379622
+oc_pct_clean,impurity,ls_ndvi_temporal_mean,Landsat optical/thermal,0.002950426015771223
+oc_pct_clean,impurity,ls_bsi_mean,Landsat optical/thermal,0.002940933931143992
+oc_pct_clean,impurity,ls_evi_mean,Landsat optical/thermal,0.002935936755549183
+oc_pct_clean,impurity,s1_vh_temporal_mean_db,Sentinel-1 radar,0.0028701574654270965
+oc_pct_clean,impurity,wx_90d_heat_days_gt35c,Historical weather,0.0028223882750071485
+oc_pct_clean,impurity,ls_savi_mean,Landsat optical/thermal,0.002805319635351664
+oc_pct_clean,impurity,s1_vh_temporal_median_db,Sentinel-1 radar,0.0027806980641946095
+oc_pct_clean,impurity,s2_evi,Sentinel-2 optical,0.002739962130073994
+oc_pct_clean,impurity,s2_ndvi_temporal_max,Sentinel-2 optical,0.002277903542461722
+oc_pct_clean,impurity,s2_ndvi,Sentinel-2 optical,0.002205833615322448
+oc_pct_clean,impurity,s2_ndvi_temporal_median,Sentinel-2 optical,0.0018858448418079738
+oc_pct_clean,impurity,s2_ndre1,Sentinel-2 optical,0.001528747566247875
+oc_pct_clean,impurity,s2_ndvi_temporal_mean,Sentinel-2 optical,0.0015009937998787459
+oc_pct_clean,impurity,s2_ndvi_mean_45d,Sentinel-2 optical,0.0012598306558444182
+oc_pct_clean,impurity,s1_scene_count_45d,Sentinel-1 radar,0.0010345454364500905
+oc_pct_clean,impurity,missingindicator_ls_valid_pixel_pct,Other,0.0006192472633796229
+oc_pct_clean,impurity,ter_landform_class_gentle_undulation,Terrain,0.00043880625871188766
+oc_pct_clean,impurity,missingindicator_ls_lst_c_usable,Other,0.0003649905545021147
+oc_pct_clean,impurity,missingindicator_ls_st_qa_k_mean,Other,0.00035856779113272466
+oc_pct_clean,impurity,s2_valid_pixel_pct,Sentinel-2 optical,0.0003429056007275989
+oc_pct_clean,impurity,missingindicator_ls_swir2_mean,Other,0.0002711709450615175
+oc_pct_clean,impurity,ter_landform_class_moderate_to_steep_slope,Terrain,0.00020550515268482854
+oc_pct_clean,impurity,missingindicator_ls_green_mean,Other,0.00020064226128716726
+oc_pct_clean,impurity,ter_landform_class_valley_or_concavity,Terrain,0.00018256430906219573
+oc_pct_clean,impurity,ter_landform_class_flat_plain_or_low_relief,Terrain,0.00016548415807271502
+oc_pct_clean,impurity,ter_landform_class_ridge_or_upland_crest,Terrain,0.00013300703805725774
+oc_pct_clean,impurity,missingindicator_ls_ndvi_temporal_mean,Other,0.00012709220459202597
+oc_pct_clean,impurity,missingindicator_ls_swir1_mean,Other,0.00010665791293683685
+oc_pct_clean,impurity,missingindicator_ls_red_mean,Other,9.950646413758562e-05
+oc_pct_clean,impurity,missingindicator_ls_ndvi_mean,Other,5.807638583569105e-05
+oc_pct_clean,impurity,ls_valid_pixel_pct,Landsat optical/thermal,5.370773876368801e-05
+oc_pct_clean,impurity,missingindicator_s1_vh_temporal_mean_db,Other,4.718692462005921e-05
+oc_pct_clean,impurity,missingindicator_ls_ndwi_mean,Other,4.551544352392862e-05
+oc_pct_clean,impurity,missingindicator_ls_ndmi_mean,Other,3.973993290478906e-05
+oc_pct_clean,impurity,missingindicator_s1_delta_vv_db,Other,3.752560914478097e-05
+oc_pct_clean,impurity,missingindicator_ls_evi_mean,Other,1.9952955596148548e-05
+oc_pct_clean,impurity,missingindicator_s1_rvi_mean,Other,1.869803754010319e-05
+oc_pct_clean,impurity,missingindicator_s1_vh_vv_ratio_linear,Other,1.8251867044120127e-05
+oc_pct_clean,impurity,missingindicator_ls_nir_mean,Other,1.6905928233005652e-05
+oc_pct_clean,impurity,missingindicator_s1_vv_temporal_max_db,Other,1.651127233909442e-05
+oc_pct_clean,impurity,missingindicator_s2_bsi_temporal_mean,Other,1.467077622113612e-05
+oc_pct_clean,impurity,missingindicator_s1_delta_vh_db,Other,1.3044372145356612e-05
+oc_pct_clean,impurity,missingindicator_ls_bsi_mean,Other,1.247651679073222e-05
+oc_pct_clean,impurity,missingindicator_s1_rvi_temporal_mean,Other,1.2238625049142856e-05
+oc_pct_clean,impurity,missingindicator_s1_vh_temporal_min_db,Other,1.1441762140717435e-05
+oc_pct_clean,impurity,missingindicator_s1_vv_db_std_45d,Other,6.644449444718644e-06
+oc_pct_clean,impurity,missingindicator_s2_ndmi_temporal_mean,Other,6.302225342478352e-06
+oc_pct_clean,impurity,missingindicator_s1_days_before_ref,Other,5.537395483149732e-06
+oc_pct_clean,impurity,missingindicator_s1_vv_vh_ratio_linear,Other,5.399573602889494e-06
+oc_pct_clean,impurity,missingindicator_s2_bsi_mean_45d,Other,5.241453529406423e-06
+oc_pct_clean,impurity,missingindicator_s1_vh_temporal_std_db,Other,4.595462197914122e-06
+oc_pct_clean,impurity,missingindicator_s2_b8_nir,Other,4.371811714260446e-06
+oc_pct_clean,impurity,missingindicator_s1_rvi_temporal_std,Other,3.2694695861833964e-06
+oc_pct_clean,impurity,missingindicator_s2_b11_swir1,Other,2.6347665490881904e-06
+oc_pct_clean,impurity,missingindicator_ls_blue_mean,Other,2.563830184414198e-06
+oc_pct_clean,impurity,missingindicator_s1_vh_db_mean,Other,2.4274422018459224e-06
+oc_pct_clean,impurity,missingindicator_ls_lst_temporal_mean_c,Other,1.5226782165417108e-06
+oc_pct_clean,impurity,missingindicator_s2_b6_re2,Other,1.0488309324754512e-06
+oc_pct_clean,impurity,missingindicator_ls_ndvi_temporal_std,Other,1.0210528954755336e-06
+oc_pct_clean,impurity,missingindicator_s2_ndre1,Other,7.665170458667562e-07
+oc_pct_clean,impurity,missingindicator_s1_rvi_mean_45d,Other,4.682506555386688e-07
+oc_pct_clean,impurity,missingindicator_ls_days_before_ref,Other,4.43457646303001e-07
+oc_pct_clean,impurity,missingindicator_s2_b3_green,Other,3.373545420484899e-07
+oc_pct_clean,impurity,missingindicator_s2_ndvi_temporal_mean,Other,1.8250284661347166e-07
+oc_pct_clean,impurity,missingindicator_s2_savi,Other,9.481221176298867e-08
+oc_pct_clean,impurity,missingindicator_s2_valid_pixel_pct,Other,9.276629775703148e-08
+oc_pct_clean,impurity,missingindicator_s2_ndmi,Other,6.93005671965292e-08
+oc_pct_clean,impurity,missingindicator_s2_evi,Other,4.999374315924466e-08
+oc_pct_clean,impurity,missingindicator_s2_b12_swir2,Other,4.02110074314807e-08
+oc_pct_clean,impurity,missingindicator_ls_lst_temporal_max_c,Other,0.0
+oc_pct_clean,impurity,missingindicator_ls_lst_temporal_median_c,Other,0.0
+oc_pct_clean,impurity,missingindicator_ls_lst_temporal_min_c,Other,0.0
+oc_pct_clean,impurity,missingindicator_ls_lst_temporal_std_c,Other,0.0
+oc_pct_clean,impurity,missingindicator_ls_savi_mean,Other,0.0
+oc_pct_clean,impurity,missingindicator_s1_vh_db_std_45d,Other,0.0
+oc_pct_clean,impurity,missingindicator_s1_vh_temporal_max_db,Other,0.0
+oc_pct_clean,impurity,missingindicator_s1_vh_temporal_median_db,Other,0.0
+oc_pct_clean,impurity,missingindicator_s1_vv_db_mean,Other,0.0
+oc_pct_clean,impurity,missingindicator_s1_vv_temporal_mean_db,Other,0.0
+oc_pct_clean,impurity,missingindicator_s1_vv_temporal_median_db,Other,0.0
+oc_pct_clean,impurity,missingindicator_s1_vv_temporal_min_db,Other,0.0
+oc_pct_clean,impurity,missingindicator_s1_vv_temporal_std_db,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_b2_blue,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_b4_red,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_b5_re1,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_b7_re3,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_b8a_nir_narrow,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_bsi,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ci_rededge,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_days_before_ref,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndmi_mean_45d,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndre2,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndvi,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndvi_mean_45d,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndvi_std_45d,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndvi_temporal_max,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndvi_temporal_median,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndvi_temporal_min,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndvi_temporal_std,Other,0.0
+oc_pct_clean,impurity,missingindicator_s2_ndwi,Other,0.0
