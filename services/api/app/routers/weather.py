@@ -208,9 +208,7 @@ async def get_field_weather_summary(
     days: int = Query(30, ge=1, le=365, description="Number of past days"),
 ):
     """Quick weather summary for dashboard cards."""
-    field = await _get_field_or_404(field_id, ctx.org_id, db)
-    farm = await db.get(Farm, field.farm_id)
-    farm_tz = _resolve_tz(farm.timezone if farm else None)
+    await _get_field_or_404(field_id, ctx.org_id, db)
 
     end_date = date.today()
     start_date = end_date - timedelta(days=days)
@@ -229,9 +227,7 @@ async def trigger_weather_backfill(
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
     """Trigger a manual weather backfill for a field."""
-    field = await _get_field_or_404(field_id, ctx.org_id, db)
-    farm = await db.get(Farm, field.farm_id)
-    farm_tz = _resolve_tz(farm.timezone if farm else None)
+    await _get_field_or_404(field_id, ctx.org_id, db)
 
     if body.days < 1 or body.days > 365:
         raise HTTPException(status_code=400, detail="days must be between 1 and 365")

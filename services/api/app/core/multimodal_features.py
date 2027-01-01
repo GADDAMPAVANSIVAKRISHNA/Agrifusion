@@ -13,8 +13,6 @@ Design invariants:
 
 from __future__ import annotations
 
-import math
-import uuid
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
@@ -23,7 +21,6 @@ from typing import Any
 import numpy as np
 import rasterio
 from geoalchemy2.shape import to_shape
-from pystac_client import Client as STACClient
 from rasterio.warp import transform_bounds
 from shapely.geometry import Point, mapping
 from sqlalchemy import select
@@ -58,7 +55,6 @@ from app.tasks.landsat import (
     discover_landsat_scenes,
 )
 from app.tasks.pipeline import (
-    STAC_API_URL,
     compute_target_grid,
     read_band_windowed,
     read_scl_cloud_mask,

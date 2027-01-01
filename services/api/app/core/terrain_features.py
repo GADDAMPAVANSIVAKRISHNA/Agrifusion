@@ -25,7 +25,7 @@ from rasterio.crs import CRS
 from rasterio.features import geometry_mask
 from rasterio.warp import Resampling, reproject, transform_bounds
 from rasterio.transform import from_origin
-from shapely.geometry import Point, mapping
+from shapely.geometry import mapping
 
 DEM_STAC_URL = "https://earth-search.aws.element84.com/v1"
 COP_DEM_COLLECTION = "cop-dem-glo-30"

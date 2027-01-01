@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import json
 import math
-import os
 import re
 import threading
 import time
@@ -33,7 +32,7 @@ from app.core.multimodal_features import (
     parse_exact_sampling_date,
     parse_shc_sampling_date,
 )
-from app.core.soil_standardization import STATE_AGRO_REGION, infer_shc_region_info
+from app.core.soil_standardization import infer_shc_region_info
 from app.models.tables import ShcSample, WosisMlHorizon
 from app.tasks.landsat import _get_landsat_sas_token
 from app.tasks.sar import _get_pc_sas_token

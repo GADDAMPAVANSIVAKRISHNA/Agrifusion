@@ -4,16 +4,19 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pyproj
 from scipy.spatial import cKDTree
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 API_ROOT = Path(__file__).resolve().parents[1]
 if str(API_ROOT) not in sys.path:
@@ -54,7 +57,6 @@ def unit_xyz(coordinates: np.ndarray) -> np.ndarray:
 
 
 def nearest_neighbor_audit(df: "pd.DataFrame", first: str, second: str) -> dict[str, object]:
-    import pandas as pd
 
     first_df = df[df["primary_split"] == first][["latitude", "longitude"]]
     second_df = df[df["primary_split"] == second][["latitude", "longitude"]]

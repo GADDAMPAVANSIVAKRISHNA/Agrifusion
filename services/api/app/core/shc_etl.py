@@ -16,7 +16,6 @@ and annotates AI/ML readiness (distinguishing OC/pH/EC from high-variance P & K)
 from __future__ import annotations
 
 import csv
-import io
 import json
 import math
 import os
@@ -374,7 +373,6 @@ def ingest_shc_datasets(
             nut_keys = list(NUTRIENT_SPECS.keys())
 
             with open(slusi_stage_csv, "w", encoding="utf-8", newline="") as sfh:
-                sw = csv.writer(sfh)
                 for rg_idx in range(pf.metadata.num_row_groups):
                     batch_df = pf.read_row_group(rg_idx, columns=read_cols).to_pandas()
                     slusi_stats["raw_rows"] += len(batch_df)

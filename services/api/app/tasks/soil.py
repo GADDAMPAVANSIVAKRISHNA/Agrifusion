@@ -8,7 +8,6 @@ from __future__ import annotations
 import io
 import math
 import uuid
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 
